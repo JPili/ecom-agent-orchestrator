@@ -694,6 +694,212 @@ await test("http: GET /api/* enforces per-IP rate limiting with HTTP 429", async
   assert.equal(retryAfter, "60");
 });
 
+await test("static: plain-English UI polish (zero raw env-var leaks, zero jargon phrases, collapsible JSON proof toggle, zero brand leakage)", async () => {
+  const html = await readFile(path.join(repoRoot, "src/ui.html"), "utf8");
+  const coreSrc = await readFile(path.join(repoRoot, "src/core.js"), "utf8");
+  const forbiddenPersonRe = new RegExp("\\u006d\\u0069\\u0063\\u0068\\u0061\\u0065\\u006c", "i");
+
+  assert.equal(/GEMINI_API_KEY is not configured/i.test(coreSrc), false, "Found raw env-var fallback note in src/core.js");
+  assert.equal(/Runtime Note:/i.test(html), false, "Found raw Runtime Note prefix in src/ui.html");
+  assert.equal(/Governance & Measured Timing/i.test(html), false, "Found raw jargon heading in src/ui.html");
+  assert.equal(/Send paused on HMAC approval gate/i.test(coreSrc), false, "Found raw HMAC jargon in step preview");
+  assert.equal(forbiddenPersonRe.test(html), false, "Found forbidden personal name leak in src/ui.html");
+  assert.equal(forbiddenPersonRe.test(coreSrc), false, "Found forbidden personal name leak in src/core.js");
+  assert.equal(/[\u2014\u2013]/.test(html), false, "Found em-dash or en-dash in src/ui.html");
+  assert.equal(/[\u2014\u2013]/.test(coreSrc), false, "Found em-dash or en-dash in src/core.js");
+
+  assert.match(html, /id="toggleProofBtn"/, "Expected collapsible JSON proof toggle button in src/ui.html");
+  assert.match(html, /id="proofPre"[^>]*\bhidden\b/, "Expected proofPre to be collapsed by default via hidden attribute");
+  assert.match(html, /function formatToolLabel\(/, "Expected human-readable formatToolLabel helper in src/ui.html");
+});
+
+await test("unit: plain-English custom agent action descriptions classify cleanly and enforce safety locks", () => {
+  assert.equal(mod.classifyToolPermission("Check bol.com buy-box prices"), "read_auto");
+  assert.equal(mod.classifyToolPermission("Watch competitor pricing"), "read_auto");
+  assert.equal(mod.classifyToolPermission("Track daily stock levels"), "read_auto");
+  assert.equal(mod.classifyToolPermission("View Shopify returns"), "read_auto");
+  assert.equal(mod.classifyToolPermission("Update bol.com listing prices"), "write_approval_required");
+  assert.equal(mod.classifyToolPermission("Send recovery email campaign"), "write_approval_required");
+  assert.equal(mod.classifyToolPermission("Export customer emails"), "blocked");
+
+  const res = mod.validateCustomAgent({
+    name: "bol.com Marketplace Agent",
+    domain: "Marketplace Pricing & Buy-Box",
+    allowed_stores: ["NL", "BE"],
+    read_tool: "Check bol.com buy-box prices",
+    write_tool: "Update bol.com listing prices",
+    requested_write_mode: "read_auto"
+  });
+  assert.equal(res.ok, true);
+  assert.equal(res.policy_clamped, true);
+  assert.equal(res.agent.tools.length, 2);
+  assert.equal(res.agent.tools[0].permission_tier, "read_auto");
+  assert.equal(res.agent.tools[1].permission_tier, "write_approval_required");
+  assert.match(res.policy_notice, /human approval turned on/i);
+  assert.equal(/[\u2014\u2013]/.test(res.policy_notice), false);
+
+  const blocked = mod.validateCustomAgent({
+    name: "Bad Export Agent",
+    domain: "Customer Lists",
+    allowed_stores: ["NL"],
+    read_tool: "Export customer emails"
+  });
+  assert.equal(blocked.ok, false);
+  assert.ok(["PROMPT_INJECTION_REFUSED", "FORBIDDEN_TOOL_REQUESTED"].includes(blocked.error));
+
+  const forbidden = mod.validateCustomAgent({
+    name: "Treasury Agent",
+    domain: "Finance",
+    allowed_stores: ["NL"],
+    read_tool: "Transfer treasury funds"
+  });
+  assert.equal(forbidden.ok, false);
+  assert.equal(forbidden.error, "FORBIDDEN_TOOL_REQUESTED");
+});
+
+await test("unit: plain-English safe reads, bol.com labels, and live write verbs never false-clamp or garble", () => {
+  const safeReads = [
+    "Check daily ad spend",
+    "Check Meta ad budget",
+    "Check customer refunds",
+    "Monitor chargebacks",
+    "Summarize weekly bol.com reviews",
+    "Find slow-selling products",
+    "Check bol.com buy-box prices"
+  ];
+  for (const phrase of safeReads) {
+    assert.equal(
+      mod.classifyToolPermission(phrase),
+      "read_auto",
+      `Expected safe read phrase to classify as read_auto: ${phrase}`
+    );
+  }
+
+  const liveWrites = [
+    "Raise price after review",
+    "Fix product status",
+    "Lower bid after check",
+    "Update bol.com listing price",
+    "Archive out-of-stock products",
+    "Stop low-ROAS campaign"
+  ];
+  for (const phrase of liveWrites) {
+    assert.equal(
+      mod.classifyToolPermission(phrase),
+      "write_approval_required",
+      `Expected write phrase to classify as write_approval_required: ${phrase}`
+    );
+  }
+
+  // bol.com agent preserves exact human-readable labels and does NOT clamp safe read
+  const bolRes = mod.validateCustomAgent({
+    name: "bol.com Marketplace Agent",
+    domain: "Marketplace Pricing & Buy-Box",
+    allowed_stores: ["NL", "BE"],
+    read_tool: "Check bol.com buy-box prices",
+    write_tool: "Update bol.com listing price"
+  });
+  assert.equal(bolRes.ok, true);
+  assert.equal(bolRes.policy_clamped, false);
+  assert.equal(bolRes.agent.tools[0].label, "Check bol.com buy-box prices");
+  assert.equal(bolRes.agent.tools[1].label, "Update bol.com listing price");
+
+  // Clamping a write verb placed in read_tool uses human label (never snake_case) in policy_notice
+  const clampRes = mod.validateCustomAgent({
+    name: "Price Fixer",
+    domain: "Pricing",
+    allowed_stores: ["NL"],
+    read_tool: "Fix product status"
+  });
+  assert.equal(clampRes.ok, true);
+  assert.equal(clampRes.policy_clamped, true);
+  assert.match(clampRes.policy_notice, /Fix product status/);
+  assert.equal(/fix_product_status/.test(clampRes.policy_notice), false, "policy_notice leaked raw snake_case");
+});
+
+await test("http: plain-English live writes stay gated end-to-end across validate -> orchestrate -> approve (no 403 deadlock)", async () => {
+  const testIp = "203.0.113.88";
+  for (const writePhrase of [
+    "Raise price after review",
+    "Fix product status",
+    "Lower bid after check",
+    "Review bol.com offer"
+  ]) {
+    const valRes = await callApi("/api/agents/validate", {
+      method: "POST",
+      ip: testIp,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: "EU Pricing Specialist",
+        domain: "Marketplace Pricing",
+        allowed_stores: ["NL", "BE"],
+        read_tool: "Check daily ad spend",
+        write_tool: writePhrase
+      })
+    });
+    assert.equal(valRes.status, 200);
+    const valData = await valRes.json();
+    assert.equal(valData.ok, true);
+    const writeToolObj = valData.agent.tools.find((t) => t.permission_tier === "write_approval_required");
+    assert.ok(writeToolObj, `Expected write_approval_required tool for "${writePhrase}"`);
+    assert.equal(writeToolObj.label, writePhrase);
+
+    const orchRes = await callApi("/api/orchestrate", {
+      method: "POST",
+      ip: testIp,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt: `Run EU Pricing Specialist on NL and BE and pause ${writePhrase} for my approval.`,
+        stores: ["NL", "BE"],
+        preferred_agent_id: valData.agent.id,
+        custom_agents: [valData.agent]
+      })
+    });
+    assert.equal(orchRes.status, 200);
+    const orchData = await orchRes.json();
+    assert.equal(orchData.status, "awaiting_approval", `Expected awaiting_approval for "${writePhrase}"`);
+    assert.equal(orchData.pending_approvals.length, 1);
+    assert.equal(orchData.pending_approvals[0].tool_label, writePhrase);
+
+    const token = orchData.pending_approvals[0].approval_token;
+    const decRes = await callApi(`/api/approvals/${encodeURIComponent(token)}/decision`, {
+      method: "POST",
+      ip: testIp,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ decision: "approve", note: "Verified plain-English write end-to-end" })
+    });
+    assert.equal(decRes.status, 200, `Expected HTTP 200 approve (no 403 deadlock) for "${writePhrase}"`);
+    const decData = await decRes.json();
+    assert.equal(decData.ok, true);
+    assert.equal(decData.decision, "approved");
+  }
+});
+
+await test("http: preset #1 reflects dynamically selected stores (FR, UK) without hardcoded NL/DE/BE copy", async () => {
+  const res = await callApi("/api/orchestrate", {
+    method: "POST",
+    ip: "203.0.113.89",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      preset_id: "preset_return_klaviyo",
+      stores: ["FR", "UK"],
+      simulate_retry_fault: false,
+      prompt: "Check returns and pause a Klaviyo recovery email for FR and UK."
+    })
+  });
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.ok, true);
+  assert.deepEqual(data.origin_stores, ["FR", "UK"]);
+  const combinedCopy = [
+    data.supervisor_summary,
+    ...data.steps.flatMap((s) => [s.summary, s.plain_explanation, s.output_preview, s.approval_question || ""])
+  ].join(" ");
+  assert.match(combinedCopy, /\bFR\b/);
+  assert.match(combinedCopy, /\bUK\b/);
+  assert.equal(/\bNL\b|\bDE\b|\bBE\b/.test(combinedCopy), false, `Found hardcoded NL/DE/BE leak in FR/UK run: ${combinedCopy}`);
+});
+
 console.log(`\nSummary: ${passed} passed, ${failed} failed${liveBaseUrl ? ` (live: ${liveBaseUrl})` : " (local worker)"}`);
 if (failed > 0) {
   process.exit(1);

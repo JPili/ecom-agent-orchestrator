@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi-Agent Supervisor | EU Multi-Store E-Commerce Sandbox</title>
-<meta name="description" content="Permissioned multi-agent supervisor sandbox for multi-store EU e-commerce operations with human approval gates, retry recovery, audit proofs, and self-service agent registry.">
+<meta name="description" content="Interactive multi-store EU e-commerce AI supervisor demo with safe automatic checks, human approval gates, auto-retry recovery, and full run history.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -390,6 +390,70 @@
     display: block;
   }
 
+  .guide-strip {
+    background: var(--sheet);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 2px rgba(20, 33, 61, 0.03);
+  }
+
+  .guide-steps {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+
+  .guide-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 500;
+  }
+
+  .guide-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .guide-sep {
+    color: #94A3B8;
+    font-size: 12px;
+  }
+
+  .store-hint {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--hold-ink);
+    background: var(--hold-surface);
+    border: 1px solid var(--hold-divider);
+    border-radius: 4px;
+    padding: 2px 7px;
+  }
+
+  .sheet.highlight-flash {
+    animation: stampConfirm 650ms var(--ease-out-expo);
+  }
+
   .dispatch-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(360px, 0.85fr);
@@ -399,7 +463,7 @@
 
   .registry-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.95fr);
+    grid-template-columns: minmax(0, 1.38fr) minmax(350px, 0.85fr);
     gap: 20px;
     align-items: start;
   }
@@ -525,6 +589,14 @@
     width: 15px;
     height: 15px;
     cursor: pointer;
+  }
+
+  .preset-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
   }
 
   .preset-row {
@@ -770,6 +842,7 @@
   }
 
   tbody tr.step-row {
+    cursor: pointer;
     transition: background-color 110ms ease;
   }
 
@@ -851,8 +924,8 @@
   }
 
   .agent-cell-sub {
-    font-family: var(--mono);
-    font-size: 11px;
+    font-family: var(--sans);
+    font-size: 12px;
     color: var(--ink-soft);
     margin-top: 2px;
   }
@@ -916,6 +989,65 @@
     overflow-x: auto;
     white-space: pre-wrap;
     word-break: break-word;
+  }
+
+  .tech-details {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--divider);
+    padding-top: 10px;
+    margin-top: 2px;
+  }
+
+  .tech-details summary {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tech-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tech-details summary:hover {
+    color: var(--navy);
+  }
+
+  .tech-details[open] summary {
+    margin-bottom: 8px;
+    color: var(--navy);
+  }
+
+  .try-next-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(20, 33, 61, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .try-next-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+  }
+
+  .form-intro {
+    padding: 10px 18px;
+    background: var(--band);
+    border-bottom: 1px solid var(--divider);
+    font-size: 12.5px;
+    color: var(--ink-muted);
   }
 
   /* Stamps & Tier Badges */
@@ -1091,12 +1223,16 @@
   .proof-bar {
     padding: 10px 18px;
     background: var(--band);
-    border-bottom: 1px solid var(--divider);
+    border-bottom: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
+  }
+
+  .proof-bar.expanded {
+    border-bottom: 1px solid var(--divider);
   }
 
   .proof-bar h3 {
@@ -1123,6 +1259,10 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
+  }
+
+  .log-pre[hidden] {
+    display: none;
   }
 
   /* Forms in Agent Registry */
@@ -1301,6 +1441,20 @@
     align-items: center;
   }
 
+  .inline-actions .btn-approve {
+    flex: 0 1 auto;
+    white-space: nowrap;
+  }
+
+  .agent-rule-line {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--divider);
+    line-height: 1.4;
+  }
+
   .btn-xs {
     padding: 4px 9px;
     font-size: 11.5px;
@@ -1333,6 +1487,7 @@
     .gate-band,
     .proof-bar,
     .form-body,
+    .form-intro,
     .filter-bar,
     .docs-body {
       padding-left: 14px;
@@ -1351,14 +1506,12 @@
       align-self: stretch;
     }
     .preset-row {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding-bottom: 3px;
-      -webkit-overflow-scrolling: touch;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .preset-btn {
-      flex-shrink: 0;
-      white-space: nowrap;
+      white-space: normal;
+      text-align: left;
     }
     .field-row-2,
     .detail-grid {
@@ -1397,7 +1550,11 @@
       padding-bottom: 10px;
       gap: 8px;
     }
-    .manifest-table thead {
+    .manifest-table thead,
+    .approvals-table thead,
+    .registry-table thead,
+    .audit-table thead,
+    .docs-table thead {
       display: none;
     }
     .manifest-table tbody tr:not(.step-detail-row) {
@@ -1410,6 +1567,10 @@
     .manifest-table tbody tr:not(.step-detail-row) td {
       padding: 0;
       border: 0;
+    }
+    .manifest-table tbody tr:not(.step-detail-row) td[colspan] {
+      grid-column: 1 / -1;
+      padding: 20px 14px;
     }
     .manifest-table tbody tr:not(.step-detail-row) td:nth-child(1) {
       grid-column: 1;
@@ -1429,15 +1590,54 @@
     .manifest-table tbody tr:not(.step-detail-row) td:nth-child(4) {
       display: none;
     }
-    .manifest-table tbody tr.step-detail-row:not([hidden]) {
+    .manifest-table tbody tr.step-detail-row:not([hidden]),
+    .registry-table tbody tr.step-detail-row:not([hidden]),
+    .audit-table tbody tr.step-detail-row:not([hidden]) {
       display: block;
     }
-    .manifest-table tbody tr.step-detail-row td {
+    .manifest-table tbody tr.step-detail-row td,
+    .registry-table tbody tr.step-detail-row td,
+    .audit-table tbody tr.step-detail-row td {
       display: block;
       padding: 12px 14px;
     }
+    .approvals-table tbody tr,
+    .registry-table tbody tr:not(.step-detail-row),
+    .audit-table tbody tr:not(.step-detail-row),
+    .docs-table tbody tr {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--row-line);
+    }
+    .approvals-table tbody tr td,
+    .registry-table tbody tr:not(.step-detail-row) td,
+    .audit-table tbody tr:not(.step-detail-row) td,
+    .docs-table tbody tr td {
+      display: block;
+      padding: 0;
+      border: 0;
+      white-space: normal !important;
+    }
+    .approvals-table .inline-actions,
+    .registry-table .inline-actions {
+      width: 100%;
+    }
+    .approvals-table .btn-approve,
+    .approvals-table .btn-reject {
+      flex: 1 1 120px;
+      justify-content: center;
+      padding: 8px 12px;
+    }
     .mobile-latency {
       display: inline;
+    }
+    .guide-sep {
+      display: none;
+    }
+    .guide-steps {
+      gap: 6px 12px;
     }
   }
 
@@ -1473,7 +1673,7 @@
 <header class="topbar">
   <div class="brand">
     <h1>Multi-Agent Supervisor</h1>
-    <span class="brand-tag">Interactive EU Store Sandbox · JPili</span>
+    <span class="brand-tag">Interactive EU Store Sandbox · Demo by Joshua Pili</span>
   </div>
   <nav class="nav" role="tablist" aria-label="Workspace views">
     <button type="button" class="tab-btn" role="tab" id="tab-dispatch" aria-selected="true" aria-controls="view-dispatch" data-view="dispatch">
@@ -1496,22 +1696,22 @@
 
 <section class="manifest-bar" aria-label="Live Workflow Status">
   <div class="chain" id="manifestChain">
-    <div id="pillOrigin" class="step-pill ok">STORES: NL · DE · BE</div>
+    <button type="button" id="pillOrigin" class="step-pill ok" title="Jump to target EU store selection">STORES: NL · DE · BE</button>
     <span class="chain-arrow" aria-hidden="true">
       <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
     </span>
-    <button type="button" id="pillSpecialists" class="step-pill" title="Open active agents list">AGENTS: LOADING</button>
+    <button type="button" id="pillSpecialists" class="step-pill" title="View active agents">AGENTS: LOADING</button>
     <span class="chain-arrow" aria-hidden="true">
       <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
     </span>
-    <button type="button" id="pillClearance" class="step-pill" title="Jump to human approval gate">SAFETY CHECK: READY</button>
+    <button type="button" id="pillClearance" class="step-pill" title="Jump to human approval decision">SAFETY CHECK: READY</button>
     <span class="chain-arrow" aria-hidden="true">
       <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
     </span>
-    <div id="pillStamp" class="step-pill">STATUS: READY</div>
+    <button type="button" id="pillStamp" class="step-pill" title="Jump to current approval or run history">STATUS: READY</button>
   </div>
   <div class="engine-cluster">
-    <div id="engineReadout" class="engine-readout">MODE: STARTING</div>
+    <div id="engineReadout" class="engine-readout">DEMO MODE · STARTING</div>
     <span class="fixture-tag">Demo Stores (NordLux EU)</span>
   </div>
 </section>
@@ -1519,6 +1719,16 @@
 <main class="workspace">
   <!-- VIEW 1: RUN AGENTS -->
   <section id="view-dispatch" class="view-panel active" role="tabpanel" aria-labelledby="tab-dispatch">
+    <div class="guide-strip" aria-label="How this demo works">
+      <div class="guide-steps">
+        <span class="guide-step"><span class="guide-num">1</span> Pick a scenario or type a task</span>
+        <span class="guide-sep" aria-hidden="true">/</span>
+        <span class="guide-step"><span class="guide-num">2</span> Review what each agent did</span>
+        <span class="guide-sep" aria-hidden="true">/</span>
+        <span class="guide-step"><span class="guide-num">3</span> Approve or reject the paused live action</span>
+      </div>
+    </div>
+
     <div class="dispatch-grid">
       <div class="sheet">
         <div class="sheet-hd">
@@ -1531,14 +1741,15 @@
             <div class="control-group" role="group" aria-label="Target demo EU stores">
               <span class="control-label">EU Stores</span>
               <div id="storeToggles" class="control-group"></div>
+              <span id="storeChangeHint" class="store-hint" hidden>Click Run Agents to apply new stores</span>
             </div>
             <label class="retry-toggle">
               <input type="checkbox" id="retryFaultToggle" checked>
-              <span>Test API Rate-Limit Retry (429)</span>
+              <span>Test Auto-Retry When a Store Is Busy</span>
             </label>
           </div>
           <div class="controls-row">
-            <div class="preset-row" role="group" aria-label="Example e-commerce scenarios">
+            <div class="preset-group" role="group" aria-label="Example e-commerce scenarios">
               <span class="control-label">Try a scenario</span>
               <div class="preset-row" id="presetButtons"></div>
             </div>
@@ -1585,7 +1796,7 @@
 
       <div class="sheet" id="approvalCardSheet">
         <div class="sheet-hd">
-          <h2>Human Approval &amp; Run Log</h2>
+          <h2 id="approvalCardTitle" tabindex="-1">Human Approval &amp; Run Log</h2>
           <span id="gateTokenMeta" class="sheet-meta">READY</span>
         </div>
 
@@ -1598,9 +1809,12 @@
           <div id="gateDynamicArea"></div>
         </div>
 
-        <div class="proof-bar">
+        <div class="proof-bar" id="proofBar">
           <h3>Technical Run Log (JSON)</h3>
           <div class="proof-actions">
+            <button type="button" id="toggleProofBtn" class="btn-secondary btn-xs" aria-expanded="false" aria-controls="proofPre">
+              <span id="toggleProofText">Show Technical JSON</span>
+            </button>
             <button type="button" id="copyProofBtn" class="btn-secondary btn-xs">
               <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
               <span id="copyProofText">Copy JSON</span>
@@ -1612,7 +1826,7 @@
           </div>
         </div>
 
-        <pre id="proofPre" class="log-pre" tabindex="0" aria-label="Technical JSON Run Log">{ "status": "starting" }</pre>
+        <pre id="proofPre" class="log-pre" tabindex="0" aria-label="Technical JSON Run Log" hidden>{ "status": "starting" }</pre>
       </div>
     </div>
   </section>
@@ -1625,23 +1839,22 @@
         <span id="approvalsSummaryMeta" class="sheet-meta">0 WAITING</span>
       </div>
       <div class="rationale-band">
-        <div>Every live store change, ad budget edit, or customer email pauses here until a human approves it. Each approval uses a <strong>one-time signed server token (HMAC-SHA256)</strong> so it can never be forged or accidentally run twice (backed by PostgreSQL or Redis in your self-hosted EU setup).</div>
+        <div>Every live store change, ad budget edit, or customer email pauses here until a human approves it. Each approval uses a <strong>one-time signed server lock</strong> so it can never be forged or accidentally run twice (saved permanently in your own EU database).</div>
       </div>
       <div id="approvalsAlert" class="inline-alert" role="alert" hidden></div>
       <div class="table-wrap">
-        <table aria-label="Pending Approvals and Decision History">
+        <table class="approvals-table" aria-label="Pending Approvals and Decision History">
           <thead>
             <tr>
-              <th>Approval ID</th>
               <th>Agent &amp; Action</th>
               <th>Stores &amp; What Will Happen</th>
               <th>Status</th>
-              <th>Action</th>
+              <th>Decision</th>
             </tr>
           </thead>
           <tbody id="approvalsTableBody">
             <tr>
-              <td colspan="5" class="empty-state">No actions waiting for approval yet. Pick a scenario on Run Agents to test human approval.</td>
+              <td colspan="4" class="empty-state">No actions waiting for approval yet. Pick a scenario on Run Agents to test human approval.</td>
             </tr>
           </tbody>
         </table>
@@ -1658,29 +1871,29 @@
           <span id="registryRosterMeta" class="sheet-meta">5 BUILT-IN</span>
         </div>
         <div class="table-wrap">
-          <table aria-label="Active Specialist Agents">
+          <table class="registry-table" aria-label="Active Specialist Agents">
             <thead>
               <tr>
                 <th>Agent</th>
-                <th>Stores &amp; Allowed Actions</th>
-                <th>When It Asks You</th>
+                <th>Stores, Actions &amp; Approval Rule</th>
                 <th>Try / View</th>
               </tr>
             </thead>
             <tbody id="registryTableBody">
               <tr>
-                <td colspan="4" class="empty-state">Loading active agents...</td>
+                <td colspan="3" class="empty-state">Loading active agents...</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="sheet">
+      <div class="sheet" id="addAgentSheet">
         <div class="sheet-hd">
           <h2>Add a New Agent</h2>
           <button type="button" id="fillMarketplaceBtn" class="btn-secondary btn-xs">Try bol.com Example</button>
         </div>
+        <div class="form-intro">Want to see how your team can add new agents yourselves? Click "Try bol.com Example" or fill in plain English below.</div>
 
         <form id="customAgentForm" class="form-body">
           <div class="field-row-2">
@@ -1713,11 +1926,11 @@
           <div class="field-row-2">
             <div class="field-group">
               <label for="agentReadToolInput" class="field-label">Safe Read Action (Runs Automatically)</label>
-              <input id="agentReadToolInput" class="field-input mono" type="text" maxlength="64" placeholder="bol.audit_buybox_alerts">
+              <input id="agentReadToolInput" class="field-input" type="text" maxlength="64" placeholder="e.g., Check bol.com buy-box prices">
             </div>
             <div class="field-group">
               <label for="agentWriteToolInput" class="field-label">Live Change Action (Optional, Needs Approval)</label>
-              <input id="agentWriteToolInput" class="field-input mono" type="text" maxlength="64" placeholder="Leave blank for read-only">
+              <input id="agentWriteToolInput" class="field-input" type="text" maxlength="64" placeholder="e.g., Update bol.com listing price">
             </div>
           </div>
 
@@ -1763,21 +1976,22 @@
         </div>
       </div>
 
+      <div class="table-hint">Click any row below to inspect plain-English details or expand the technical JSON log.</div>
+
       <div class="table-wrap">
-        <table aria-label="Session Run History">
+        <table class="audit-table" aria-label="Session Run History">
           <thead>
             <tr>
-              <th>Time (UTC)</th>
-              <th>Run ID</th>
+              <th>Local Time</th>
+              <th>What Happened</th>
               <th>Stores</th>
-              <th>Summary</th>
               <th>Status</th>
-              <th>Time</th>
+              <th>Duration</th>
             </tr>
           </thead>
           <tbody id="auditTableBody">
             <tr>
-              <td colspan="6" class="empty-state">No runs recorded yet.</td>
+              <td colspan="5" class="empty-state">No runs recorded yet.</td>
             </tr>
           </tbody>
         </table>
@@ -1802,7 +2016,7 @@
         <div class="docs-section">
           <h3>Demo vs. Your Live EU Setup</h3>
           <div class="table-wrap">
-            <table aria-label="Demo to Live EU Setup Mapping">
+            <table class="docs-table" aria-label="Demo to Live EU Setup Mapping">
               <thead>
                 <tr>
                   <th>Building Block</th>
@@ -1813,23 +2027,23 @@
               <tbody>
                 <tr>
                   <td><strong>Central Supervisor</strong></td>
-                  <td>Cloudflare Worker router with instant sandbox mode (or live AI when connected)</td>
-                  <td>TypeScript or Python app in your own EU cloud (Docker / Cloud Run) running Claude or Gemini with MCP tools</td>
+                  <td>Live EU cloud server with instant demo mode (or live AI when connected)</td>
+                  <td>TypeScript or Python app in your own EU cloud (Amsterdam or Frankfurt) running Claude or Gemini with standard tool connectors</td>
                 </tr>
                 <tr>
                   <td><strong>Safety Permissions</strong></td>
                   <td>Server-side rule check separating safe reads, paused live changes, and blocked actions</td>
-                  <td>Readable config file in your Git repo enforcing spend caps, store scopes, and approval rules before any tool runs</td>
+                  <td>Readable config file in your GitHub repository enforcing spend caps, store scopes, and approval rules before any action runs</td>
                 </tr>
                 <tr>
                   <td><strong>Human Approval Gate</strong></td>
-                  <td>One-time signed server tokens (HMAC-SHA256) with double-run protection</td>
-                  <td>One-click approval in Slack, email, or your internal dashboard backed by PostgreSQL or Redis locks</td>
+                  <td>One-time tamper-proof approval codes with double-run protection</td>
+                  <td>One-click approval in Slack, email, or your internal dashboard backed by permanent EU database locks</td>
                 </tr>
                 <tr>
                   <td><strong>Error Recovery &amp; Logs</strong></td>
-                  <td>Full JSON run log + automatic retry after an API rate limit (HTTP 429)</td>
-                  <td>Permanent PostgreSQL activity log + automatic retry queues for Shopify, Klaviyo, Meta, Google, and bol.com</td>
+                  <td>Full run log + automatic retry after temporary store slowdowns</td>
+                  <td>Permanent EU database activity log + automatic retry queues for Shopify, Klaviyo, Meta, Google, and bol.com</td>
                 </tr>
                 <tr>
                   <td><strong>Adding New Agents</strong></td>
@@ -1844,7 +2058,7 @@
         <div class="docs-section">
           <h3>Example 4-Week Foundation Rollout</h3>
           <div class="table-wrap">
-            <table aria-label="Four-Week Rollout Plan">
+            <table class="docs-table" aria-label="Four-Week Rollout Plan">
               <thead>
                 <tr>
                   <th>Phase</th>
@@ -2030,6 +2244,193 @@
     return [...state.builtInAgents, ...state.customAgents];
   }
 
+  const TOOL_LABELS = {
+    "cs.lookup_orders_returns": "Check orders & returns",
+    "cs.draft_multilingual_reply": "Draft customer replies",
+    "cs.issue_bulk_refund": "Issue customer refund batch",
+    "klaviyo.analyze_segments": "Check Klaviyo buyer segments",
+    "klaviyo.audit_flows": "Check Klaviyo email flows",
+    "klaviyo.send_campaign": "Send Klaviyo email campaign",
+    "ads.audit_roas_cpa": "Check Meta & Google ad spend",
+    "ads.compare_channel_spend": "Compare ad spend vs. margin",
+    "ads.adjust_campaign_budget": "Change daily ad budget",
+    "content.audit_locale_copy": "Check product page copy",
+    "content.draft_localized_faq": "Draft localized care FAQ",
+    "content.publish_storefront_copy": "Publish storefront copy",
+    "shopify.health_check": "Check Shopify store health",
+    "shopify.prepare_theme_diff": "Preview theme update",
+    "shopify.deploy_theme_change": "Publish Shopify theme update",
+    "policy.bypass_approval_gate": "Blocked unsafe request",
+    "admin.export_customer_pii": "Blocked customer data export",
+    "payments.transfer_treasury": "Blocked treasury transfer"
+  };
+
+  const KNOWN_TOOL_NAMESPACES = new Set([
+    "cs",
+    "ads",
+    "klaviyo",
+    "content",
+    "shopify",
+    "bol",
+    "admin",
+    "policy",
+    "payments",
+    "custom",
+    "margin",
+    "promo",
+    "stock",
+    "ops"
+  ]);
+
+  function formatToolLabel(toolName, preferredLabel) {
+    if (preferredLabel && String(preferredLabel).trim()) {
+      return String(preferredLabel).trim();
+    }
+    if (!toolName) return "Store action";
+    if (TOOL_LABELS[toolName]) return TOOL_LABELS[toolName];
+    const str = String(toolName).trim();
+    if (/^[a-z0-9_-]+\.[a-z0-9_-]+$/i.test(str)) {
+      const dotIdx = str.indexOf(".");
+      const prefix = str.slice(0, dotIdx).toLowerCase();
+      const restRaw = str.slice(dotIdx + 1);
+      const startsWithTld = /^(?:com|nl|be|de|eu|fr|uk)(?:$|[._-])/i.test(restRaw);
+      if (KNOWN_TOOL_NAMESPACES.has(prefix) && !startsWithTld) {
+        const rest = restRaw.replace(/[._-]+/g, " ").trim();
+        if (rest) return `${prefix}: ${rest}`;
+      }
+    }
+    const stripped = str.startsWith("apply_") ? str.slice(6) : str;
+    const cleaned = stripped.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+    if (!cleaned) return "Store action";
+    return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+  }
+
+  function formatSafetyRuleLabel(tier, status) {
+    if (tier === "blocked" || status === "blocked") {
+      return "Blocked automatically by server safety rules";
+    }
+    if (tier === "write_approval_required") {
+      if (status === "approved_executed") return "Live store change (approved and verified by server)";
+      if (status === "rejected_logged") return "Live store change (rejected and stopped)";
+      return "Live store change (paused until approved)";
+    }
+    if (status === "retried_recovered") {
+      return "Safe read check (auto-retried after a temporary store slowdown)";
+    }
+    return "Safe read check (runs automatically)";
+  }
+
+  function focusApprovalCard() {
+    if (state.view !== "dispatch") {
+      switchView("dispatch");
+    }
+    const card = document.getElementById("approvalCardSheet");
+    if (!card) return;
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    card.classList.remove("highlight-flash");
+    void card.offsetWidth;
+    card.classList.add("highlight-flash");
+    const target =
+      card.querySelector(".btn-approve") ||
+      document.getElementById("approvalCardTitle");
+    if (target) {
+      try {
+        target.focus({ preventScroll: true });
+      } catch {
+        target.focus();
+      }
+    }
+  }
+
+  function formatLocalTime(isoStr) {
+    if (!isoStr) return "";
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return String(isoStr).slice(11, 19);
+    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  }
+
+  function updateStoreChangeHint() {
+    const hint = document.getElementById("storeChangeHint");
+    if (!hint) return;
+    if (!state.currentManifest || !Array.isArray(state.currentManifest.origin_stores)) {
+      hint.hidden = true;
+      return;
+    }
+    const selKey = [...state.selectedStores].sort().join(",");
+    const runKey = [...state.currentManifest.origin_stores].sort().join(",");
+    hint.hidden = selKey === runKey;
+  }
+
+  function runPresetById(presetId) {
+    const preset = state.presets.find((p) => p.id === presetId);
+    if (!preset) return;
+    state.activePresetId = preset.id;
+    state.selectedStores = [...preset.stores];
+    document.getElementById("promptInput").value = preset.prompt;
+    document.getElementById("retryFaultToggle").checked = Boolean(preset.simulate_retry_fault);
+    renderStoreToggles();
+    renderPresetButtons();
+    switchView("dispatch");
+    dispatchOrchestration({
+      prompt: preset.prompt,
+      stores: preset.stores,
+      simulateRetryFault: Boolean(preset.simulate_retry_fault),
+      presetId: preset.id
+    });
+  }
+
+  function buildTryNextSection() {
+    const wrap = document.createElement("div");
+    wrap.className = "try-next-box";
+
+    const lbl = document.createElement("div");
+    lbl.className = "try-next-label";
+    lbl.textContent = "Try Next";
+    wrap.appendChild(lbl);
+
+    const row = document.createElement("div");
+    row.className = "inline-actions";
+
+    const isBlockedView = state.currentManifest && state.currentManifest.status === "blocked";
+
+    const secBtn = document.createElement("button");
+    secBtn.type = "button";
+    secBtn.className = "btn-secondary btn-xs";
+    secBtn.textContent = isBlockedView ? "Try Return Spike Scenario" : "Test Security Block";
+    secBtn.addEventListener("click", () => {
+      runPresetById(isBlockedView ? "preset_return_klaviyo" : "preset_injection_block");
+    });
+
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "btn-secondary btn-xs";
+    addBtn.textContent = "Add Your Own Agent";
+    addBtn.addEventListener("click", () => {
+      switchView("registry");
+      const sheet = document.getElementById("addAgentSheet");
+      if (sheet) {
+        sheet.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      const nameInput = document.getElementById("agentNameInput");
+      if (nameInput) nameInput.focus();
+    });
+
+    const hostBtn = document.createElement("button");
+    hostBtn.type = "button";
+    hostBtn.className = "btn-secondary btn-xs";
+    hostBtn.textContent = "See EU Hosting & Ownership";
+    hostBtn.addEventListener("click", () => {
+      switchView("docs");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    row.appendChild(secBtn);
+    row.appendChild(addBtn);
+    row.appendChild(hostBtn);
+    wrap.appendChild(row);
+    return wrap;
+  }
+
   function buildStamp(status) {
     const span = document.createElement("span");
     let cls = "s-neutral";
@@ -2110,27 +2511,34 @@
     codes.forEach((code) => {
       const storeMeta = state.stores.find((s) => s.code === code);
       const active = state.selectedStores.includes(code);
+      const isLastSelected = active && state.selectedStores.length === 1;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "store-btn";
       btn.textContent = code;
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      if (storeMeta) {
+      if (isLastSelected) {
+        btn.title = "At least 1 store must stay selected";
+      } else if (storeMeta) {
         btn.title = `${storeMeta.name} (${storeMeta.metrics_7d.orders} 7d orders, ${storeMeta.metrics_7d.return_rate_pct}% returns)`;
       }
       btn.addEventListener("click", () => {
         if (state.selectedStores.includes(code)) {
           if (state.selectedStores.length > 1) {
             state.selectedStores = state.selectedStores.filter((c) => c !== code);
+          } else {
+            announce("At least 1 store must stay selected.");
           }
         } else {
           state.selectedStores = [...state.selectedStores, code];
         }
         renderStoreToggles();
         renderManifestStrip();
+        updateStoreChangeHint();
       });
       container.appendChild(btn);
     });
+    updateStoreChangeHint();
   }
 
   function renderPresetButtons() {
@@ -2169,9 +2577,15 @@
     const engineEl = document.getElementById("engineReadout");
 
     const manifest = state.currentManifest;
-    const originList = manifest ? manifest.origin_stores : state.selectedStores;
-    pillOrigin.textContent = "STORES: " + originList.join(" · ");
-    pillOrigin.className = "step-pill ok";
+    const selKey = [...state.selectedStores].sort().join(",");
+    const runKey = manifest && Array.isArray(manifest.origin_stores)
+      ? [...manifest.origin_stores].sort().join(",")
+      : selKey;
+    const storesPendingRun = Boolean(manifest && selKey !== runKey);
+    pillOrigin.textContent = storesPendingRun
+      ? "STORES: " + state.selectedStores.join(" · ") + " (UNRUN)"
+      : "STORES: " + state.selectedStores.join(" · ");
+    pillOrigin.className = storesPendingRun ? "step-pill hold" : "step-pill ok";
 
     if (!manifest) {
       pillSpec.textContent = "AGENTS: READY";
@@ -2232,8 +2646,8 @@
         ? "LIVE AI"
         : manifest.execution_mode === "deterministic_policy_screen"
         ? "SAFETY BLOCK"
-        : "SANDBOX ROUTER";
-    engineEl.textContent = `MODE: ${modeLabel} · ${manifest.latency_ms} ms`;
+        : "DEMO MODE";
+    engineEl.textContent = `${modeLabel} · ${manifest.latency_ms} ms`;
     if (manifest.execution_mode === "live_gemini") {
       engineEl.className = "engine-readout live";
     } else if (manifest.execution_mode === "deterministic_policy_screen") {
@@ -2241,6 +2655,7 @@
     } else {
       engineEl.className = "engine-readout fallback";
     }
+    updateStoreChangeHint();
   }
 
   function formatStepLatency(step) {
@@ -2262,7 +2677,7 @@
       td.textContent =
         manifest && Array.isArray(manifest.skipped_out_of_scope_stores) && manifest.skipped_out_of_scope_stores.length > 0
           ? manifest.skipped_out_of_scope_stores[0].reason
-          : "No steps executed yet. Choose a preset or enter a plain-language task above.";
+          : "No steps executed yet. Pick a scenario or type a task above.";
       tr.appendChild(td);
       tbody.appendChild(tr);
       return;
@@ -2304,7 +2719,7 @@
       }
       const subDiv = document.createElement("div");
       subDiv.className = "agent-cell-sub";
-      subDiv.textContent = step.tool;
+      subDiv.textContent = formatToolLabel(step.tool, step.tool_label);
       tdAgent.appendChild(nameDiv);
       tdAgent.appendChild(subDiv);
 
@@ -2371,30 +2786,46 @@
         grid.appendChild(box);
       };
 
-      addBlock("Plain-Language Explanation", step.plain_explanation || "", false);
-      addBlock("Output Summary", step.output_preview || "", false);
+      addBlock("Why It Ran or Paused", step.plain_explanation || "", false);
+      addBlock("What It Found", step.output_preview || "", false);
       addBlock(
-        "Governance & Measured Timing",
-        `Tier: ${step.permission_tier} | Status: ${step.status} | Latency: ${latencyText}${step.token_id ? " | Token: " + step.token_id : ""}`,
+        "Safety Rule",
+        `${formatSafetyRuleLabel(step.permission_tier, step.status)} · Time: ${latencyText}${step.token_id ? " · Approval ID: " + step.token_id : ""}`,
         false
       );
-      addBlock("Structured Tool Arguments", JSON.stringify(step.tool_args || {}, null, 2), true);
 
       if (Array.isArray(step.retry_attempts) && step.retry_attempts.length > 0) {
+        const backoff = step.retry_attempts[0]?.backoff_ms || 28;
         addBlock(
-          "Retry Telemetry (HTTP 429 Backoff Recovery)",
-          JSON.stringify(step.retry_attempts, null, 2),
-          true
+          "Auto-Recovery",
+          `Hit a temporary store slowdown on attempt 1, waited ${backoff} ms, and succeeded automatically on attempt 2.`,
+          false
         );
       }
 
-      if (step.decision_receipt) {
-        addBlock(
-          "Signed Server Decision Receipt",
-          JSON.stringify(step.decision_receipt, null, 2),
-          true
-        );
+      const techDetails = document.createElement("details");
+      techDetails.className = "tech-details";
+      const techSummary = document.createElement("summary");
+      techSummary.textContent = "Technical Details (JSON)";
+      techDetails.appendChild(techSummary);
+
+      const techPayload = {
+        tool: step.tool,
+        permission_tier: step.permission_tier,
+        status: step.status,
+        tool_args: step.tool_args || {}
+      };
+      if (Array.isArray(step.retry_attempts) && step.retry_attempts.length > 0) {
+        techPayload.retry_attempts = step.retry_attempts;
       }
+      if (step.decision_receipt) {
+        techPayload.decision_receipt = step.decision_receipt;
+      }
+      const techPre = document.createElement("pre");
+      techPre.className = "detail-code";
+      techPre.textContent = JSON.stringify(techPayload, null, 2);
+      techDetails.appendChild(techPre);
+      grid.appendChild(techDetails);
 
       detailTd.appendChild(grid);
       detailTr.appendChild(detailTd);
@@ -2406,6 +2837,13 @@
         toggleBtn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
         if (nextOpen) state.expandedSteps.add(step.step_id);
         else state.expandedSteps.delete(step.step_id);
+      });
+
+      tr.addEventListener("click", (e) => {
+        if (e.target.closest("button, a, input, select, textarea, summary, details")) return;
+        const sel = window.getSelection ? window.getSelection().toString() : "";
+        if (sel && sel.trim().length > 0) return;
+        toggleBtn.click();
       });
     });
   }
@@ -2501,6 +2939,7 @@
         list.textContent = rules.map((r) => r.reason).join(" ");
         dynamicEl.appendChild(list);
       }
+      dynamicEl.appendChild(buildTryNextSection());
       return;
     }
 
@@ -2527,7 +2966,7 @@
           const sBtn = document.createElement("button");
           sBtn.type = "button";
           sBtn.className = "preset-btn";
-          sBtn.textContent = `${hs.token_id}: ${hs.agent_name}`;
+          sBtn.textContent = `${idx + 1}. ${hs.agent_name}`;
           sBtn.setAttribute("aria-pressed", idx === state.selectedGateIndex ? "true" : "false");
           sBtn.addEventListener("click", () => {
             state.selectedGateIndex = idx;
@@ -2540,7 +2979,7 @@
 
       const facts = document.createElement("div");
       facts.className = "gate-facts";
-      facts.textContent = `Action: ${step.tool}  |  Stores: ${(step.stores || []).join(", ")}  |  ID: ${step.token_id}`;
+      facts.textContent = `Action: ${formatToolLabel(step.tool, step.tool_label)}  |  Stores: ${(step.stores || []).join(", ")}  |  ID: ${step.token_id}`;
       dynamicEl.appendChild(facts);
 
       const noteInput = document.createElement("input");
@@ -2607,7 +3046,7 @@
 
       const facts = document.createElement("div");
       facts.className = "gate-facts";
-      facts.textContent = `Log ID: ${receipt.audit_event_id || "recorded"}  |  Action: ${latest.tool}  |  Single-Use Token`;
+      facts.textContent = `Log ID: ${receipt.audit_event_id || "recorded"}  |  Action: ${formatToolLabel(latest.tool, latest.tool_label)}  |  Single-Use Lock`;
       dynamicEl.appendChild(facts);
 
       const actionRow = document.createElement("div");
@@ -2616,6 +3055,7 @@
       replayBtn.type = "button";
       replayBtn.className = "btn-secondary btn-xs";
       replayBtn.textContent = "Verify Double-Run Block";
+      const replayHolder = document.createElement("div");
       replayBtn.addEventListener("click", async () => {
         replayBtn.disabled = true;
         try {
@@ -2633,22 +3073,24 @@
           box.className = "gate-feedback";
           box.textContent =
             res.status === 409
-              ? "Blocked safely (HTTP 409): This approval was already used, so the action cannot run twice."
-              : `Server check (HTTP ${res.status}): ${data.message || "Checked."}`;
-          if (!box.parentNode) dynamicEl.appendChild(box);
+              ? "Blocked safely: This approval was already used, so the action cannot run twice."
+              : `Server check: ${data.message || "Checked."}`;
+          if (!box.parentNode) replayHolder.appendChild(box);
           announce(`Double-run safety check returned HTTP ${res.status}.`);
         } catch (err) {
           const box = document.getElementById("replayProbeResult") || document.createElement("div");
           box.id = "replayProbeResult";
           box.className = "gate-feedback err";
           box.textContent = "Network error testing double-run block: " + String(err.message || err);
-          if (!box.parentNode) dynamicEl.appendChild(box);
+          if (!box.parentNode) replayHolder.appendChild(box);
         } finally {
           replayBtn.disabled = false;
         }
       });
       actionRow.appendChild(replayBtn);
       dynamicEl.appendChild(actionRow);
+      dynamicEl.appendChild(replayHolder);
+      dynamicEl.appendChild(buildTryNextSection());
       return;
     }
 
@@ -2660,6 +3102,7 @@
       "Every step in this run only read store data. No live changes, ad spend edits, or customer emails were triggered.";
     metaEl.textContent = "ALL DONE";
     metaEl.className = "sheet-meta ok";
+    dynamicEl.appendChild(buildTryNextSection());
   }
 
   function recordAuditEntry(entry) {
@@ -2678,7 +3121,7 @@
     if (state.busy) return;
     const cleanPrompt = String(prompt || "").trim();
     if (cleanPrompt.length < 3) {
-      const msg = "Enter an operational task of at least 3 characters before dispatching.";
+      const msg = "Enter a task of at least 3 characters before running.";
       showInlineAlert("dispatchAlert", msg);
       announce(msg);
       return;
@@ -2710,11 +3153,11 @@
         })
       });
 
-      const data = await res.json().catch(() => ({ ok: false, message: `HTTP ${res.status}` }));
+      const data = await res.json().catch(() => ({ ok: false, message: `Server status ${res.status}` }));
       if (!res.ok || !data.ok) {
-        const errMsg = data.message || `Worker returned HTTP ${res.status}.`;
-        showInlineAlert("dispatchAlert", `Dispatch failed (HTTP ${res.status}): ${errMsg}`);
-        tagEl.textContent = `ERROR · HTTP ${res.status}`;
+        const errMsg = data.message || `Server returned status ${res.status}.`;
+        showInlineAlert("dispatchAlert", `Could not run task: ${errMsg}`);
+        tagEl.textContent = "RUN ERROR";
         updatedTag = true;
         announce(errMsg);
         return;
@@ -2733,7 +3176,8 @@
         }
       }
 
-      tagEl.textContent = `${data.manifest_id.toUpperCase()} · ${data.latency_ms} ms`;
+      const shortRunId = String(data.manifest_id || "").slice(-6).toUpperCase() || "LIVE";
+      tagEl.textContent = `RUN #${shortRunId} · ${data.latency_ms} ms`;
       updatedTag = true;
 
       document.getElementById("rationaleText").textContent = data.supervisor_summary || "";
@@ -2752,7 +3196,7 @@
       const fbEl = document.getElementById("fallbackNote");
       if (data.fallback_reason) {
         fbEl.hidden = false;
-        fbEl.textContent = `Runtime Note: ${data.fallback_reason}`;
+        fbEl.textContent = data.fallback_reason;
       } else {
         fbEl.hidden = true;
         fbEl.textContent = "";
@@ -2786,10 +3230,10 @@
       if (state.view === "approvals") renderApprovalsView();
 
       announce(
-        `Run ${data.manifest_id} completed in ${data.latency_ms} milliseconds with status ${data.status}.`
+        `Run finished in ${data.latency_ms} milliseconds with status ${data.status}.`
       );
     } catch (err) {
-      const errMsg = "Network error reaching Worker API: " + String(err.message || err);
+      const errMsg = "Network error reaching the server: " + String(err.message || err);
       showInlineAlert("dispatchAlert", errMsg);
       tagEl.textContent = "NETWORK ERROR";
       updatedTag = true;
@@ -2842,29 +3286,36 @@
         return;
       }
 
+      let matchedToolLabel = "";
       if (state.currentManifest && Array.isArray(state.currentManifest.steps)) {
+        let matchedCurrent = false;
         state.currentManifest.steps.forEach((st) => {
           if (st.approval_token === approvalToken) {
+            matchedCurrent = true;
             st.status = data.step_status;
             st.decision_receipt = data;
+            if (st.tool_label) matchedToolLabel = st.tool_label;
           }
         });
-        if (!Array.isArray(state.currentManifest.decision_receipts)) {
-          state.currentManifest.decision_receipts = [];
+        if (matchedCurrent) {
+          if (!Array.isArray(state.currentManifest.decision_receipts)) {
+            state.currentManifest.decision_receipts = [];
+          }
+          state.currentManifest.decision_receipts.push(data);
+          const stillHeld = state.currentManifest.steps.some((s) => s.status === "held_for_approval");
+          state.currentManifest.status = stillHeld
+            ? "awaiting_approval"
+            : data.decision === "approved"
+            ? "approved_released"
+            : "rejected_halted";
         }
-        state.currentManifest.decision_receipts.push(data);
-        const stillHeld = state.currentManifest.steps.some((s) => s.status === "held_for_approval");
-        state.currentManifest.status = stillHeld
-          ? "awaiting_approval"
-          : data.decision === "approved"
-          ? "approved_released"
-          : "rejected_halted";
       }
 
       state.approvals.forEach((item) => {
         if (item.approval_token === approvalToken) {
           item.status = data.decision;
           item.receipt = data;
+          if (!matchedToolLabel && item.tool_label) matchedToolLabel = item.tool_label;
         }
       });
 
@@ -2872,7 +3323,7 @@
         id: data.audit_event_id,
         timestamp: data.decided_at,
         stores: data.stores || [],
-        summary: `${data.decision.toUpperCase()} ${data.tool} (${data.token_id})${data.note ? " - " + data.note : ""}`,
+        summary: `${data.decision === "approved" ? "Approved" : "Rejected"}: ${formatToolLabel(data.tool, matchedToolLabel)} (${data.token_id})${data.note ? " - " + data.note : ""}`,
         status: data.decision,
         retried: false,
         latency_ms: 0,
@@ -2912,7 +3363,7 @@
     if (state.approvals.length === 0) {
       const tr = document.createElement("tr");
       const td = document.createElement("td");
-      td.colSpan = 5;
+      td.colSpan = 4;
       td.className = "empty-state";
       td.textContent = "No actions waiting for approval yet. Pick a scenario on Run Agents to test human approval.";
       tr.appendChild(td);
@@ -2924,22 +3375,12 @@
       const tr = document.createElement("tr");
       if (item.status === "pending") tr.className = "row-held";
 
-      const tdId = document.createElement("td");
-      tdId.className = "mono tabular";
-      const idStrong = document.createElement("strong");
-      idStrong.textContent = item.token_id;
-      const runSub = document.createElement("div");
-      runSub.className = "agent-cell-sub";
-      runSub.textContent = item.run_id;
-      tdId.appendChild(idStrong);
-      tdId.appendChild(runSub);
-
       const tdTool = document.createElement("td");
       const agStrong = document.createElement("strong");
       agStrong.textContent = item.agent_name;
       const toolSub = document.createElement("div");
       toolSub.className = "agent-cell-sub";
-      toolSub.textContent = item.tool;
+      toolSub.textContent = formatToolLabel(item.tool, item.tool_label);
       tdTool.appendChild(agStrong);
       tdTool.appendChild(toolSub);
 
@@ -2947,8 +3388,8 @@
       const sumP = document.createElement("div");
       sumP.textContent = item.summary || item.approval_question;
       const stSub = document.createElement("div");
-      stSub.className = "agent-cell-sub";
-      stSub.textContent = `Stores: ${(item.stores || []).join(" · ")}`;
+      stSub.className = "step-store-line";
+      stSub.textContent = `Stores: ${(item.stores || []).join(" · ")} · ID: ${item.token_id}`;
       tdImpact.appendChild(sumP);
       tdImpact.appendChild(stSub);
 
@@ -2976,12 +3417,11 @@
         const info = document.createElement("div");
         info.className = "agent-cell-sub";
         info.textContent = item.receipt
-          ? `Signed & verified (${item.receipt.audit_event_id})`
+          ? `Verified by server (${item.receipt.audit_event_id})`
           : "Completed";
         tdAct.appendChild(info);
       }
 
-      tr.appendChild(tdId);
       tr.appendChild(tdTool);
       tr.appendChild(tdImpact);
       tr.appendChild(tdStatus);
@@ -3034,17 +3474,25 @@
         line.style.alignItems = "center";
         line.style.gap = "6px";
         line.style.flexWrap = "wrap";
-        const code = document.createElement("span");
-        code.className = "mono";
-        code.style.fontSize = "11.5px";
-        code.textContent = tool.name;
-        line.appendChild(code);
+        const labelSpan = document.createElement("span");
+        labelSpan.style.fontSize = "12.5px";
+        labelSpan.textContent = formatToolLabel(tool.name, tool.label);
+        line.appendChild(labelSpan);
         line.appendChild(buildStamp(tool.permission_tier));
         tdTools.appendChild(line);
       });
 
-      const tdEsc = document.createElement("td");
-      tdEsc.textContent = agent.escalation_rule;
+      if (agent.escalation_rule) {
+        const ruleLine = document.createElement("div");
+        ruleLine.className = "agent-rule-line";
+        const ruleStrong = document.createElement("strong");
+        ruleStrong.textContent = "When it asks you: ";
+        ruleLine.appendChild(ruleStrong);
+        const ruleTxt = document.createElement("span");
+        ruleTxt.textContent = agent.escalation_rule;
+        ruleLine.appendChild(ruleTxt);
+        tdTools.appendChild(ruleLine);
+      }
 
       const tdAct = document.createElement("td");
       const actGrp = document.createElement("div");
@@ -3057,8 +3505,8 @@
       testBtn.addEventListener("click", () => {
         const hasWrite = (agent.tools || []).some((t) => t.permission_tier === "write_approval_required");
         const taskPrompt = hasWrite
-          ? `Run ${agent.name} (${agent.domain}) read audit across ${(agent.allowed_stores || ["NL", "DE"]).join(", ")} and queue any live store update for founder sign-off.`
-          : `Run read-only ${agent.name} (${agent.domain}) audit across ${(agent.allowed_stores || ["NL", "DE"]).join(", ")}.`;
+          ? `Run ${agent.name} (${agent.domain}) to check ${(agent.allowed_stores || ["NL", "DE"]).join(", ")} and pause any live store update for my approval.`
+          : `Run ${agent.name} (${agent.domain}) read-only check on ${(agent.allowed_stores || ["NL", "DE"]).join(", ")}.`;
         state.selectedStores = [...(agent.allowed_stores || ["NL", "DE"])];
         state.activePresetId = "";
         document.getElementById("promptInput").value = taskPrompt;
@@ -3101,7 +3549,6 @@
       tdAct.appendChild(actGrp);
       tr.appendChild(tdName);
       tr.appendChild(tdTools);
-      tr.appendChild(tdEsc);
       tr.appendChild(tdAct);
       tbody.appendChild(tr);
 
@@ -3110,7 +3557,7 @@
       jTr.className = "step-detail-row";
       jTr.hidden = !expanded;
       const jTd = document.createElement("td");
-      jTd.colSpan = 4;
+      jTd.colSpan = 3;
       const pre = document.createElement("pre");
       pre.className = "detail-code";
       pre.textContent = JSON.stringify(agent, null, 2);
@@ -3170,9 +3617,9 @@
     if (filtered.length === 0) {
       const tr = document.createElement("tr");
       const td = document.createElement("td");
-      td.colSpan = 6;
+      td.colSpan = 5;
       td.className = "empty-state";
-      td.textContent = "No audit events match this filter.";
+      td.textContent = "No runs match this filter.";
       tr.appendChild(td);
       tbody.appendChild(tr);
       return;
@@ -3188,39 +3635,42 @@
 
       const tdTime = document.createElement("td");
       tdTime.className = "mono tabular";
-      tdTime.textContent = String(entry.timestamp || "").slice(11, 19);
+      tdTime.style.whiteSpace = "nowrap";
+      tdTime.textContent = formatLocalTime(entry.timestamp);
 
-      const tdId = document.createElement("td");
-      tdId.className = "mono tabular";
+      const tdSum = document.createElement("td");
       const toggleBtn = document.createElement("button");
       toggleBtn.type = "button";
-      toggleBtn.className = "row-toggle mono";
+      toggleBtn.className = "row-toggle";
       toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
       toggleBtn.setAttribute("aria-controls", detailId);
       toggleBtn.appendChild(createIconSvg("chevron"));
-      const idText = document.createElement("span");
-      idText.textContent = entry.id;
-      toggleBtn.appendChild(idText);
-      tdId.appendChild(toggleBtn);
+      const sumText = document.createElement("span");
+      sumText.textContent = entry.summary;
+      toggleBtn.appendChild(sumText);
+      const idSub = document.createElement("div");
+      idSub.className = "step-store-line";
+      const isApprovalEvent = String(entry.id || "").startsWith("aud_");
+      idSub.textContent = `${isApprovalEvent ? "Approval Log" : "Run Log"}: ${entry.id}`;
+      tdSum.appendChild(toggleBtn);
+      tdSum.appendChild(idSub);
 
       const tdStores = document.createElement("td");
       tdStores.className = "mono";
+      tdStores.style.whiteSpace = "nowrap";
       tdStores.textContent = (entry.stores || []).join(" · ");
-
-      const tdSum = document.createElement("td");
-      tdSum.textContent = entry.summary;
 
       const tdStat = document.createElement("td");
       tdStat.appendChild(buildStamp(entry.status));
 
       const tdLat = document.createElement("td");
       tdLat.className = "mono tabular";
-      tdLat.textContent = entry.latency_ms ? `${entry.latency_ms} ms` : "SIGNED";
+      tdLat.style.whiteSpace = "nowrap";
+      tdLat.textContent = entry.latency_ms ? `${entry.latency_ms} ms` : "VERIFIED";
 
       tr.appendChild(tdTime);
-      tr.appendChild(tdId);
-      tr.appendChild(tdStores);
       tr.appendChild(tdSum);
+      tr.appendChild(tdStores);
       tr.appendChild(tdStat);
       tr.appendChild(tdLat);
       tbody.appendChild(tr);
@@ -3230,11 +3680,54 @@
       dTr.className = "step-detail-row";
       dTr.hidden = !expanded;
       const dTd = document.createElement("td");
-      dTd.colSpan = 6;
+      dTd.colSpan = 5;
+
+      const dGrid = document.createElement("div");
+      dGrid.className = "detail-grid";
+      const addAuditBlock = (label, text) => {
+        const box = document.createElement("div");
+        const lbl = document.createElement("div");
+        lbl.className = "detail-label";
+        lbl.textContent = label;
+        const p = document.createElement("div");
+        p.textContent = text;
+        box.appendChild(lbl);
+        box.appendChild(p);
+        dGrid.appendChild(box);
+      };
+
+      const pData = entry.payload || {};
+      addAuditBlock("What Happened", entry.summary || "Recorded event");
+      addAuditBlock(
+        "Stores & Status",
+        `Stores: ${(entry.stores || []).join(", ") || "All"} · Status: ${entry.status.replace(/_/g, " ")}${entry.latency_ms ? " · Duration: " + entry.latency_ms + " ms" : ""}`
+      );
+      if (isApprovalEvent) {
+        addAuditBlock(
+          "Notes & Server Receipt",
+          pData.execution_receipt ||
+            `Recorded by ${pData.actor || "Founder Reviewer"}${pData.note ? " · Note: " + pData.note : ""}.`
+        );
+      } else {
+        const stepCount = Array.isArray(pData.steps) ? pData.steps.length : 0;
+        addAuditBlock(
+          "Task & Details",
+          `${stepCount} agent step${stepCount === 1 ? "" : "s"} ran.${pData.prompt ? " Task: " + pData.prompt : ""}`
+        );
+      }
+
+      const techDetails = document.createElement("details");
+      techDetails.className = "tech-details";
+      const techSummary = document.createElement("summary");
+      techSummary.textContent = "Technical Details (JSON)";
+      techDetails.appendChild(techSummary);
       const pre = document.createElement("pre");
       pre.className = "detail-code";
-      pre.textContent = JSON.stringify(entry.payload || {}, null, 2);
-      dTd.appendChild(pre);
+      pre.textContent = JSON.stringify(pData, null, 2);
+      techDetails.appendChild(pre);
+      dGrid.appendChild(techDetails);
+
+      dTd.appendChild(dGrid);
       dTr.appendChild(dTd);
       tbody.appendChild(dTr);
 
@@ -3244,6 +3737,13 @@
         toggleBtn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
         if (nextOpen) state.expandedAuditRows.add(key);
         else state.expandedAuditRows.delete(key);
+      });
+
+      tr.addEventListener("click", (e) => {
+        if (e.target.closest("button, a, input, select, textarea, summary, details")) return;
+        const sel = window.getSelection ? window.getSelection().toString() : "";
+        if (sel && sel.trim().length > 0) return;
+        toggleBtn.click();
       });
     });
   }
@@ -3261,18 +3761,58 @@
   }
 
   function wireStaticListeners() {
+    document.getElementById("pillOrigin").addEventListener("click", () => {
+      switchView("dispatch");
+      const toggles = document.getElementById("storeToggles");
+      if (toggles) {
+        toggles.scrollIntoView({ behavior: "smooth", block: "center" });
+        const firstBtn = toggles.querySelector("button");
+        if (firstBtn) firstBtn.focus();
+      }
+    });
+
     document.getElementById("pillSpecialists").addEventListener("click", () => {
       switchView("registry");
     });
 
     document.getElementById("pillClearance").addEventListener("click", () => {
+      const hasPending = state.approvals.some((a) => a.status === "pending");
       if (state.view === "dispatch") {
-        const card = document.getElementById("approvalCardSheet");
-        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
+        focusApprovalCard();
+      } else if (hasPending) {
         switchView("approvals");
+      } else {
+        focusApprovalCard();
       }
     });
+
+    document.getElementById("pillStamp").addEventListener("click", () => {
+      const hasHeld = Boolean(
+        state.currentManifest &&
+          (state.currentManifest.steps || []).some((s) => s.status === "held_for_approval")
+      );
+      if (hasHeld) {
+        focusApprovalCard();
+      } else {
+        switchView("audit");
+      }
+    });
+
+    const toggleProofBtn = document.getElementById("toggleProofBtn");
+    if (toggleProofBtn) {
+      toggleProofBtn.addEventListener("click", () => {
+        const pre = document.getElementById("proofPre");
+        const bar = document.getElementById("proofBar");
+        const txt = document.getElementById("toggleProofText");
+        if (!pre) return;
+        const nextOpen = pre.hidden;
+        pre.hidden = !nextOpen;
+        toggleProofBtn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+        if (txt) txt.textContent = nextOpen ? "Hide Technical JSON" : "Show Technical JSON";
+        if (bar) bar.classList.toggle("expanded", nextOpen);
+        announce(nextOpen ? "Expanded technical JSON run log." : "Collapsed technical JSON run log.");
+      });
+    }
 
     const tabs = Array.from(document.querySelectorAll(".tab-btn[data-view]"));
     tabs.forEach((btn, idx) => {
@@ -3340,31 +3880,61 @@
 
     document.getElementById("fillMarketplaceBtn").addEventListener("click", () => {
       document.getElementById("agentNameInput").value = "bol.com Marketplace Agent";
-      document.getElementById("agentDomainInput").value = "Marketplace Buy-Box Ops";
+      document.getElementById("agentDomainInput").value = "Marketplace Pricing & Buy-Box";
       document.getElementById("agentDescInput").value =
-        "Monitors NL and BE bol.com buy-box share and seller rating alerts, and queues repricing updates behind founder approval.";
-      document.getElementById("agentReadToolInput").value = "bol.audit_buybox_alerts";
-      document.getElementById("agentWriteToolInput").value = "bol.update_offer_price";
+        "Watches NL and BE bol.com buy-box share and seller alerts, and pauses any price update for your approval.";
+      document.getElementById("agentReadToolInput").value = "Check bol.com buy-box prices";
+      document.getElementById("agentWriteToolInput").value = "Update bol.com listing price";
       document.getElementById("agentEscalationInput").value =
-        "Hold any offer repricing exceeding 5% margin impact for signed founder approval.";
+        "Pause any price change above 5% margin impact for founder approval.";
       document.getElementById("agentAutoWriteProbe").checked = true;
+
+      document.querySelectorAll("#customAgentStores input[type='checkbox']").forEach((cb) => {
+        cb.checked = cb.value === "NL" || cb.value === "BE";
+      });
+
+      const sheet = document.getElementById("addAgentSheet");
+      if (sheet) {
+        sheet.scrollIntoView({ behavior: "smooth", block: "start" });
+        sheet.classList.remove("highlight-flash");
+        void sheet.offsetWidth;
+        sheet.classList.add("highlight-flash");
+      }
+      const saveBtn = document.getElementById("registerAgentBtn");
+      if (saveBtn) {
+        try {
+          saveBtn.focus({ preventScroll: true });
+        } catch {
+          saveBtn.focus();
+        }
+      }
+      announce("Filled the bol.com example. Click Save New Agent to see the server safety lock in action.");
     });
 
     document.getElementById("customAgentForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const resultBox = document.getElementById("agentFormResult");
       const registerBtn = document.getElementById("registerAgentBtn");
-      registerBtn.disabled = true;
 
       const checkedStores = Array.from(
         document.querySelectorAll("#customAgentStores input[type='checkbox']:checked")
       ).map((el) => el.value);
 
+      if (checkedStores.length === 0) {
+        resultBox.hidden = false;
+        resultBox.className = "policy-banner error";
+        resultBox.textContent = "Select at least 1 EU store.";
+        announce("Select at least 1 EU store.");
+        return;
+      }
+
+      registerBtn.disabled = true;
+
       const payload = {
         name: document.getElementById("agentNameInput").value,
         domain: document.getElementById("agentDomainInput").value,
         description: document.getElementById("agentDescInput").value,
-        allowed_stores: checkedStores.length > 0 ? checkedStores : ["NL", "DE"],
+        allowed_stores: checkedStores,
         read_tool: document.getElementById("agentReadToolInput").value,
         write_tool: document.getElementById("agentWriteToolInput").value,
         escalation_rule: document.getElementById("agentEscalationInput").value,
@@ -3418,8 +3988,8 @@
         routeBtn.addEventListener("click", () => {
           const hasWrite = (agent.tools || []).some((t) => t.permission_tier === "write_approval_required");
           const promptText = hasWrite
-            ? `Route to ${agent.name} (${agent.domain}): run read diagnostics on ${agent.allowed_stores.join(", ")} and queue a live update for founder approval.`
-            : `Route to ${agent.name} (${agent.domain}): run a read-only audit on ${agent.allowed_stores.join(", ")}.`;
+            ? `Run ${agent.name} (${agent.domain}) to check ${agent.allowed_stores.join(", ")} and pause any live store update for my approval.`
+            : `Run ${agent.name} (${agent.domain}) read-only check on ${agent.allowed_stores.join(", ")}.`;
           state.selectedStores = [...agent.allowed_stores];
           state.activePresetId = "";
           document.getElementById("promptInput").value = promptText;
@@ -3463,7 +4033,7 @@
         state.presets = data.presets || [];
       }
     } catch {
-      showInlineAlert("dispatchAlert", "Could not load sandbox bootstrap data from Worker API.");
+      showInlineAlert("dispatchAlert", "Could not load demo data from the server.");
     }
 
     renderStoreToggles();

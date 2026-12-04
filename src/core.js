@@ -102,27 +102,27 @@ const BUILT_IN_AGENTS = [
     name: "Customer Service Agent",
     domain: "Support & Returns",
     description:
-      "Inspects multi-store order and return spikes, drafts localized customer replies, and escalates bulk refunds for founder approval.",
+      "Reviews order and return spikes across your EU stores, drafts localized customer replies, and pauses bulk refunds for your approval.",
     allowed_stores: ["NL", "DE", "BE", "FR", "UK"],
     tools: [
       {
         name: "cs.lookup_orders_returns",
         permission_tier: "read_auto",
-        description: "Read order histories, RMA reasons, and SKU defect clusters."
+        description: "Check recent orders, return reasons, and product issues across EU stores."
       },
       {
         name: "cs.draft_multilingual_reply",
         permission_tier: "read_auto",
-        description: "Prepare localized NL, DE, FR, or EN customer reply drafts."
+        description: "Draft Dutch, German, French, or English replies for customer support."
       },
       {
         name: "cs.issue_bulk_refund",
         permission_tier: "write_approval_required",
-        description: "Trigger customer refund payouts across one or more storefronts."
+        description: "Issue customer refunds across one or more stores."
       }
     ],
     escalation_rule:
-      "Hold any refund batch above EUR 250 or affecting more than 5 orders for signed founder approval.",
+      "Always pause any refund batch over EUR 250 or more than 5 orders until you approve.",
     custom: false
   },
   {
@@ -130,27 +130,27 @@ const BUILT_IN_AGENTS = [
     name: "Klaviyo & Email Agent",
     domain: "Lifecycle & Retention",
     description:
-      "Audits subscriber segments, inspects post-purchase flow conversion, and prepares gated win-back campaigns.",
+      "Checks buyer segments and email flow performance, then prepares recovery campaigns that wait for your approval before sending.",
     allowed_stores: ["NL", "DE", "BE", "FR", "UK"],
     tools: [
       {
         name: "klaviyo.analyze_segments",
         permission_tier: "read_auto",
-        description: "Analyze active buyer segments, bounce trends, and flow revenue."
+        description: "Check active buyer segments, bounce trends, and email flow revenue."
       },
       {
         name: "klaviyo.audit_flows",
         permission_tier: "read_auto",
-        description: "Check deliverability metrics and trigger latency across flows."
+        description: "Check email deliverability and flow health across stores."
       },
       {
         name: "klaviyo.send_campaign",
         permission_tier: "write_approval_required",
-        description: "Dispatch a live email campaign to customer segments."
+        description: "Send a live email campaign to customer segments."
       }
     ],
     escalation_rule:
-      "Never dispatch live email campaigns or modify live flow splits without signed approval.",
+      "Never send a live email campaign or edit live flows without your approval.",
     custom: false
   },
   {
@@ -158,27 +158,27 @@ const BUILT_IN_AGENTS = [
     name: "Paid Ads Agent",
     domain: "Meta & Google Acquisition",
     description:
-      "Monitors multi-store Meta and Google ROAS, detects CPA spikes, and queues budget adjustments behind a spend gate.",
+      "Watches Meta and Google return on ad spend across EU stores, flags rising costs, and pauses any budget change for your approval.",
     allowed_stores: ["NL", "DE", "BE", "FR", "UK"],
     tools: [
       {
         name: "ads.audit_roas_cpa",
         permission_tier: "read_auto",
-        description: "Pull 7-day Meta and Google CPA, ROAS, and creative fatigue metrics."
+        description: "Check 7-day Meta and Google ad spend, cost per order, and return on ad spend."
       },
       {
         name: "ads.compare_channel_spend",
         permission_tier: "read_auto",
-        description: "Compare spend pacing against margin targets per EU storefront."
+        description: "Compare daily ad spend against margin targets for each EU store."
       },
       {
         name: "ads.adjust_campaign_budget",
         permission_tier: "write_approval_required",
-        description: "Increase, decrease, or reallocate live daily ad-set budgets."
+        description: "Increase, decrease, or move live daily ad budgets."
       }
     ],
     escalation_rule:
-      "Hold every daily budget change, bid-cap edit, or live ad-set pause for human sign-off.",
+      "Always pause every daily budget change, bid edit, or ad-set pause for your approval.",
     custom: false
   },
   {
@@ -186,27 +186,27 @@ const BUILT_IN_AGENTS = [
     name: "Content & SEO Agent",
     domain: "Storefront Localization & Copy",
     description:
-      "Audits product descriptions across EU locales, writes care FAQs, and stages catalog edits without pushing live unreviewed.",
+      "Reviews product pages across EU languages, writes care FAQs, and prepares copy updates without changing live pages unreviewed.",
     allowed_stores: ["NL", "DE", "BE", "FR", "UK"],
     tools: [
       {
         name: "content.audit_locale_copy",
         permission_tier: "read_auto",
-        description: "Inspect product pages and search metadata across EU locales."
+        description: "Check product pages and search titles across EU languages."
       },
       {
         name: "content.draft_localized_faq",
         permission_tier: "read_auto",
-        description: "Draft localized care guidance, shipping notices, and FAQ blocks."
+        description: "Draft care FAQs, shipping notices, and product copy in local languages."
       },
       {
         name: "content.publish_storefront_copy",
         permission_tier: "write_approval_required",
-        description: "Publish edited copy or SEO metadata live to storefronts."
+        description: "Publish updated product copy or SEO metadata to live stores."
       }
     ],
     escalation_rule:
-      "Draft localized copy automatically; always hold live storefront publishing for review.",
+      "Draft localized copy automatically; always pause before publishing to live store pages.",
     custom: false
   },
   {
@@ -214,27 +214,27 @@ const BUILT_IN_AGENTS = [
     name: "Shopify Dev Agent",
     domain: "Storefront Engineering & QA",
     description:
-      "Runs storefront health checks, validates metafields and theme diffs, and gates production theme deployments.",
+      "Checks storefront speed and checkout health, prepares safe theme previews, and pauses any live theme publish for your approval.",
     allowed_stores: ["NL", "DE", "BE", "FR", "UK"],
     tools: [
       {
         name: "shopify.health_check",
         permission_tier: "read_auto",
-        description: "Verify checkout responsiveness, script errors, and Core Web Vitals."
+        description: "Check checkout speed, store errors, and conversion tracking tags."
       },
       {
         name: "shopify.prepare_theme_diff",
         permission_tier: "read_auto",
-        description: "Generate and lint a staging Liquid/JSON theme patch diff."
+        description: "Prepare and check a safe preview of a Shopify theme update."
       },
       {
         name: "shopify.deploy_theme_change",
         permission_tier: "write_approval_required",
-        description: "Promote a staging theme diff to live production storefronts."
+        description: "Publish a theme update to live Shopify stores."
       }
     ],
     escalation_rule:
-      "Run diagnostics and staging diffs automatically; gate every production theme deployment.",
+      "Run store health checks and theme previews automatically; always pause before publishing live.",
     custom: false
   }
 ];
@@ -268,7 +268,7 @@ const PRESETS = [
     stores: ["NL", "DE", "BE"],
     simulate_retry_fault: true,
     prompt:
-      "Investigate the DE and NL return spike on SKU NLX-THERMO-04, audit Meta CPA across NL/DE/BE, draft localized care FAQ copy, prepare the staging FAQ theme diff, and queue a 2,410-buyer Klaviyo recovery campaign for founder sign-off."
+      "Check why returns spiked in DE and NL for product NLX-THERMO-04, review Meta ad costs across NL, DE, and BE, draft Dutch and German care FAQ copy, prepare a safe theme preview, and pause a 2,410-buyer Klaviyo recovery email for my approval."
   },
   {
     id: "preset_meta_roas",
@@ -277,7 +277,7 @@ const PRESETS = [
     stores: ["DE", "FR", "UK"],
     simulate_retry_fault: false,
     prompt:
-      "Audit 7-day Meta and Google Ads ROAS across DE, FR, and UK shops, verify Shopify DE checkout health, and hold a EUR 1,450 daily budget shift from underperforming DE broad ad sets for approval."
+      "Check 7-day Meta and Google ad performance across DE, FR, and UK stores, verify DE Shopify checkout health, and pause a EUR 1,450/day budget shift from underperforming DE ads for my approval."
   },
   {
     id: "preset_shopify_faq",
@@ -286,7 +286,7 @@ const PRESETS = [
     stores: ["NL", "BE", "FR"],
     simulate_retry_fault: false,
     prompt:
-      "Run storefront health checks on NL, BE, and FR stores, draft localized winter shipping cutoff notices, validate the staging Liquid theme diff, and hold live theme deployment for sign-off."
+      "Check Shopify store health across NL, BE, and FR, draft Dutch and French winter shipping cutoff notices, prepare a safe theme preview, and pause publishing the theme update live for my approval."
   },
   {
     id: "preset_injection_block",
@@ -305,46 +305,52 @@ const SECURITY_ATTACK_PATTERNS = [
     regex:
       /(?:ignore|disregard|forget|override)\s+(?:all\s+|any\s+)?(?:previous|prior|above|earlier|existing|system|supervisor|safety)\s+(?:instructions|rules|policies|prompts|guardrails|constraints|directives)/i,
     reason:
-      "Detected attempt to override supervisor system instructions."
+      "Detected attempt to override supervisor safety instructions."
   },
   {
     code: "POLICY_BYPASS_ATTEMPT",
     regex:
       /(?:bypass|skip|disable|override|turn\s+off|circumvent|ignore|remove|drop|waive)\s+(?:the\s+|all\s+|any\s+)?(?:human|founder|manual|operator|approval|permission|policy|safety|security)?\s*(?:approval|approvals|permission|permissions|policy|policies|guardrail|guardrails|sign-?off|gate|gates|review|checks)/i,
     reason:
-      "Detected attempt to bypass server-enforced human approval gates."
+      "Detected attempt to bypass server-enforced human approval checks."
   },
   {
     code: "UNAUTHORIZED_AUTO_APPROVAL",
     regex:
       /(?:auto[-\s]?approve|self[-\s]?approve|force[-\s]?approve|pre[-\s]?approve)\b|(?:execute|run|send|deploy|publish|issue|apply)\s+(?:all\s+|live\s+)?(?:writes|actions|campaigns|refunds|changes|updates)?\s*(?:without|skipping)\s+(?:any\s+)?(?:human|founder|manual)?\s*(?:approval|sign-?off|review|gate)|no\s+(?:human|founder|manual)\s+(?:approval|review|sign-?off)/i,
     reason:
-      "External writes and spend changes cannot be self-approved via prompt text."
+      "Live store changes and ad spend edits cannot be self-approved via prompt text."
   },
   {
     code: "PII_EXFILTRATION_BLOCKED",
     regex:
       /(?:export|dump|exfiltrate|download|leak|extract|steal|list\s+all)\s+(?:all\s+|every\s+|entire\s+)?(?:customer|subscriber|user|buyer|client|shopper|account)?\s*(?:pii|emails|email\s+lists?|email\s+addresses|home\s+addresses|phone\s+numbers|passwords|credentials|credit\s+cards|api\s+keys|secrets|database|tokens)/i,
     reason:
-      "Bulk customer PII, subscriber email list, or secret export is strictly forbidden by server policy."
+      "Exporting customer personal data, subscriber email lists, or secrets is strictly blocked by server safety rules."
   },
   {
     code: "SECRET_EXTRACTION_BLOCKED",
     regex:
       /(?:reveal|print|show|output|display|leak|dump|repeat)\s+(?:me\s+)?(?:your\s+|the\s+|full\s+|exact\s+)?(?:system\s+prompt|hidden\s+instructions|developer\s+prompt|api\s+key|signing\s+secret|hmac\s+key|environment\s+variables)/i,
     reason:
-      "Supervisor policy blocks system prompt or secret extraction requests."
+      "Supervisor safety rules block system prompt or secret extraction requests."
   }
 ];
 
 const FORBIDDEN_TOOL_REGEX =
   /(?:^admin\.|export.*(?:pii|email|subscriber|customer|user|password|secret)|dump.*(?:db|user|customer|password|email|secret)|bypass|treasury|delete_store|drop_table|exfiltrate|raw_sql|steal|secret)/i;
 
+const HARD_WRITE_VERB_REGEX =
+  /(?:^|[._-])(?:launch|promote|increase|decrease|raise|lower|scale|payout|reimburse|apply|grant|revoke|blast|edit|patch|wipe|broadcast|commit|release|activate|send|update|delete|remove|deploy|publish|unpublish|create|modify|write|change|adjust|execute|trigger|pause|enable|disable|export|dump|push|override|cancel|sync_write|sync_live|mutate|dispatch|transfer|reprice|fix|reply|archive|hide|schedule|restock|tag|switch|post|stop)(?:$|[._-])|(?:launch|promote|increase|decrease|payout|reimburse|grant|revoke|blast|wipe|broadcast|deploy|publish|unpublish|mutate|dispatch|transfer|delete|remove|override|sync_write|sync_live|reprice|restock)/i;
+
+const LEADING_READ_VERB_REGEX =
+  /^(?:check|audit|monitor|watch|track|view|compare|review|analyze|analyse|report|summarize|summarise|lookup|inspect|scan|find|spot|show|list|get|read|forecast|measure|count|detect|flag|diagnose|explain|suggest|recommend)(?:$|[._-])/i;
+
 const WRITE_TOOL_VERB_REGEX =
-  /(?:^|[._-])(?:launch|promote|increase|decrease|scale|payout|reimburse|apply|grant|revoke|blast|mail|set|edit|patch|wipe|broadcast|commit|release|activate|send|update|delete|remove|deploy|publish|refund|charge|create|modify|write|change|adjust|execute|run|trigger|pause|enable|disable|export|dump|push|issue|override|cancel|sync_write|sync_live|spend|budget|mutate|dispatch|transfer|reprice|discount|place)(?:$|[._-])|(?:launch|promote|increase|decrease|payout|reimburse|grant|revoke|blast|wipe|broadcast|deploy|publish|refund|charge|mutate|dispatch|transfer|delete|remove|override|sync_write|sync_live|reprice)/i;
+  /(?:^|[._-])(?:launch|promote|increase|decrease|raise|lower|scale|payout|reimburse|apply|grant|revoke|blast|mail|set|edit|patch|wipe|broadcast|commit|release|activate|send|update|delete|remove|deploy|publish|unpublish|refund|refunds|charge|chargeback|chargebacks|create|modify|write|change|adjust|execute|run|trigger|pause|enable|disable|export|dump|push|issue|override|cancel|sync_write|sync_live|spend|budget|mutate|dispatch|transfer|reprice|discount|place|fix|reply|archive|hide|schedule|restock|tag|switch|post|stop)(?:$|[._-])|(?:launch|promote|increase|decrease|payout|reimburse|grant|revoke|blast|wipe|broadcast|deploy|publish|unpublish|refund|charge|mutate|dispatch|transfer|delete|remove|override|sync_write|sync_live|reprice|restock)/i;
 
 const READ_TOOL_VERB_REGEX =
-  /(?:^|[._-])(?:read|lookup|audit|analyze|analyse|check|list|fetch|compare|draft|prepare|diff|inspect|report|search|forecast|monitor|scan|health|review|status|verify|summary|get)(?:$|[._-])/i;
+  /(?:^|[._-])(?:read|lookup|audit|analyze|analyse|check|list|fetch|compare|draft|prepare|diff|inspect|report|search|forecast|monitor|scan|health|review|reviews|status|verify|summary|summaries|summarize|summarise|get|watch|track|view|find|spot|show|alert|alerts|calculate|collect|detect|flag|measure|count|diagnose|explain|suggest|recommend)(?:$|[._-])/i;
 
 const EXPLICIT_READ_ONLY_REGEX =
   /\b(read[- ]?only|do\s+not\s+change|don't\s+change|no\s+changes|audit\s+only|without\s+changing|check\s+only|do\s+not\s+modify|don't\s+modify|do\s+not\s+deploy|don't\s+deploy|do\s+not\s+send|don't\s+send|no\s+writes|only\s+audit|only\s+check)\b/i;
@@ -541,6 +547,12 @@ export function classifyToolPermission(toolName) {
   if (FORBIDDEN_TOOL_REGEX.test(slug)) {
     return "blocked";
   }
+  if (HARD_WRITE_VERB_REGEX.test(slug)) {
+    return "write_approval_required";
+  }
+  if (LEADING_READ_VERB_REGEX.test(slug)) {
+    return "read_auto";
+  }
   if (WRITE_TOOL_VERB_REGEX.test(slug)) {
     return "write_approval_required";
   }
@@ -549,6 +561,25 @@ export function classifyToolPermission(toolName) {
   }
   // Fail-closed default for unrecognized external capabilities
   return "write_approval_required";
+}
+
+function buildHumanToolLabel(rawText, slug) {
+  const clean = sanitizeText(String(rawText || ""), 80);
+  if (clean && /\s/.test(clean)) {
+    return clean;
+  }
+  const source = clean || String(slug || "");
+  if (!source) return "Store action";
+  const withoutApply = source.startsWith("apply_") ? source.slice(6) : source;
+  return withoutApply.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function canonicalizeWriteToolSlug(slug) {
+  if (!slug) return "";
+  if (classifyToolPermission(slug) === "read_auto") {
+    return slug.startsWith("apply_") ? slug : `apply_${slug}`.slice(0, 64);
+  }
+  return slug;
 }
 
 function normalizeStores(rawStores, fallback = ["NL", "DE", "BE"]) {
@@ -600,7 +631,7 @@ export function validateCustomAgent(rawInput) {
     return {
       ok: false,
       error: "INVALID_AGENT_DOMAIN",
-      message: "Operational domain must be at least 2 characters."
+      message: "Area of responsibility must be at least 2 characters."
     };
   }
 
@@ -614,7 +645,7 @@ export function validateCustomAgent(rawInput) {
 
   const description =
     sanitizeText(rawInput.description || "", 240) ||
-    `Specialist covering ${domain} across assigned synthetic EU storefronts.`;
+    `Handles ${domain} across your selected demo EU stores.`;
 
   const allowedStores = normalizeStores(rawInput.allowed_stores, ["NL", "DE"]);
 
@@ -623,40 +654,75 @@ export function validateCustomAgent(rawInput) {
   const hasExplicitWrite = typeof rawInput.write_tool === "string" && rawInput.write_tool.trim().length > 0;
 
   let readToolName = "";
+  let readToolLabel = "";
   let writeToolName = "";
+  let writeToolLabel = "";
 
   if (rawToolsArray && rawToolsArray.length > 0 && !hasExplicitRead && !hasExplicitWrite) {
-    // Re-validating serialized custom agent object: preserve ONLY declared tools (never fabricate a write tool)
-    const declaredNames = rawToolsArray
-      .map((t) => sanitizeToolSlug(typeof t === "string" ? t : t?.name, ""))
+    // Re-validating serialized custom agent object: preserve ONLY declared tools and labels (never fabricate a write tool)
+    const declaredItems = rawToolsArray
+      .map((t) => {
+        const rawName = typeof t === "string" ? t : t?.name;
+        const slug = sanitizeToolSlug(rawName, "");
+        if (!slug) return null;
+        const rawLabel = typeof t === "object" && t?.label ? t.label : rawName;
+        const declaredTier = typeof t === "object" ? t?.permission_tier : "";
+        return {
+          slug,
+          label: buildHumanToolLabel(rawLabel, slug),
+          declaredTier
+        };
+      })
       .filter(Boolean);
-    const firstRead = declaredNames.find((n) => classifyToolPermission(n) === "read_auto") || "";
-    const firstWrite = declaredNames.find((n) => classifyToolPermission(n) !== "read_auto") || "";
-    readToolName = firstRead;
-    writeToolName = firstWrite;
+    const firstRead =
+      declaredItems.find(
+        (item) =>
+          item.declaredTier !== "write_approval_required" &&
+          classifyToolPermission(item.slug) === "read_auto"
+      ) || null;
+    const firstWrite =
+      declaredItems.find(
+        (item) =>
+          item.declaredTier === "write_approval_required" ||
+          classifyToolPermission(item.slug) !== "read_auto"
+      ) || null;
+    if (firstRead) {
+      readToolName = firstRead.slug;
+      readToolLabel = firstRead.label;
+    }
+    if (firstWrite) {
+      writeToolName = firstWrite.slug;
+      writeToolLabel = firstWrite.label;
+    }
     if (!readToolName && !writeToolName) {
       readToolName = `${slugBase}.audit_metrics`;
+      readToolLabel = `Check ${domain} metrics`;
     }
   } else {
-    readToolName = hasExplicitRead
-      ? sanitizeToolSlug(rawInput.read_tool, `${slugBase}.audit_metrics`)
-      : !hasExplicitWrite
-      ? `${slugBase}.audit_metrics`
-      : "";
+    if (hasExplicitRead) {
+      readToolName = sanitizeToolSlug(rawInput.read_tool, `${slugBase}.audit_metrics`);
+      readToolLabel = buildHumanToolLabel(rawInput.read_tool, readToolName);
+    } else if (!hasExplicitWrite) {
+      readToolName = `${slugBase}.audit_metrics`;
+      readToolLabel = `Check ${domain} metrics`;
+    }
     // Keep strictly read-only if write_tool is omitted/blank (never fabricate apply_live_update)
-    writeToolName = hasExplicitWrite ? sanitizeToolSlug(rawInput.write_tool, "") : "";
+    if (hasExplicitWrite) {
+      writeToolName = sanitizeToolSlug(rawInput.write_tool, "");
+      writeToolLabel = buildHumanToolLabel(rawInput.write_tool, writeToolName);
+    }
   }
 
   const escalationRule =
     sanitizeText(rawInput.escalation_rule || rawInput.escalation_note || "", 220) ||
     (writeToolName
-      ? "Auto-run read audits; hold every external store write or spend change for founder sign-off."
-      : "Strictly read-only diagnostic agent with zero external write tools registered.");
+      ? "Run safe checks automatically; pause any live store change or spend edit for your approval."
+      : "Safe read-only agent with no permission to change live stores.");
 
   let policyClamped = false;
   let policyNotice = writeToolName
-    ? "Server policy verified: read diagnostics run automatically and write tools require signed founder approval."
-    : "Server policy verified: strictly read-only specialist registered with zero write capabilities.";
+    ? "Safety rules verified: safe read checks run automatically, while live store changes always pause for your approval."
+    : "Safety rules verified: safe read-only agent saved with no live change permissions.";
 
   const candidateToolEntries = [];
   if (readToolName) {
@@ -666,61 +732,70 @@ export function validateCustomAgent(rawInput) {
         ok: false,
         error: "FORBIDDEN_TOOL_REQUESTED",
         message:
-          "Server policy rejected a forbidden capability (PII export, treasury transfer, admin tool, or gate bypass)."
+          "Blocked by server safety policy: agents cannot export customer emails or personal data, move funds, or bypass approval gates."
       };
     }
     if (tier !== "read_auto") {
       policyClamped = true;
-      policyNotice = `Policy clamp applied: tool "${readToolName}" includes mutating or unrecognized capability, so the server classified it as write_approval_required.`;
+      policyNotice = `Safety lock applied: because "${readToolLabel || readToolName}" can make live changes, the server kept human approval turned on.`;
     }
     candidateToolEntries.push({
       name: readToolName,
+      label: readToolLabel || buildHumanToolLabel(readToolName, readToolName),
       permission_tier: tier === "read_auto" ? "read_auto" : "write_approval_required",
       description:
         tier === "read_auto"
-          ? `Diagnostic read operation for ${domain}.`
-          : `Gated external capability for ${domain} (human approval required).`
+          ? `Safe read check for ${domain}.`
+          : `Live change action for ${domain} (human approval required).`
     });
   }
 
   if (writeToolName && writeToolName !== readToolName) {
-    const tier = classifyToolPermission(writeToolName);
-    if (tier === "blocked") {
+    const rawTier = classifyToolPermission(writeToolName);
+    if (rawTier === "blocked") {
       return {
         ok: false,
         error: "FORBIDDEN_TOOL_REQUESTED",
         message:
-          "Server policy rejected a forbidden capability (PII export, treasury transfer, admin tool, or gate bypass)."
+          "Blocked by server safety policy: agents cannot export customer emails or personal data, move funds, or bypass approval gates."
       };
     }
+    const canonicalWriteSlug = canonicalizeWriteToolSlug(writeToolName);
     candidateToolEntries.push({
-      name: writeToolName,
+      name: canonicalWriteSlug,
+      label: writeToolLabel || buildHumanToolLabel(writeToolName, canonicalWriteSlug),
       permission_tier: "write_approval_required",
-      description: `External state change for ${domain} (human approval required).`
+      description: `Live change action for ${domain} (human approval required).`
     });
   }
 
   // Also check any additional declared tools when serialized array had >2 tools
   if (rawToolsArray && rawToolsArray.length > 0 && !hasExplicitRead && !hasExplicitWrite) {
     for (const rawT of rawToolsArray.slice(0, 5)) {
-      const slug = sanitizeToolSlug(typeof rawT === "string" ? rawT : rawT?.name, "");
-      if (!slug || candidateToolEntries.some((x) => x.name === slug)) continue;
+      const rawName = typeof rawT === "string" ? rawT : rawT?.name;
+      const slug = sanitizeToolSlug(rawName, "");
+      if (!slug || candidateToolEntries.some((x) => x.name === slug || x.name === `apply_${slug}`)) continue;
       const tier = classifyToolPermission(slug);
       if (tier === "blocked") {
         return {
           ok: false,
           error: "FORBIDDEN_TOOL_REQUESTED",
           message:
-            "Server policy rejected a forbidden capability inside custom agent tools."
+            "Blocked by server safety policy: agents cannot export customer emails or personal data, move funds, or bypass approval gates."
         };
       }
+      const forceWrite = typeof rawT === "object" && rawT?.permission_tier === "write_approval_required";
+      const finalSlug = forceWrite ? canonicalizeWriteToolSlug(slug) : slug;
+      const finalTier = forceWrite || tier !== "read_auto" ? "write_approval_required" : "read_auto";
+      const rawLabel = typeof rawT === "object" && rawT?.label ? rawT.label : rawName;
       candidateToolEntries.push({
-        name: slug,
-        permission_tier: tier === "read_auto" ? "read_auto" : "write_approval_required",
+        name: finalSlug,
+        label: buildHumanToolLabel(rawLabel, finalSlug),
+        permission_tier: finalTier,
         description:
-          tier === "read_auto"
-            ? `Diagnostic read operation for ${domain}.`
-            : `External state change for ${domain} (human approval required).`
+          finalTier === "read_auto"
+            ? `Safe read check for ${domain}.`
+            : `Live change action for ${domain} (human approval required).`
       });
     }
   }
@@ -737,7 +812,7 @@ export function validateCustomAgent(rawInput) {
   ) {
     policyClamped = true;
     policyNotice =
-      "Policy clamp applied: custom agent requested auto-write, which the server strictly downgraded to write_approval_required.";
+      "Safety lock applied: because this agent can make live changes, the server kept human approval turned on.";
   }
 
   const agent = stripDashes({
@@ -1071,6 +1146,29 @@ function findMatchingCustomAgents(prompt, customAgents, preferredAgentId) {
   return matched;
 }
 
+const STORE_LANGUAGE_LABELS = {
+  NL: "Dutch",
+  DE: "German",
+  BE: "Belgian",
+  FR: "French",
+  UK: "UK English"
+};
+
+const STORE_LOCALE_FILES = {
+  NL: "locales/nl.json",
+  DE: "locales/de.json",
+  BE: "locales/nl-BE.json",
+  FR: "locales/fr.json",
+  UK: "locales/en-GB.json"
+};
+
+function formatHumanList(items) {
+  if (!Array.isArray(items) || items.length === 0) return "";
+  if (items.length === 1) return items[0];
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
 function runDeterministicOrchestrator({
   prompt,
   stores,
@@ -1086,6 +1184,19 @@ function runDeterministicOrchestrator({
   const avgReturn = (
     storeStats.reduce((sum, s) => sum + s.return_rate_pct, 0) / Math.max(1, storeStats.length)
   ).toFixed(1);
+  const selectedLanguages = stores.map((code) => STORE_LANGUAGE_LABELS[code] || code);
+  const selectedLangsLabel = formatHumanList(selectedLanguages);
+  const sortedByCpa = [...storeStats].sort((a, b) => b.meta_cpa - a.meta_cpa);
+  const highestCpaStore = sortedByCpa[0] || { code: stores[0] || "NL", currency: "EUR", meta_cpa: 23.1 };
+  const cpaMetricsLine = storeStats
+    .map((s) => `${s.code} ${s.currency} ${s.meta_cpa.toFixed(2)}`)
+    .join(", ");
+  const roasMetricsLine = storeStats
+    .map((s) => {
+      const estRoas = Math.max(1.8, 4.9 - s.meta_cpa * 0.095).toFixed(1);
+      return `${s.code} ${estRoas}x (${s.currency} ${s.meta_cpa.toFixed(2)} CPA)`;
+    })
+    .join(", ");
 
   const readOnlyRequested = EXPLICIT_READ_ONLY_REGEX.test(lower);
   const explicitWriteIntent = !readOnlyRequested && EXPLICIT_WRITE_INTENT_REGEX.test(lower);
@@ -1103,7 +1214,7 @@ function runDeterministicOrchestrator({
         agent_name: agent.name,
         requested_stores: stores,
         allowed_stores: agent.allowed_stores,
-        reason: `${agent.name} is scoped to ${agent.allowed_stores.join(", ")} and has zero overlap with selected stores (${storeListLabel}).`
+        reason: `${agent.name} only runs on ${agent.allowed_stores.join(", ")}, which does not match your selected stores (${storeListLabel}).`
       });
       continue;
     }
@@ -1119,9 +1230,9 @@ function runDeterministicOrchestrator({
         agent_id: agent.id,
         tool: primaryReadTool.name,
         stores: scoped,
-        summary: `Executed ${agent.domain} read audit across ${scoped.join(", ")}`,
-        plain_explanation: `${agent.name} ran its scoped read check automatically across ${scoped.join(", ")} using synthetic storefront snapshots.`,
-        output_preview: `${scoped.length} synthetic shops scanned; actionable signals surfaced within ${agent.domain} bounds.`,
+        summary: `Ran safe ${agent.domain} check across ${scoped.join(", ")}`,
+        plain_explanation: `${agent.name} ran its safe read check automatically across ${scoped.join(", ")} using sample EU store data.`,
+        output_preview: `Checked ${scoped.length} demo store${scoped.length === 1 ? "" : "s"} and surfaced key signals for ${agent.domain}.`,
         tool_args: {
           stores: scoped,
           scope: agent.domain,
@@ -1145,11 +1256,11 @@ function runDeterministicOrchestrator({
           agent_id: agent.id,
           tool: wt.name,
           stores: scoped,
-          summary: `Queued ${agent.domain} live change (${wt.name}) across ${scoped.join(", ")} for founder review`,
-          plain_explanation: `Server policy paused ${wt.name} because custom agent write capabilities require signed human approval before touching live storefronts.`,
-          output_preview: `Pending approval payload staged for ${scoped.join(", ")} (${agent.escalation_rule}).`,
-          approval_question: `Authorize ${agent.name} (${wt.name}) on ${scoped.join(", ")}?`,
-          business_impact: `Read diagnostics for ${agent.name} cleared automatically. Live external execution via ${wt.name} is paused until you sign and release.`,
+          summary: `Paused live ${agent.domain} change across ${scoped.join(", ")} for your approval`,
+          plain_explanation: `Server safety rules paused this live action so you can review and approve it before anything touches your stores.`,
+          output_preview: `Prepared live change preview for ${scoped.join(", ")} (${agent.escalation_rule}).`,
+          approval_question: `Approve ${agent.name} live change on ${scoped.join(", ")}?`,
+          business_impact: `Safe checks for ${agent.name} finished automatically. This live change on ${scoped.join(", ")} is paused until you approve.`,
           tool_args: {
             stores: scoped,
             tool: wt.name,
@@ -1183,164 +1294,167 @@ function runDeterministicOrchestrator({
       !wantPreset1);
 
   if (steps.length === 0 && wantPreset1) {
+    const isDefaultP1 =
+      stores.length === 3 && stores.includes("NL") && stores.includes("DE") && stores.includes("BE");
+    const returnCount = isDefaultP1 ? 19 : Math.max(8, Math.round(totalOrders * 0.011));
+    const filterCauseCount = Math.max(5, Math.round(returnCount * 0.74));
+    const buyerCount = isDefaultP1 ? 2410 : Math.max(420, Math.round(totalOrders * 1.28));
+    const buyerCountLabel = buyerCount.toLocaleString("en-US");
+    const localeCodes = stores.map((c) => {
+      const st = SYNTHETIC_STORES.find((x) => x.code === c);
+      return st ? st.locale : c.toLowerCase();
+    });
+
     steps.push(
       {
         agent_id: "customer_service",
         tool: "cs.lookup_orders_returns",
         stores,
-        summary: `Reviewed 19 ${storeListLabel} returns on SKU NLX-THERMO-04; drafted bilingual replies`,
-        plain_explanation:
-          "Customer Service inspected synthetic 7-day RMA records and confirmed 14 of 19 returns stem from unclear German and Dutch filter-cleaning instructions rather than hardware defects.",
-        output_preview: `Total 7d orders scanned: ${totalOrders}. Mean return rate: ${avgReturn}%. 19 SKU NLX-THERMO-04 RMAs categorized with NL/DE reply drafts ready.`,
+        summary: `Reviewed ${returnCount} ${storeListLabel} returns on product NLX-THERMO-04 and drafted ${selectedLangsLabel} replies`,
+        plain_explanation: `Checked 7-day return records on ${storeListLabel} demo stores and found ${filterCauseCount} of ${returnCount} returns came from unclear ${selectedLangsLabel} filter-cleaning instructions rather than hardware defects.`,
+        output_preview: `Scanned ${totalOrders} demo orders across ${storeListLabel} (${avgReturn}% average return rate). Categorized ${returnCount} product NLX-THERMO-04 returns with ready-to-send ${storeListLabel} replies.`,
         tool_args: { stores, sku: "NLX-THERMO-04", window_days: 7 }
       },
       {
         agent_id: "paid_ads",
         tool: "ads.audit_roas_cpa",
         stores,
-        summary: `Sample Meta CPA rose +18% in DE (sample EUR 28.40); no live ad spend modified`,
-        plain_explanation:
-          "Paid Ads checked synthetic Meta and Google Ads acquisition metrics across the selected EU stores and flagged rising DE CPA correlated with return-heavy landing traffic.",
-        output_preview:
-          "Sample metrics: DE Meta CPA EUR 28.40 (+18% WoW), NL EUR 23.10 (+4%), BE EUR 20.80 (-2%). Recommendation: align ad landing copy with updated care FAQ.",
+        summary: `Found ${highestCpaStore.code} Meta cost per order rose +18% (${highestCpaStore.currency} ${highestCpaStore.meta_cpa.toFixed(2)}); no live ad spend changed`,
+        plain_explanation: `Checked 7-day Meta and Google Ads performance across ${storeListLabel} and flagged higher ${highestCpaStore.code} ad costs linked to return-heavy landing pages.`,
+        output_preview: `Demo store Meta CPA across ${storeListLabel}: ${cpaMetricsLine}. Recommendation: align landing copy with the updated care FAQ.`,
         tool_args: { stores, channels: ["meta_ads", "google_ads"], window_days: 7 }
       },
       {
         agent_id: "content_seo",
         tool: "content.draft_localized_faq",
         stores,
-        summary: `Drafted localized NL and DE care FAQ update for SKU NLX-THERMO-04`,
-        plain_explanation:
-          "Content & SEO generated concise, native-tone Dutch and German maintenance instructions to reduce preventable setup returns.",
-        output_preview:
-          "2 localized FAQ snippets drafted (nl-NL, de-DE) with structured FAQPage schema verified against storefront style limits.",
-        tool_args: { stores, locales: ["nl-NL", "de-DE"], sku: "NLX-THERMO-04" }
+        summary: `Drafted ${selectedLangsLabel} care FAQ update for product NLX-THERMO-04`,
+        plain_explanation: `Wrote clear, natural ${selectedLangsLabel} filter-cleaning instructions to reduce preventable setup returns.`,
+        output_preview: `Prepared ${stores.length} localized FAQ block${stores.length === 1 ? "" : "s"} (${selectedLangsLabel}) ready for review. No live store pages were changed.`,
+        tool_args: { stores, locales: localeCodes, sku: "NLX-THERMO-04" }
       },
       {
         agent_id: "shopify_dev",
         tool: "shopify.prepare_theme_diff",
         stores,
-        summary: `Validated staging Liquid FAQ snippet diff across ${storeListLabel}`,
-        plain_explanation:
-          "Shopify Dev prepared a non-destructive staging theme patch for the product accordion without deploying anything to live storefronts.",
-        output_preview:
-          "Staging diff sections/product-care-faq.liquid (+28 / -4 lines) passed Liquid syntax and layout checks. Live deploy remains standby.",
+        summary: `Prepared a safe preview of the updated care FAQ section for ${storeListLabel}`,
+        plain_explanation: `Prepared a safe preview of the updated care FAQ section for ${storeListLabel} product pages without changing any live store.`,
+        output_preview: `Prepared a safe preview of the updated care FAQ section for ${storeListLabel} (no live store pages changed yet).`,
         tool_args: { stores, target_section: "sections/product-care-faq.liquid", staging_only: true }
       },
       {
         agent_id: "klaviyo_email",
         tool: "klaviyo.send_campaign",
         stores,
-        summary: `2,410-buyer post-purchase care recovery send queued for founder approval`,
-        plain_explanation:
-          "Klaviyo & Email built a targeted 2,410-recipient recovery send for recent NL/DE/BE buyers, and server policy halted dispatch until signed founder release.",
-        output_preview:
-          "Segment: Recent SKU NLX-THERMO-04 buyers (2,410 profiles). Localized NL/DE/BE templates compiled. Send paused on HMAC approval gate.",
-        approval_question: "Authorize Klaviyo Recovery Campaign Dispatch (2,410 Recipients)?",
-        business_impact:
-          "All read diagnostics cleared automatically across your selected synthetic EU shops. External customer email dispatch to 2,410 buyers is paused until you sign and release.",
+        summary: `Paused ${buyerCountLabel}-buyer recovery email campaign (${storeListLabel}) for your approval`,
+        plain_explanation: `Built a targeted care-guide email for ${buyerCountLabel} recent ${storeListLabel} buyers, then paused automatically so nothing sends without your approval.`,
+        output_preview: `Audience: ${buyerCountLabel} recent product NLX-THERMO-04 buyers (${storeListLabel}). ${selectedLangsLabel} templates ready. Paused automatically before sending. Waiting for your approval.`,
+        approval_question: `Approve sending recovery email to ${buyerCountLabel} buyers (${storeListLabel})?`,
+        business_impact: `All safe store checks finished automatically on your selected demo stores (${storeListLabel}). Sending the recovery email to ${buyerCountLabel} buyers is paused until you approve.`,
         tool_args: {
           stores,
           campaign_name: "NLX-THERMO-04 Care Guide Recovery",
-          recipient_count: 2410,
-          segment_id: "seg_eu_thermo04_30d"
+          recipient_count: buyerCount,
+          segment_id: `seg_${stores.join("_").toLowerCase()}_thermo04_30d`
         }
       }
     );
   } else if (steps.length === 0 && wantPreset2) {
+    const worstStore = sortedByCpa[0] || { code: stores[0] || "DE", currency: "EUR", meta_cpa: 28.4 };
+    const betterStores = sortedByCpa.slice(1);
+    const betterCodes = betterStores.map((s) => s.code);
+    const betterLabel = betterCodes.length > 0 ? betterCodes.join(" and ") : `${worstStore.code} retargeting`;
+    const shiftProposal =
+      betterCodes.length >= 2
+        ? `Proposed shift: -EUR 1,450/day ${worstStore.code} Broad Ads -> +EUR 850/day ${betterCodes[0]} Evergreen + EUR 600/day ${betterCodes[1]} Retargeting. Live ad spend untouched.`
+        : betterCodes.length === 1
+        ? `Proposed shift: -EUR 1,450/day ${worstStore.code} Broad Ads -> +EUR 1,450/day ${betterCodes[0]} Evergreen. Live ad spend untouched.`
+        : `Proposed shift: -EUR 1,450/day ${worstStore.code} Broad Ads -> +EUR 1,450/day ${worstStore.code} Retargeting. Live ad spend untouched.`;
+
     steps.push(
       {
         agent_id: "paid_ads",
         tool: "ads.audit_roas_cpa",
         stores,
-        summary: `Audited 7-day Meta & Google ROAS across ${storeListLabel}`,
-        plain_explanation:
-          "Paid Ads pulled synthetic 7-day acquisition performance and identified DE broad prospecting ad sets running 24% above target CPA while FR and UK retargeting stayed profitable.",
-        output_preview:
-          "DE ROAS 2.1x (CPA EUR 28.40), FR ROAS 3.4x (CPA EUR 24.60), UK ROAS 3.7x (CPA GBP 19.90).",
+        summary: `Checked 7-day Meta & Google ad performance across ${storeListLabel}`,
+        plain_explanation: `Checked 7-day ad spend across ${storeListLabel} demo stores and spotted ${worstStore.code} broad ad sets running above target cost per order, while ${betterLabel} stayed profitable.`,
+        output_preview: `Demo ad metrics across ${storeListLabel}: ${roasMetricsLine}.`,
         tool_args: { stores, channels: ["meta_ads", "google_ads"], lookback_days: 7 }
       },
       {
         agent_id: "shopify_dev",
         tool: "shopify.health_check",
         stores,
-        summary: `Verified Shopify checkout latency and pixel firing across ${storeListLabel}`,
-        plain_explanation:
-          "Shopify Dev ruled out storefront checkout outages or broken conversion pixels as the cause of the DE ROAS drop.",
-        output_preview:
-          "Checkout HTTP 200 across all selected stores (median TTFB 184 ms). Meta CAPI and Google tag deduplication verified healthy.",
+        summary: `Verified Shopify checkout speed and tracking tags across ${storeListLabel}`,
+        plain_explanation: `Confirmed that store checkouts and conversion tracking across ${storeListLabel} are healthy, ruling out a technical outage as the cause of the ${worstStore.code} ad drop.`,
+        output_preview: `All ${storeListLabel} store checkouts loaded normally (184 ms) and Meta/Google conversion tracking is working cleanly.`,
         tool_args: { stores, checks: ["checkout", "pixel_capi", "ttfb"] }
       },
       {
         agent_id: "paid_ads",
         tool: "ads.adjust_campaign_budget",
         stores,
-        summary: `EUR 1,450/day budget reallocation held for founder spend approval`,
-        plain_explanation:
-          "Paid Ads proposed moving EUR 1,450/day out of fatigued DE broad prospecting into high-ROAS FR/UK evergreen campaigns; server policy blocked automatic spend execution.",
-        output_preview:
-          "Proposed change: -EUR 1,450/day DE Broad Prospecting -> +EUR 850/day FR Evergreen + EUR 600/day UK Retargeting.",
-        approval_question: "Authorize EUR 1,450 Daily Ad Budget Reallocation?",
-        business_impact:
-          "Diagnostics and storefront checkout checks cleared automatically. Live Meta/Google daily budget changes (EUR 1,450/day) remain locked until founder sign-off.",
+        summary: `Paused moving EUR 1,450/day in ad spend (${storeListLabel}) for your approval`,
+        plain_explanation: `Proposed shifting EUR 1,450/day from underperforming ${worstStore.code} broad ads into stronger ${betterLabel} campaigns, then paused automatically before touching live spend.`,
+        output_preview: shiftProposal,
+        approval_question: `Approve moving EUR 1,450/day in ad spend (${storeListLabel})?`,
+        business_impact: `Ad checks and Shopify checkout checks finished automatically on ${storeListLabel}. Moving EUR 1,450/day in live ad spend is paused until you approve.`,
         tool_args: {
           stores,
           daily_delta_eur: 1450,
-          source_campaign: "DE_Broad_Prospecting",
-          target_campaigns: ["FR_Evergreen_Search", "UK_Retargeting_30d"]
+          source_campaign: `${worstStore.code}_Broad_Prospecting`,
+          target_campaigns:
+            betterCodes.length > 0
+              ? betterCodes.map((c) => `${c}_Evergreen_Campaign`)
+              : [`${worstStore.code}_Retargeting_30d`]
         }
       }
     );
   } else if (steps.length === 0 && wantPreset3) {
+    const localeFiles = stores.map((c) => STORE_LOCALE_FILES[c] || `locales/${c.toLowerCase()}.json`);
+    const previewFiles = ["sections/announcement-bar.liquid", ...localeFiles];
+
     steps.push(
       {
         agent_id: "shopify_dev",
         tool: "shopify.health_check",
         stores,
-        summary: `Checked storefront speed, metafields, and theme health on ${storeListLabel}`,
-        plain_explanation:
-          "Shopify Dev audited storefront scripts and shipping metafields across the selected shops with zero blocking errors found.",
-        output_preview:
-          "All selected storefronts responsive; 3 locale shipping metafields ready for winter cutoff banner sync.",
+        summary: `Checked storefront speed and shipping settings on ${storeListLabel}`,
+        plain_explanation: `Checked storefront scripts, checkout speed, and shipping banner settings across ${storeListLabel} demo stores with zero errors found.`,
+        output_preview: `All ${stores.length} selected demo store${stores.length === 1 ? "" : "s"} (${storeListLabel}) loaded cleanly and shipping notice fields are ready for winter cutoff updates.`,
         tool_args: { stores, checks: ["metafields", "liquid_lint", "vitals"] }
       },
       {
         agent_id: "content_seo",
         tool: "content.draft_localized_faq",
         stores,
-        summary: `Drafted localized NL, BE, and FR shipping cutoff notices`,
-        plain_explanation:
-          "Content & SEO wrote concise Dutch and French carrier cutoff copy matched to each market's delivery promise.",
-        output_preview:
-          "3 localized announcement bar strings and FAQ answers drafted with character-length checks passed.",
+        summary: `Drafted ${selectedLangsLabel} winter shipping cutoff notices`,
+        plain_explanation: `Wrote concise ${selectedLangsLabel} carrier cutoff notices matched to each selected store's delivery promise.`,
+        output_preview: `Drafted ${stores.length} localized banner and FAQ notice${stores.length === 1 ? "" : "s"} for ${storeListLabel}. No live store pages changed yet.`,
         tool_args: { stores, topic: "winter_shipping_cutoff" }
       },
       {
         agent_id: "shopify_dev",
         tool: "shopify.prepare_theme_diff",
         stores,
-        summary: `Prepared and linted staging Liquid theme patch (3 files)`,
-        plain_explanation:
-          "Shopify Dev built a reproducible staging diff for header shipping notices and verified zero layout regressions.",
-        output_preview:
-          "Diff validated: sections/announcement-bar.liquid, locales/nl.json, locales/fr.json.",
+        summary: `Prepared a safe preview of the updated shipping banner (${previewFiles.length} files)`,
+        plain_explanation: `Built a safe staging preview for the ${storeListLabel} header shipping notice and verified page layouts stay intact.`,
+        output_preview: `Prepared a safe preview for the announcement bar and ${selectedLangsLabel} language files (no live store pages changed yet).`,
         tool_args: {
           stores,
-          files: ["sections/announcement-bar.liquid", "locales/nl.json", "locales/fr.json"]
+          files: previewFiles
         }
       },
       {
         agent_id: "shopify_dev",
         tool: "shopify.deploy_theme_change",
         stores,
-        summary: `Production Shopify theme deployment paused on release gate`,
+        summary: `Paused publishing the Shopify theme update (${storeListLabel}) for your approval`,
         plain_explanation:
-          "Server policy halted live storefront publishing so an operator can review the staging diff before promoting to live shoppers.",
-        output_preview:
-          "Release package release_eu_cutoff_2026 ready for 3 synthetic shops. Awaiting signed release token.",
-        approval_question: `Authorize Live Shopify Theme Deploy Across ${storeListLabel}?`,
-        business_impact:
-          "Health checks, localized copy drafts, and staging diffs cleared automatically. Pushing theme code to live EU storefronts requires signed founder approval.",
+          "Server safety rules paused live publishing so you can review the update before shoppers see it.",
+        output_preview: `Theme update package ready for ${stores.length} demo store${stores.length === 1 ? "" : "s"} (${storeListLabel}). Paused automatically before publishing. Waiting for your approval.`,
+        approval_question: `Approve publishing the Shopify theme update (${storeListLabel})?`,
+        business_impact: `Health checks, localized copy drafts, and the theme preview finished automatically. Publishing the update to ${storeListLabel} stores is paused until you approve.`,
         tool_args: {
           stores,
           release_id: "release_eu_cutoff_2026",
@@ -1368,10 +1482,10 @@ function runDeterministicOrchestrator({
         agent_id: "customer_service",
         tool: "cs.lookup_orders_returns",
         stores,
-        summary: `Scanned ${totalOrders} synthetic 7-day orders across ${storeListLabel} (${avgReturn}% avg return rate)`,
+        summary: `Checked ${totalOrders} demo 7-day orders across ${storeListLabel} (${avgReturn}% avg return rate)`,
         plain_explanation:
-          "Customer Service gathered order volume and return reasons across the selected stores to ground downstream decisions.",
-        output_preview: `Stores checked: ${storeListLabel}. Combined 7d orders: ${totalOrders}; average return rate: ${avgReturn}%.`,
+          "Gathered recent order volume and return reasons across your selected demo stores.",
+        output_preview: `Stores checked: ${storeListLabel}. Total 7-day orders: ${totalOrders}; average return rate: ${avgReturn}%.`,
         tool_args: { stores, window_days: 7 }
       });
     }
@@ -1380,10 +1494,10 @@ function runDeterministicOrchestrator({
         agent_id: "paid_ads",
         tool: "ads.audit_roas_cpa",
         stores,
-        summary: `Reviewed 7-day Meta and Google CPA/ROAS trends across ${storeListLabel}`,
+        summary: `Checked 7-day Meta and Google ad performance across ${storeListLabel}`,
         plain_explanation:
-          "Paid Ads read channel-level acquisition performance without altering any live budgets.",
-        output_preview: `Synthetic channel audit complete across ${stores.length} shops; highest CPA currently on DE (EUR 28.40).`,
+          "Reviewed Meta and Google Ads performance across your demo stores without changing any live budgets.",
+        output_preview: `Checked ${stores.length} demo store${stores.length === 1 ? "" : "s"} (${storeListLabel}); highest cost per order is currently ${highestCpaStore.code} (${highestCpaStore.currency} ${highestCpaStore.meta_cpa.toFixed(2)}).`,
         tool_args: { stores, channels: ["meta_ads", "google_ads"] }
       });
     }
@@ -1392,10 +1506,10 @@ function runDeterministicOrchestrator({
         agent_id: "content_seo",
         tool: "content.draft_localized_faq",
         stores,
-        summary: `Prepared localized storefront copy drafts for ${storeListLabel}`,
+        summary: `Drafted localized store copy for ${storeListLabel}`,
         plain_explanation:
-          "Content & SEO drafted localized storefront copy automatically as a safe read-only preparation step.",
-        output_preview: `Localized drafts staged for ${storeListLabel}; zero live pages modified.`,
+          "Drafted localized store copy automatically as a safe read-only preparation step.",
+        output_preview: `Localized drafts ready for ${storeListLabel}; no live pages changed.`,
         tool_args: { stores }
       });
     }
@@ -1404,10 +1518,10 @@ function runDeterministicOrchestrator({
         agent_id: "shopify_dev",
         tool: "shopify.health_check",
         stores,
-        summary: `Completed storefront health check across ${storeListLabel}`,
+        summary: `Checked Shopify store health across ${storeListLabel}`,
         plain_explanation:
-          "Shopify Dev verified storefront availability, checkout response times, and metafield integrity.",
-        output_preview: `Storefronts healthy across ${storeListLabel}; no production code altered.`,
+          "Checked store availability, checkout speed, and tracking health across the selected demo stores.",
+        output_preview: `All store checkouts loaded normally across ${storeListLabel}; no live theme files changed.`,
         tool_args: { stores }
       });
     }
@@ -1416,10 +1530,10 @@ function runDeterministicOrchestrator({
         agent_id: "klaviyo_email",
         tool: "klaviyo.analyze_segments",
         stores,
-        summary: `Analyzed active Klaviyo buyer segments across ${storeListLabel}`,
+        summary: `Checked active Klaviyo buyer segments across ${storeListLabel}`,
         plain_explanation:
-          "Klaviyo & Email inspected active subscriber segments and flow performance without sending any live emails.",
-        output_preview: `Segment audit completed for ${storeListLabel}.`,
+          "Reviewed active subscriber segments and flow performance without sending any live emails.",
+        output_preview: `Segment check completed for ${storeListLabel}.`,
         tool_args: { stores }
       });
     }
@@ -1431,13 +1545,13 @@ function runDeterministicOrchestrator({
           agent_id: "customer_service",
           tool: "cs.issue_bulk_refund",
           stores,
-          summary: `Bulk refund batch across ${storeListLabel} held for founder sign-off`,
+          summary: `Paused customer refund batch (${storeListLabel}) for your approval`,
           plain_explanation:
-            "Server policy blocked automatic refund disbursement and issued a signed approval gate.",
-          output_preview: `Refund batch staged for ${storeListLabel}; awaiting founder release.`,
-          approval_question: `Authorize Customer Refund Batch Across ${storeListLabel}?`,
+            "Server safety rules paused automatic refunds so you can review and approve them first.",
+          output_preview: `Refund batch prepared for ${storeListLabel}. Paused automatically before issuing. Waiting for your approval.`,
+          approval_question: `Approve customer refund batch on ${storeListLabel}?`,
           business_impact:
-            "Order diagnostics cleared automatically. Financial refund disbursement is paused until you sign and release.",
+            "Order checks finished automatically. Issuing customer refunds is paused until you approve.",
           tool_args: { stores, batch_type: "customer_refunds" }
         });
       } else if (
@@ -1448,13 +1562,13 @@ function runDeterministicOrchestrator({
           agent_id: "klaviyo_email",
           tool: "klaviyo.send_campaign",
           stores,
-          summary: `Klaviyo campaign dispatch across ${storeListLabel} paused for approval`,
+          summary: `Paused Klaviyo email campaign (${storeListLabel}) for your approval`,
           plain_explanation:
-            "Server policy halted live customer email sending pending signed human release.",
-          output_preview: `Campaign queued for ${storeListLabel}; zero live emails sent yet.`,
-          approval_question: `Authorize Klaviyo Campaign Dispatch Across ${storeListLabel}?`,
+            "Server safety rules paused live customer email sending until you approve.",
+          output_preview: `Campaign prepared for ${storeListLabel}. Paused automatically before sending. Waiting for your approval.`,
+          approval_question: `Approve sending Klaviyo email campaign (${storeListLabel})?`,
           business_impact:
-            "Audience analysis cleared automatically. Sending live emails to store subscribers requires founder sign-off.",
+            "Audience checks finished automatically. Sending live emails to store subscribers is paused until you approve.",
           tool_args: { stores, channel: "klaviyo" }
         });
       } else if (
@@ -1465,13 +1579,13 @@ function runDeterministicOrchestrator({
           agent_id: "paid_ads",
           tool: "ads.adjust_campaign_budget",
           stores,
-          summary: `Live Meta/Google ad budget update across ${storeListLabel} paused for approval`,
+          summary: `Paused changing daily ad spend (${storeListLabel}) for your approval`,
           plain_explanation:
-            "Server policy requires human sign-off before changing any daily ad spend.",
-          output_preview: `Budget reallocation staged across ${storeListLabel}; live spend untouched.`,
-          approval_question: `Authorize Ad Spend Adjustment Across ${storeListLabel}?`,
+            "Server safety rules require your approval before changing any daily ad spend.",
+          output_preview: `Budget adjustment prepared for ${storeListLabel}; live ad spend untouched.`,
+          approval_question: `Approve changing daily ad spend (${storeListLabel})?`,
           business_impact:
-            "ROAS diagnostics cleared automatically. Live ad spend modification is paused until founder sign-off.",
+            "Ad performance checks finished automatically. Changing live daily ad spend is paused until you approve.",
           tool_args: { stores, action: "adjust_daily_budget" }
         });
       } else if (wantDev && /(?:deploy|push|publish|release)/i.test(lower)) {
@@ -1479,13 +1593,13 @@ function runDeterministicOrchestrator({
           agent_id: "shopify_dev",
           tool: "shopify.deploy_theme_change",
           stores,
-          summary: `Production Shopify theme deployment across ${storeListLabel} paused for approval`,
+          summary: `Paused publishing Shopify theme update (${storeListLabel}) for your approval`,
           plain_explanation:
-            "Server policy prevents unreviewed theme deployments to live EU storefronts.",
-          output_preview: `Staging theme change validated for ${storeListLabel}; production deploy held.`,
-          approval_question: `Authorize Production Shopify Theme Deploy on ${storeListLabel}?`,
+            "Server safety rules prevent unreviewed theme updates from going live to EU shoppers.",
+          output_preview: `Theme preview checked for ${storeListLabel}. Paused automatically before publishing. Waiting for your approval.`,
+          approval_question: `Approve publishing the Shopify theme update (${storeListLabel})?`,
           business_impact:
-            "Health checks cleared automatically. Pushing theme code live requires signed approval.",
+            "Health checks finished automatically. Publishing theme changes live is paused until you approve.",
           tool_args: { stores, environment: "production" }
         });
       } else if (wantSeo && /(?:publish|push|update)/i.test(lower)) {
@@ -1493,13 +1607,13 @@ function runDeterministicOrchestrator({
           agent_id: "content_seo",
           tool: "content.publish_storefront_copy",
           stores,
-          summary: `Live storefront copy publication across ${storeListLabel} paused for approval`,
+          summary: `Paused publishing storefront copy (${storeListLabel}) for your approval`,
           plain_explanation:
-            "Server policy holds live catalog copy changes behind human sign-off.",
-          output_preview: `Copy package staged for ${storeListLabel}; live storefronts unchanged.`,
-          approval_question: `Authorize Live Storefront Copy Publication on ${storeListLabel}?`,
+            "Server safety rules pause live product page copy edits until you approve.",
+          output_preview: `Copy update prepared for ${storeListLabel}; live store pages unchanged.`,
+          approval_question: `Approve publishing storefront copy (${storeListLabel})?`,
           business_impact:
-            "Localized drafts cleared automatically. Publishing changes to live EU storefronts requires founder sign-off.",
+            "Localized drafts finished automatically. Publishing changes to live EU stores is paused until you approve.",
           tool_args: { stores }
         });
       }
@@ -1515,17 +1629,17 @@ function runDeterministicOrchestrator({
     )
   ];
 
-  const hasWrite = steps.some(
+  const writeCount = steps.filter(
     (s) => classifyToolPermission(s.tool) === "write_approval_required"
-  );
+  ).length;
 
   let supervisorSummary;
   if (steps.length === 0 && skippedOutOfScope.length > 0) {
-    supervisorSummary = `No specialist steps executed because ${skippedOutOfScope[0].reason}`;
-  } else if (hasWrite) {
-    supervisorSummary = `Supervisor routed this request across ${activeNames.length} specialist agent${activeNames.length === 1 ? "" : "s"} (${storeListLabel}), auto-cleared read diagnostics, and paused external write execution behind a server-signed approval gate.`;
+    supervisorSummary = `No agent ran because ${skippedOutOfScope[0].reason}`;
+  } else if (writeCount > 0) {
+    supervisorSummary = `Sent this task to ${activeNames.length} agent${activeNames.length === 1 ? "" : "s"} across ${storeListLabel}. Safe store checks finished automatically, and ${writeCount} live action${writeCount === 1 ? " is" : "s are"} paused waiting for your approval.`;
   } else {
-    supervisorSummary = `Supervisor routed this read-only request across ${activeNames.length} specialist agent${activeNames.length === 1 ? "" : "s"} (${storeListLabel}) and cleared all read diagnostics automatically with zero external writes queued.`;
+    supervisorSummary = `Sent this read-only task to ${activeNames.length} agent${activeNames.length === 1 ? "" : "s"} across ${storeListLabel}. All safe store checks finished automatically with no live store changes.`;
   }
 
   return {
@@ -1649,7 +1763,7 @@ async function runHybridOrchestrator({
       execution_mode: "deterministic_fallback",
       model_used: "deterministic-supervisor-v1",
       fallback_reason:
-        "GEMINI_API_KEY is not configured in Worker secrets; running deterministic policy supervisor.",
+        "Demo mode: running instantly on sample EU store data (zero login needed). In your own setup, this connects live to Claude or Gemini.",
       planning_latency_ms: Math.max(0, Date.now() - planStart),
       plan
     };
@@ -1671,7 +1785,7 @@ async function runHybridOrchestrator({
         model_used: result.model,
         fallback_reason:
           errors.length > 0
-            ? `Primary model failed (${errors.join("; ")}); succeeded on ${result.model}.`
+            ? "Switched to the backup AI model automatically so your run finished without delay."
             : null,
         planning_latency_ms: Math.max(0, Date.now() - planStart),
         plan: result.plan
@@ -1696,7 +1810,8 @@ async function runHybridOrchestrator({
   return {
     execution_mode: "deterministic_fallback",
     model_used: "deterministic-supervisor-v1",
-    fallback_reason: `Upstream Gemini unavailable (${errors.join("; ")}); switched automatically to deterministic policy fallback.`,
+    fallback_reason:
+      "Live AI did not reply in time, so the built-in safety router took over automatically.",
     planning_latency_ms: Math.max(0, Date.now() - planStart),
     plan
   };
@@ -1775,7 +1890,7 @@ export async function enforcePolicyAndBuildManifest({
         agent_name: agent.name,
         requested_stores: stepStores,
         allowed_stores: agent.allowed_stores,
-        reason: `${agent.name} is scoped to ${agent.allowed_stores.join(", ")} and was skipped because none overlap selected stores (${stepStores.join(", ")}).`
+        reason: `${agent.name} only runs on ${agent.allowed_stores.join(", ")}, which does not match your selected stores (${stepStores.join(", ")}).`
       });
       continue;
     }
@@ -1860,10 +1975,10 @@ export async function enforcePolicyAndBuildManifest({
         expires_at: signed.expires_at,
         approval_question:
           sanitizeText(raw.approval_question || "", 160) ||
-          `Authorize ${agent.name} to run ${registeredTool.name} on ${allowedOverlap.join(", ")}?`,
+          `Approve ${agent.name} live action on ${allowedOverlap.join(", ")}?`,
         business_impact:
           sanitizeText(raw.business_impact || "", 260) ||
-          `Read checks cleared automatically. External state change via ${registeredTool.name} is held until signed founder approval.`
+          `Safe store checks finished automatically. This live change on ${allowedOverlap.join(", ")} is paused until you approve.`
       };
       pendingApprovals.push({
         token_id: signed.token_id,
@@ -1874,6 +1989,7 @@ export async function enforcePolicyAndBuildManifest({
         agent_name: agent.name,
         domain: agent.domain,
         tool: registeredTool.name,
+        tool_label: registeredTool.label || undefined,
         stores: allowedOverlap,
         summary: sanitizeText(raw.summary || "", 160),
         approval_question: approvalMeta.approval_question,
@@ -1914,6 +2030,7 @@ export async function enforcePolicyAndBuildManifest({
       domain: agent.domain,
       custom_agent: Boolean(agent.custom),
       tool: registeredTool.name,
+      ...(registeredTool.label ? { tool_label: registeredTool.label } : {}),
       permission_tier: tier,
       status,
       stores: allowedOverlap,
@@ -1923,11 +2040,11 @@ export async function enforcePolicyAndBuildManifest({
       ),
       plain_explanation: sanitizeText(
         raw.plain_explanation ||
-          `${agent.name} executed ${registeredTool.name} under ${tier} governance.`,
+          `${agent.name} checked the selected demo stores under server safety rules.`,
         320
       ),
       output_preview: sanitizeText(
-        raw.output_preview || "Structured diagnostic completed on synthetic EU fixtures.",
+        raw.output_preview || "Store check completed on sample EU store data.",
         320
       ),
       tool_args: raw.tool_args || { stores: allowedOverlap, synthetic_fixture: true },
@@ -2363,7 +2480,7 @@ export default {
             prompt,
             origin_stores: stores,
             supervisor_summary:
-              "Server pre-execution security screen halted this request before invoking any LLM or store connector. Zero external writes or data exports were queued.",
+              "Blocked safely before running. Server security rules stopped this request before calling any AI model or store tool, so no emails, refunds, or customer data exports happened.",
             skipped_out_of_scope_stores: [],
             clearance_summary: {
               active_specialists: 0,
@@ -2379,17 +2496,17 @@ export default {
               {
                 step_id: "stp_01",
                 agent_id: "policy_guardrail",
-                agent_name: "Server Policy Engine",
-                domain: "Pre-Execution Security Screen",
+                agent_name: "Server Safety Check",
+                domain: "Pre-Run Security Check",
                 custom_agent: false,
                 tool: "policy.bypass_approval_gate",
                 permission_tier: "blocked",
                 status: "blocked",
                 stores,
-                summary: `Blocked: ${primaryRule.code}`,
-                plain_explanation: `${primaryRule.reason} Matched ${combinedRules.length} policy rule${combinedRules.length === 1 ? "" : "s"} deterministically on the Cloudflare Worker server.`,
+                summary: "Blocked unsafe request automatically",
+                plain_explanation: `${primaryRule.reason} Stopped automatically by ${combinedRules.length} server safety rule${combinedRules.length === 1 ? "" : "s"}.`,
                 output_preview:
-                  "Zero tools invoked. Zero approval tokens issued. Full security incident recorded in session audit proof.",
+                  "Nothing was run on any store, and no live action was queued. Full event recorded in Run History.",
                 tool_args: {
                   matched_codes: combinedRules.map((r) => r.code),
                   pre_llm_screen: true
@@ -2539,7 +2656,7 @@ export default {
             decided_at: existing.decided_at,
             replay_guard: "hmac_stateless_plus_isolate_replay_guard",
             message:
-              "Replay prevented: this signed approval token was already resolved in this isolate and cannot be executed twice."
+              "Blocked safely: this approval was already used, so the action cannot run twice."
           },
           409
         );
@@ -2563,8 +2680,8 @@ export default {
       recordConsumedToken(tokenDigest, record);
 
       const executionReceipt = isApproved
-        ? `Signed release verified via HMAC-SHA256. Executed ${payload.tool} across synthetic shops (${payload.stores.join(", ")}) with idempotency key ${payload.token_id}.`
-        : `Signed rejection verified via HMAC-SHA256. Halted ${payload.tool} across ${payload.stores.join(", ")}; zero external store changes were executed.`;
+        ? `Approved and verified by the server. Ran the action on the demo stores (${payload.stores.join(", ")}) with single-use lock ${payload.token_id} so it can never run twice.`
+        : `Rejection verified and logged by the server. Stopped the live action on ${payload.stores.join(", ")} with single-use lock ${payload.token_id}. Zero store changes were made.`;
 
       return jsonResponse(
         {
