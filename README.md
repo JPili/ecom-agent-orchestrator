@@ -1,55 +1,83 @@
-# E-Commerce Multi-Agent Supervisor
+# Multi-Agent Supervisor (EU E-Commerce Sandbox)
 
-Zero-login interactive reference sandbox built on Cloudflare Workers demonstrating how multi-store EU e-commerce operators unify specialist AI agents under one central, permissioned, observable supervisor with full client ownership.
+**Try the Live Demo (No Login Required):** [ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev](https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev)
+
+One central AI supervisor coordinating multiple specialist e-commerce agents across European webshops, with built-in human approvals, automatic retry handling, full run history, and 100% client ownership.
 
 - **Portfolio Hub:** [jpili.github.io](https://jpili.github.io)
-- **Built & Maintained By:** Joshua Pili (`github.com/JPili`)
-- **Synthetic Data Notice:** All storefronts (`NL`, `DE`, `BE`, `FR`, `UK`), revenue figures, SKUs, and subscriber counts are synthetic fixtures for fictional `NordLux Wellness EU`. No real merchant credentials or customer PII are stored or accessed.
+- **Built & Maintained By:** Joshua Pili ([github.com/JPili](https://github.com/JPili))
+- **Demo Data Notice:** All stores (`NL`, `DE`, `BE`, `FR`, `UK`), revenue figures, SKUs, and subscriber numbers belong to a fictional demo brand (`NordLux Wellness EU`). No real store credentials or customer data are accessed or stored.
 
 ---
 
-## Core Capabilities Demonstrated
+## 60-Second Walkthrough (How to Test the Sandbox)
 
-1. **Multi-Store Supervisor Orchestration (`POST /api/orchestrate`)**
-   - Routes plain-language operational requests across 5 built-in EU e-commerce specialists (`Customer Service`, `Klaviyo & Email`, `Paid Ads`, `Content & SEO`, `Shopify Dev`) plus user-registered custom specialists.
-   - **Hybrid Execution Engine:** Attempts live structured JSON orchestration via Gemini (`gemini-3.6-flash` with automatic failover to `gemini-3.5-flash-lite`) when `GEMINI_API_KEY` is bound as a Worker secret, and automatically falls back to a deterministic policy supervisor when the key is absent or upstream APIs degrade.
-   - Every response reports truthful runtime metadata (`execution_mode: "live_gemini"` or `"deterministic_fallback"`, exact `model_used`, `fallback_reason`, and real measured `latency_ms`).
+Open the [live demo](https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev) and try these five steps:
 
-2. **Server-Side Permission Policy Engine & HMAC-SHA256 Approval Gates**
-   - Deterministic pre-LLM security screening blocks prompt-injection overrides, approval-gate bypass attempts, secret extraction, and bulk customer PII exfiltration (`PROMPT_INJECTION_REFUSED`) before invoking any model or tool.
-   - Every tool call is classified server-side into `read_auto`, `write_approval_required`, or `blocked` (fail-closed for unrecognized external actions).
-   - Every `write_approval_required` action pauses and issues a stateless Web Crypto **HMAC-SHA256 signed approval token** (`apr1.<payload>.<sig>`).
-   - `POST /api/approvals/:token/decision` verifies the cryptographic signature and expiration, prevents double-execution via replay detection (`HTTP 409 Conflict`), rejects forged/tampered tokens (`HTTP 403 Forbidden`), and records a signed audit receipt.
-
-3. **Error Handling & Retry Visibility**
-   - Built-in simulated upstream `HTTP 429` connector fault recovery executes real bounded exponential backoff and surfaces attempt-level retry telemetry in the UI manifest and exportable JSON audit proof.
-
-4. **Self-Service Agent Registry (`POST /api/agents/validate`)**
-   - Non-technical founders can register a custom specialist agent (name, operational domain, allowed EU stores, read/write tools, escalation rule) in plain language and immediately dispatch tasks to it.
-   - Server policy strictly clamps any attempt to grant auto-write permissions on custom agents back to `write_approval_required`.
-
-5. **Security & Edge Guardrails**
-   - Native Cloudflare Workers per-IP rate limiting (`RATE_LIMITER`, 30 req / 60s) with in-memory fallback.
-   - Strict `16384`-byte JSON body cap (`HTTP 413`), tight Content-Security-Policy, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and zero unsafe `innerHTML` rendering.
+1. **Run Agents:** Pick which EU stores to include (`NL`, `DE`, `BE`, `FR`, `UK`) and click any preset scenario, or type your own plain-English request.
+2. **Review What Each Specialist Did:** See which agents handled the task, which safe checks ran automatically, and which live store or ad-spend change was paused for your review.
+3. **Approve or Reject Live Actions (`Approvals` tab):** Every live change waits for a human click. Decisions are tamper-checked and single-use so an approved action cannot accidentally fire twice.
+4. **Add Your Own Agent (`Agents` tab):** Click **Try bol.com Example** (or enter your own specialist name, stores, and permissions in plain English), save it, and click **Run This Agent** immediately.
+5. **Inspect History & Ownership (`Run History` & `Self-Hosting & Ownership` tabs):** Review plain-English run summaries, copy or download the technical run log, and see how the same structure deploys inside your own GitHub and EU cloud.
 
 ---
 
-## Local Development & Verification
+## How Safety, Permissions & Recovery Work (Plain English)
 
-### Run Automated Smoke & Security Suite
-Requires Node.js 20+ (zero external npm packages needed for unit + HTTP handler tests):
+- **Safe Reads Run Automatically, Live Changes Always Pause:** Specialist agents (`Customer Service`, `Klaviyo & Email`, `Paid Ads`, `Content & SEO`, and `Shopify Store Ops`) can read store metrics, draft emails, and inspect orders on their own. Any live change (adjusting ad spend, launching a Klaviyo campaign, updating Shopify prices or collections, or sending customer replies) automatically pauses for human approval.
+- **Dangerous Requests Are Blocked Up Front:** Attempts to skip approvals, export bulk customer contact lists, or read API keys and passwords are stopped automatically before any AI model or store connector runs.
+- **Automatic Retry When a Store Is Busy:** Leave **Test Auto-Retry When a Store Is Busy** checked to see the supervisor automatically back off, retry a busy store connection, and show each attempt clearly in the summary.
+- **Clear Audit Trail:** Every run, retry, approval, rejection, and security block is recorded in **Run History**, with both a plain-English summary and an exportable JSON log.
+
+---
+
+## How Your Team Adds a New Agent
+
+This system is designed so your team understands how it works and can expand it without vendor lock-in:
+
+1. Open the **Agents** tab and go to **Add a New Agent**.
+2. Give the agent a plain-English name, job description, and allowed EU stores (for example, a **bol.com Marketplace** specialist scoped to `NL` and `BE`).
+3. List what it is allowed to check automatically (read-only tasks) and what must pause for approval (live updates).
+4. Save and run it immediately. Even if someone accidentally places a live write action into the read-only field, the server enforces the safety policy and still requires human approval.
+
+In production inside your own repository, each specialist is stored as a clean, documented configuration and connector module so your team can inspect, edit, or duplicate agents in minutes.
+
+---
+
+## Moving to Your Own EU Cloud (100% Client Ownership)
+
+This public sandbox mirrors a client-owned production deployment inside your private GitHub repository and EU cloud account (Amsterdam or Frankfurt):
+
+| Layer | Public Sandbox (`workers.dev`) | Your Self-Hosted EU Setup |
+| --- | --- | --- |
+| Central Supervisor | Lightweight Cloudflare Worker demo | TypeScript or Python supervisor running in Docker on your EU server |
+| AI Models & Tools | Live Gemini Flash or instant Demo Mode | Model-agnostic via MCP (Claude, Gemini, or EU-hosted models) |
+| Store Connectors | Simulated EU storefront fixtures | Live Shopify, Klaviyo, Meta Ads, Google Ads, and bol.com connectors |
+| Safety & Approvals | Tamper-checked single-use approval links | Signed Slack, email, or dashboard approvals backed by your database |
+| Logs & Ownership | Browser session history + JSON export | Append-only PostgreSQL audit logs and retry queues in your own EU account |
+
+---
+
+## Technical Reference & Local Verification
+
+For engineers reviewing the codebase or running automated checks locally:
+
+### Automated Test Suite (25 Checks)
+Requires Node.js 20+ (zero external npm dependencies needed to run the test suite):
 
 ```bash
 npm test
 ```
 
-Run the same verification suite against a deployed `workers.dev` URL:
+Verify the live deployed Worker directly:
 
 ```bash
 node tests/smoke.mjs --live https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev
 ```
 
-### Local Cloudflare Worker Preview & Deployment
+The suite verifies plain-English custom agent classification, server-side permission clamping, prompt-injection blocking, HMAC-SHA256 approval token verification, tampered/replayed token rejection, retry recovery telemetry, store-scoped scenario output, and HTTP security headers (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `16 KB` payload cap, and per-IP `RATE_LIMITER` at 30 req / 60s).
+
+### Local Preview & Optional Live AI Key
 
 ```bash
 npm install
@@ -57,7 +85,7 @@ npm run dry-run
 npm run dev
 ```
 
-To enable live Gemini Flash orchestration on your Worker, bind secrets via Wrangler:
+To enable live Gemini Flash orchestration (`gemini-3.6-flash` with automatic failover to `gemini-3.5-flash-lite` and instant deterministic fallback when unconfigured or rate-limited):
 
 ```bash
 npx wrangler secret put GEMINI_API_KEY
@@ -65,27 +93,14 @@ npx wrangler secret put APPROVAL_SIGNING_SECRET
 npm run deploy
 ```
 
-Without `GEMINI_API_KEY`, the Worker operates cleanly in truthful `deterministic_fallback` mode with zero downtime.
-
 ---
 
-## Self-Hosting Inside Your Own EU Cloud (Production Blueprint)
+## Related Live Demos & Code
 
-This sandbox maps 1:1 to a client-owned production deployment inside your private GitHub repository and EU cloud region (Frankfurt or Amsterdam):
-
-| Governance Layer | Interactive Sandbox (`workers.dev`) | Client Self-Hosted EU Stack |
-| --- | --- | --- |
-| Central Supervisor | Cloudflare Worker hybrid planner | Docker / Kubernetes TypeScript or Python supervisor container |
-| Model Layer | Gemini Flash + deterministic fallback | Model-agnostic via MCP (Claude, Gemini, or EU-hosted endpoints) |
-| Permission Policy | Deterministic server classifier | Versioned policy rules in client Git repo enforcing store & spend caps |
-| Human Approval Gate | Stateless HMAC-SHA256 + isolate replay guard | Signed Slack / email / dashboard links + PostgreSQL idempotency locks |
-| Audit & Retry Ledger | Exportable structured JSON proof | Append-only PostgreSQL ledger + dead-letter retry worker queues |
-
-### Sibling Live Reference Assets
-- [jpili.github.io](https://jpili.github.io) - Engineering portfolio hub
-- [ecom-ai-triage-demo.statutorytelemetry.workers.dev](https://ecom-ai-triage-demo.statutorytelemetry.workers.dev) - E-commerce ticket triage specialist worker
-- [ai-lead-ops-demo.statutorytelemetry.workers.dev](https://ai-lead-ops-demo.statutorytelemetry.workers.dev) - Multi-channel lead operations worker
-- [github.com/JPili/idempotent-webhook-ledger](https://github.com/JPili/idempotent-webhook-ledger) - Idempotent webhook processing ledger
+- [jpili.github.io](https://jpili.github.io) - Full portfolio hub (zero-login interactive demos & source code)
+- [ecom-ai-triage-demo.statutorytelemetry.workers.dev](https://ecom-ai-triage-demo.statutorytelemetry.workers.dev) - E-commerce customer support and order triage agent
+- [ai-lead-ops-demo.statutorytelemetry.workers.dev](https://ai-lead-ops-demo.statutorytelemetry.workers.dev) - Multi-channel AI lead qualification worker
+- [github.com/JPili/idempotent-webhook-ledger](https://github.com/JPili/idempotent-webhook-ledger) - Python reference architecture for safe, duplicate-proof webhook processing
 
 ---
 
