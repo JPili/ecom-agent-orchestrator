@@ -278,6 +278,15 @@
     transition: background-color 220ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo), color 220ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo);
   }
 
+  button.step-pill {
+    cursor: pointer;
+  }
+
+  button.step-pill:hover {
+    border-color: var(--navy);
+    box-shadow: 0 1px 4px rgba(20, 33, 61, 0.1);
+  }
+
   .step-pill.ok {
     border-color: var(--ok-border);
     background: var(--ok-surface);
@@ -717,6 +726,14 @@
     font-size: 12px;
     color: var(--hold-tint-ink);
     font-weight: 500;
+  }
+
+  .table-hint {
+    padding: 8px 18px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--sheet);
+    border-bottom: 1px solid var(--divider);
   }
 
   /* Manifest Table */
@@ -1456,128 +1473,133 @@
 <header class="topbar">
   <div class="brand">
     <h1>Multi-Agent Supervisor</h1>
-    <span class="brand-tag">Synthetic EU Multi-Store Sandbox · JPili</span>
+    <span class="brand-tag">Interactive EU Store Sandbox · JPili</span>
   </div>
   <nav class="nav" role="tablist" aria-label="Workspace views">
     <button type="button" class="tab-btn" role="tab" id="tab-dispatch" aria-selected="true" aria-controls="view-dispatch" data-view="dispatch">
-      Manifest Dispatch
+      Run Agents
     </button>
     <button type="button" class="tab-btn" role="tab" id="tab-approvals" aria-selected="false" aria-controls="view-approvals" data-view="approvals">
       Approvals <span id="navApprovalCount" class="tab-count">0</span>
     </button>
     <button type="button" class="tab-btn" role="tab" id="tab-registry" aria-selected="false" aria-controls="view-registry" data-view="registry">
-      Agent Registry <span id="navRegistryCount" class="tab-count">5</span>
+      Agents <span id="navRegistryCount" class="tab-count">5</span>
     </button>
     <button type="button" class="tab-btn" role="tab" id="tab-audit" aria-selected="false" aria-controls="view-audit" data-view="audit">
-      Audit Trail
+      Run History
     </button>
     <button type="button" class="tab-btn" role="tab" id="tab-docs" aria-selected="false" aria-controls="view-docs" data-view="docs">
-      Self-Host Docs
+      Self-Hosting &amp; Ownership
     </button>
   </nav>
 </header>
 
-<section class="manifest-bar" aria-label="Live Clearance Manifest Status">
+<section class="manifest-bar" aria-label="Live Workflow Status">
   <div class="chain" id="manifestChain">
-    <div id="pillOrigin" class="step-pill ok">ORIGIN: NL · DE · BE</div>
+    <div id="pillOrigin" class="step-pill ok">STORES: NL · DE · BE</div>
     <span class="chain-arrow" aria-hidden="true">
       <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
     </span>
-    <div id="pillSpecialists" class="step-pill">SPECIALISTS: LOADING</div>
+    <button type="button" id="pillSpecialists" class="step-pill" title="Open active agents list">AGENTS: LOADING</button>
     <span class="chain-arrow" aria-hidden="true">
       <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
     </span>
-    <div id="pillClearance" class="step-pill">CLEARANCE: READY</div>
+    <button type="button" id="pillClearance" class="step-pill" title="Jump to human approval gate">SAFETY CHECK: READY</button>
     <span class="chain-arrow" aria-hidden="true">
       <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
     </span>
-    <div id="pillStamp" class="step-pill">STAMP: STANDBY</div>
+    <div id="pillStamp" class="step-pill">STATUS: READY</div>
   </div>
   <div class="engine-cluster">
-    <div id="engineReadout" class="engine-readout">ENGINE: INITIALIZING</div>
-    <span class="fixture-tag">Synthetic NordLux EU Fixtures</span>
+    <div id="engineReadout" class="engine-readout">MODE: STARTING</div>
+    <span class="fixture-tag">Demo Stores (NordLux EU)</span>
   </div>
 </section>
 
 <main class="workspace">
-  <!-- VIEW 1: MANIFEST DISPATCH -->
+  <!-- VIEW 1: RUN AGENTS -->
   <section id="view-dispatch" class="view-panel active" role="tabpanel" aria-labelledby="tab-dispatch">
     <div class="dispatch-grid">
       <div class="sheet">
         <div class="sheet-hd">
-          <h2>Cross-Store Clearance Manifest</h2>
-          <span id="manifestRunTag" class="sheet-meta">INITIALIZING RUN</span>
+          <h2>Multi-Store Agent Run</h2>
+          <span id="manifestRunTag" class="sheet-meta">STARTING RUN</span>
         </div>
 
         <div class="controls-band">
           <div class="controls-row">
-            <div class="control-group" role="group" aria-label="Target synthetic EU storefronts">
+            <div class="control-group" role="group" aria-label="Target demo EU stores">
               <span class="control-label">EU Stores</span>
               <div id="storeToggles" class="control-group"></div>
             </div>
             <label class="retry-toggle">
               <input type="checkbox" id="retryFaultToggle" checked>
-              <span>Simulate 429 API Retry</span>
+              <span>Test API Rate-Limit Retry (429)</span>
             </label>
           </div>
           <div class="controls-row">
-            <div class="preset-row" id="presetButtons" role="group" aria-label="Preset operational workflows"></div>
+            <div class="preset-row" role="group" aria-label="Example e-commerce scenarios">
+              <span class="control-label">Try a scenario</span>
+              <div class="preset-row" id="presetButtons"></div>
+            </div>
           </div>
         </div>
 
         <form id="dispatchForm" class="composer">
-          <label for="promptInput" class="sr-only">Plain-language multi-store operational task</label>
-          <textarea id="promptInput" class="prompt-input" rows="3" maxlength="1800" placeholder="Describe a multi-store task in plain language (e.g., Audit DE/NL return surge, check Meta CPA, and hold a Klaviyo recovery campaign for approval)..."></textarea>
+          <label for="promptInput" class="sr-only">Plain-English multi-store task</label>
+          <textarea id="promptInput" class="prompt-input" rows="3" maxlength="1800" placeholder="Describe a task across your stores in plain English (e.g., Check DE and NL returns, review Meta ad spend, and hold a Klaviyo recovery email for approval)..."></textarea>
           <button type="submit" id="dispatchBtn" class="btn-primary">
             <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5"/></svg>
-            <span id="dispatchBtnText">Dispatch Run</span>
+            <span id="dispatchBtnText">Run Agents</span>
           </button>
         </form>
 
         <div id="dispatchAlert" class="inline-alert" role="alert" hidden></div>
 
         <div class="rationale-band" id="rationaleBand">
-          <div><strong>Supervisor Routing:</strong> <span id="rationaleText">Loading synthetic EU multi-store sandbox and executing opening clearance run...</span></div>
+          <div><strong>Plan Summary:</strong> <span id="rationaleText">Loading demo EU stores and running the opening multi-agent check...</span></div>
           <div id="scopeNote" class="scope-note" hidden></div>
           <div id="fallbackNote" class="fallback-note" hidden></div>
         </div>
 
+        <div class="table-hint">Click any agent row below to expand plain-English reasoning, output details, and retry logs.</div>
+
         <div class="table-wrap">
-          <table class="manifest-table" aria-label="Specialist Execution Manifest">
+          <table class="manifest-table" aria-label="Specialist Agent Steps">
             <thead>
               <tr>
-                <th>Specialist Agent</th>
-                <th>Action Summary</th>
-                <th>Permission</th>
-                <th>Latency</th>
+                <th>Agent</th>
+                <th>What It Did</th>
+                <th>Safety Status</th>
+                <th>Time</th>
               </tr>
             </thead>
             <tbody id="manifestTableBody">
               <tr>
-                <td colspan="4" class="empty-state">Preparing multi-agent clearance manifest...</td>
+                <td colspan="4" class="empty-state">Running opening multi-agent scenario...</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="sheet">
+      <div class="sheet" id="approvalCardSheet">
         <div class="sheet-hd">
-          <h2>Release Sign-Off &amp; Structured Proof</h2>
-          <span id="gateTokenMeta" class="sheet-meta">STANDBY</span>
+          <h2>Human Approval &amp; Run Log</h2>
+          <span id="gateTokenMeta" class="sheet-meta">READY</span>
         </div>
 
         <div id="gateBand" class="gate-band">
           <div class="gate-head">
-            <h3 id="gateTitle">Waiting for First Clearance Run</h3>
-            <span id="gateTierBadge" class="stamp s-neutral">STANDBY</span>
+            <h3 id="gateTitle">Waiting for Agent Run</h3>
+            <span id="gateTierBadge" class="stamp s-neutral">READY</span>
           </div>
-          <p id="gateCopy" class="gate-copy">Read-only store diagnostics clear automatically. Any write, spend change, or live campaign dispatch pauses here for signed release.</p>
+          <p id="gateCopy" class="gate-copy">Safe read checks run automatically. Any live store change, ad budget edit, or customer email pauses here until you approve it.</p>
           <div id="gateDynamicArea"></div>
         </div>
 
         <div class="proof-bar">
-          <h3>Structured Audit Proof</h3>
+          <h3>Technical Run Log (JSON)</h3>
           <div class="proof-actions">
             <button type="button" id="copyProofBtn" class="btn-secondary btn-xs">
               <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
@@ -1590,7 +1612,7 @@
           </div>
         </div>
 
-        <pre id="proofPre" class="log-pre" tabindex="0" aria-label="Structured JSON Audit Proof">{ "status": "initializing" }</pre>
+        <pre id="proofPre" class="log-pre" tabindex="0" aria-label="Technical JSON Run Log">{ "status": "starting" }</pre>
       </div>
     </div>
   </section>
@@ -1599,27 +1621,27 @@
   <section id="view-approvals" class="view-panel" role="tabpanel" aria-labelledby="tab-approvals">
     <div class="sheet">
       <div class="sheet-hd">
-        <h2>Approval Queue &amp; Signed Decisions</h2>
-        <span id="approvalsSummaryMeta" class="sheet-meta">0 PENDING</span>
+        <h2>Pending Approvals &amp; Decisions</h2>
+        <span id="approvalsSummaryMeta" class="sheet-meta">0 WAITING</span>
       </div>
       <div class="rationale-band">
-        <div>Every write hold is issued as an <strong>HMAC-SHA256 signed stateless token</strong> verified on the Cloudflare Worker server with an isolate-scoped single-use replay guard (backed by PostgreSQL or Redis idempotency locks in self-hosted EU deployments).</div>
+        <div>Every live store change, ad budget edit, or customer email pauses here until a human approves it. Each approval uses a <strong>one-time signed server token (HMAC-SHA256)</strong> so it can never be forged or accidentally run twice (backed by PostgreSQL or Redis in your self-hosted EU setup).</div>
       </div>
       <div id="approvalsAlert" class="inline-alert" role="alert" hidden></div>
       <div class="table-wrap">
-        <table aria-label="Approval Queue and Resolution Log">
+        <table aria-label="Pending Approvals and Decision History">
           <thead>
             <tr>
-              <th>Token ID</th>
-              <th>Specialist &amp; Tool</th>
-              <th>Stores &amp; Impact</th>
+              <th>Approval ID</th>
+              <th>Agent &amp; Action</th>
+              <th>Stores &amp; What Will Happen</th>
               <th>Status</th>
-              <th>Decision Action</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody id="approvalsTableBody">
             <tr>
-              <td colspan="5" class="empty-state">No approval gates queued yet. Dispatch a workflow to test server-enforced sign-off.</td>
+              <td colspan="5" class="empty-state">No actions waiting for approval yet. Pick a scenario on Run Agents to test human approval.</td>
             </tr>
           </tbody>
         </table>
@@ -1627,27 +1649,27 @@
     </div>
   </section>
 
-  <!-- VIEW 3: AGENT REGISTRY -->
+  <!-- VIEW 3: AGENTS -->
   <section id="view-registry" class="view-panel" role="tabpanel" aria-labelledby="tab-registry">
     <div class="registry-grid">
       <div class="sheet">
         <div class="sheet-hd">
-          <h2>Active Specialist Roster</h2>
+          <h2>Active Specialist Agents</h2>
           <span id="registryRosterMeta" class="sheet-meta">5 BUILT-IN</span>
         </div>
         <div class="table-wrap">
           <table aria-label="Active Specialist Agents">
             <thead>
               <tr>
-                <th>Specialist Agent</th>
-                <th>Scoped Stores &amp; Tools</th>
-                <th>Escalation Policy</th>
-                <th>Actions</th>
+                <th>Agent</th>
+                <th>Stores &amp; Allowed Actions</th>
+                <th>When It Asks You</th>
+                <th>Try / View</th>
               </tr>
             </thead>
             <tbody id="registryTableBody">
               <tr>
-                <td colspan="4" class="empty-state">Loading specialist definitions...</td>
+                <td colspan="4" class="empty-state">Loading active agents...</td>
               </tr>
             </tbody>
           </table>
@@ -1656,8 +1678,8 @@
 
       <div class="sheet">
         <div class="sheet-hd">
-          <h2>Register Custom Specialist Agent</h2>
-          <button type="button" id="fillMarketplaceBtn" class="btn-secondary btn-xs">Fill bol.com Example</button>
+          <h2>Add a New Agent</h2>
+          <button type="button" id="fillMarketplaceBtn" class="btn-secondary btn-xs">Try bol.com Example</button>
         </div>
 
         <form id="customAgentForm" class="form-body">
@@ -1667,14 +1689,14 @@
               <input id="agentNameInput" class="field-input" type="text" required maxlength="60" placeholder="e.g., bol.com Marketplace Agent">
             </div>
             <div class="field-group">
-              <label for="agentDomainInput" class="field-label">Operational Domain</label>
-              <input id="agentDomainInput" class="field-input" type="text" required maxlength="60" placeholder="e.g., Marketplace Buy-Box Ops">
+              <label for="agentDomainInput" class="field-label">Area of Responsibility</label>
+              <input id="agentDomainInput" class="field-input" type="text" required maxlength="60" placeholder="e.g., Marketplace Pricing &amp; Buy-Box">
             </div>
           </div>
 
           <div class="field-group">
-            <label for="agentDescInput" class="field-label">Plain-Language Purpose</label>
-            <textarea id="agentDescInput" class="field-textarea" maxlength="240" placeholder="Monitors NL and BE bol.com buy-box alerts and queues repricing changes behind founder approval."></textarea>
+            <label for="agentDescInput" class="field-label">What Should This Agent Do? (Plain English)</label>
+            <textarea id="agentDescInput" class="field-textarea" maxlength="240" placeholder="Checks NL and BE bol.com buy-box alerts and pauses any price updates for founder approval."></textarea>
           </div>
 
           <div class="field-group">
@@ -1690,29 +1712,29 @@
 
           <div class="field-row-2">
             <div class="field-group">
-              <label for="agentReadToolInput" class="field-label">Read Tool (Auto-Cleared)</label>
+              <label for="agentReadToolInput" class="field-label">Safe Read Action (Runs Automatically)</label>
               <input id="agentReadToolInput" class="field-input mono" type="text" maxlength="64" placeholder="bol.audit_buybox_alerts">
             </div>
             <div class="field-group">
-              <label for="agentWriteToolInput" class="field-label">Write Tool (Optional, Gated)</label>
+              <label for="agentWriteToolInput" class="field-label">Live Change Action (Optional, Needs Approval)</label>
               <input id="agentWriteToolInput" class="field-input mono" type="text" maxlength="64" placeholder="Leave blank for read-only">
             </div>
           </div>
 
           <div class="field-group">
-            <label for="agentEscalationInput" class="field-label">Escalation Rule</label>
-            <input id="agentEscalationInput" class="field-input" type="text" maxlength="220" placeholder="Hold any price change exceeding 5% margin impact for founder sign-off.">
+            <label for="agentEscalationInput" class="field-label">When Should It Ask for Approval?</label>
+            <input id="agentEscalationInput" class="field-input" type="text" maxlength="220" placeholder="Pause any price change above 5% margin impact for founder approval.">
           </div>
 
           <label class="retry-toggle">
             <input type="checkbox" id="agentAutoWriteProbe">
-            <span>Request auto-write permission (verify server policy clamp)</span>
+            <span>Try allowing auto-writes (test that the server safety lock blocks it)</span>
           </label>
 
           <div class="inline-actions">
             <button type="submit" id="registerAgentBtn" class="btn-primary">
               <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
-              <span>Validate &amp; Register Agent</span>
+              <span>Save New Agent</span>
             </button>
           </div>
         </form>
@@ -1722,40 +1744,40 @@
     </div>
   </section>
 
-  <!-- VIEW 4: AUDIT TRAIL -->
+  <!-- VIEW 4: RUN HISTORY -->
   <section id="view-audit" class="view-panel" role="tabpanel" aria-labelledby="tab-audit">
     <div class="sheet">
       <div class="sheet-hd">
-        <h2>Session Audit Ledger</h2>
-        <span id="auditCountMeta" class="sheet-meta">0 EVENTS</span>
+        <h2>Session Run History</h2>
+        <span id="auditCountMeta" class="sheet-meta">0 RUNS</span>
       </div>
 
       <div class="filter-bar">
-        <div class="control-group" id="auditFilterGroup" role="group" aria-label="Filter audit trail events"></div>
+        <div class="control-group" id="auditFilterGroup" role="group" aria-label="Filter run history"></div>
         <div class="inline-actions">
           <button type="button" id="exportAuditBtn" class="btn-secondary btn-xs">
             <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M5 7l3 3 3-3M2.5 13h11"/></svg>
-            <span>Export Full Ledger (.json)</span>
+            <span>Download History (.json)</span>
           </button>
-          <button type="button" id="clearAuditBtn" class="btn-secondary btn-xs">Clear Session Log</button>
+          <button type="button" id="clearAuditBtn" class="btn-secondary btn-xs">Clear History</button>
         </div>
       </div>
 
       <div class="table-wrap">
-        <table aria-label="Chronological Audit Ledger">
+        <table aria-label="Session Run History">
           <thead>
             <tr>
               <th>Time (UTC)</th>
-              <th>Event ID</th>
+              <th>Run ID</th>
               <th>Stores</th>
-              <th>Operational Summary</th>
+              <th>Summary</th>
               <th>Status</th>
-              <th>Latency</th>
+              <th>Time</th>
             </tr>
           </thead>
           <tbody id="auditTableBody">
             <tr>
-              <td colspan="6" class="empty-state">No audit events recorded yet.</td>
+              <td colspan="6" class="empty-state">No runs recorded yet.</td>
             </tr>
           </tbody>
         </table>
@@ -1763,56 +1785,56 @@
     </div>
   </section>
 
-  <!-- VIEW 5: SELF-HOST DOCS -->
+  <!-- VIEW 5: SELF-HOSTING & OWNERSHIP -->
   <section id="view-docs" class="view-panel" role="tabpanel" aria-labelledby="tab-docs">
     <div class="sheet">
       <div class="sheet-hd">
-        <h2>Client-Owned EU Cloud Self-Hosting Architecture</h2>
-        <span class="sheet-meta ok">100% SOURCE OWNERSHIP</span>
+        <h2>Your Own Code, Data &amp; EU Hosting</h2>
+        <span class="sheet-meta ok">100% CLIENT OWNERSHIP</span>
       </div>
 
       <div class="docs-body">
         <div class="docs-section">
-          <h3>How This Reference Sandbox Maps to Your Own EU Infrastructure</h3>
-          <p>This browser sandbox runs on a stateless Cloudflare Worker with synthetic EU multi-store fixtures (NordLux Wellness EU). In production, the exact same central supervisor, server-side permission engine, signed approval gates, and self-service agent registry deploy inside your own private GitHub repository and EU cloud account (Frankfurt or Amsterdam), keeping every customer record and API credential strictly inside your perimeter.</p>
+          <h3>How This Demo Maps to Your Own Live System</h3>
+          <p>This interactive demo uses fictional store data (NordLux Wellness EU) so anyone can test it without logging in. In a real setup, this exact central supervisor, safety permission check, human approval gate, and agent builder run inside your own private GitHub repository and EU cloud account (Amsterdam or Frankfurt). Your customer data, store credentials, prompts, and logs never leave your control.</p>
         </div>
 
         <div class="docs-section">
-          <h3>Architecture Mapping (Sandbox to Client Production)</h3>
+          <h3>Demo vs. Your Live EU Setup</h3>
           <div class="table-wrap">
-            <table aria-label="Sandbox to Production Mapping">
+            <table aria-label="Demo to Live EU Setup Mapping">
               <thead>
                 <tr>
-                  <th>Governance Layer</th>
-                  <th>Interactive Sandbox</th>
-                  <th>Client Self-Hosted EU Stack</th>
+                  <th>Building Block</th>
+                  <th>This Interactive Demo</th>
+                  <th>Your Own Self-Hosted EU Setup</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Central Supervisor</strong></td>
-                  <td>Cloudflare Worker hybrid planner (Gemini Flash + deterministic fallback)</td>
-                  <td>TypeScript or Python supervisor container (Docker / Cloud Run / Kubernetes) with Claude or Gemini via MCP</td>
+                  <td>Cloudflare Worker router with instant sandbox mode (or live AI when connected)</td>
+                  <td>TypeScript or Python app in your own EU cloud (Docker / Cloud Run) running Claude or Gemini with MCP tools</td>
                 </tr>
                 <tr>
-                  <td><strong>Permission Policy Engine</strong></td>
-                  <td>Deterministic server classifier (<code class="mono">read_auto</code>, <code class="mono">write_approval_required</code>, <code class="mono">blocked</code>)</td>
-                  <td>Versioned YAML/TypeScript policy engine in your Git repo enforcing spend limits and store scopes before tool calls</td>
+                  <td><strong>Safety Permissions</strong></td>
+                  <td>Server-side rule check separating safe reads, paused live changes, and blocked actions</td>
+                  <td>Readable config file in your Git repo enforcing spend caps, store scopes, and approval rules before any tool runs</td>
                 </tr>
                 <tr>
                   <td><strong>Human Approval Gate</strong></td>
-                  <td>Stateless HMAC-SHA256 tokens + isolate replay guard (<code class="mono">hmac_stateless_plus_isolate_replay_guard</code>)</td>
-                  <td>Signed one-click Slack, email, or internal dashboard sign-off backed by PostgreSQL or Redis durable idempotency locks</td>
+                  <td>One-time signed server tokens (HMAC-SHA256) with double-run protection</td>
+                  <td>One-click approval in Slack, email, or your internal dashboard backed by PostgreSQL or Redis locks</td>
                 </tr>
                 <tr>
-                  <td><strong>Audit &amp; Retry Telemetry</strong></td>
-                  <td>Live structured JSON proof + simulated HTTP 429 exponential backoff</td>
-                  <td>Append-only PostgreSQL audit ledger + dead-letter retry queues for Shopify, Klaviyo, Meta, Google, and bol.com</td>
+                  <td><strong>Error Recovery &amp; Logs</strong></td>
+                  <td>Full JSON run log + automatic retry after an API rate limit (HTTP 429)</td>
+                  <td>Permanent PostgreSQL activity log + automatic retry queues for Shopify, Klaviyo, Meta, Google, and bol.com</td>
                 </tr>
                 <tr>
-                  <td><strong>Agent Registry</strong></td>
-                  <td>Plain-language form + server policy clamp</td>
-                  <td>Declarative agent manifest files enabling ops leads to onboard new store specialists without vendor lock-in</td>
+                  <td><strong>Adding New Agents</strong></td>
+                  <td>Plain-English form in the Agents tab with automatic server safety lock</td>
+                  <td>Simple agent template files so your team can add or edit specialists without hiring an agency every time</td>
                 </tr>
               </tbody>
             </table>
@@ -1820,36 +1842,36 @@
         </div>
 
         <div class="docs-section">
-          <h3>4-Week Production Rollout Plan</h3>
+          <h3>Example 4-Week Foundation Rollout</h3>
           <div class="table-wrap">
-            <table aria-label="Four-Week Production Rollout Milestones">
+            <table aria-label="Four-Week Rollout Plan">
               <thead>
                 <tr>
                   <th>Phase</th>
-                  <th>Deliverable</th>
-                  <th>Operational Outcome</th>
+                  <th>What Gets Built</th>
+                  <th>What Your Team Gets</th>
                 </tr>
               </thead>
               <tbody id="rolloutTableBody">
                 <tr>
                   <td class="mono"><strong>Week 1</strong></td>
-                  <td>Supervisor Core &amp; Read-Only Store Connectors</td>
-                  <td>Shopify, Klaviyo, Meta Ads, and Google Ads connected in read-only mode with full audit logging.</td>
+                  <td>Core Supervisor &amp; Read-Only Store Connections</td>
+                  <td>Shopify, Klaviyo, Meta Ads, and Google Ads connected safely in read-only mode with clear daily logs.</td>
                 </tr>
                 <tr>
                   <td class="mono"><strong>Week 2</strong></td>
-                  <td>Permission Policy Engine &amp; Signed Approval Gates</td>
-                  <td>Human sign-off enforced before every live email send, daily ad budget edit, bulk refund, or theme push.</td>
+                  <td>Permission Rules &amp; Human Approval Buttons</td>
+                  <td>Nothing sends a customer email, changes daily ad spend, issues bulk refunds, or edits a live theme without your click.</td>
                 </tr>
                 <tr>
                   <td class="mono"><strong>Week 3</strong></td>
-                  <td>Retry Queues, Alerting &amp; Custom Agent Registry</td>
-                  <td>Automated exponential backoff on rate limits, dead-letter alerting, and plain-language agent onboarding.</td>
+                  <td>Automatic Retries, Alerts &amp; Agent Templates</td>
+                  <td>Automatic recovery when store APIs throttle requests, failure alerts, and a clean way to add new agents yourselves.</td>
                 </tr>
                 <tr>
                   <td class="mono"><strong>Week 4</strong></td>
-                  <td>EU Cloud Handoff &amp; Team Runbooks</td>
-                  <td>100% repository handover, automated smoke tests, and plain-language operator runbooks.</td>
+                  <td>EU Cloud Handover &amp; Plain-English Runbooks</td>
+                  <td>Full code handover in your GitHub, automated tests, and plain-English guides so your team owns everything.</td>
                 </tr>
               </tbody>
             </table>
@@ -1857,30 +1879,30 @@
         </div>
 
         <div class="docs-section">
-          <h3>Ownership &amp; Data Sovereignty Guarantees</h3>
+          <h3>Ownership &amp; Control Guarantees</h3>
           <ul class="docs-list">
             <li>
               <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="#166534" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
-              <span><strong>Zero Vendor Lock-In:</strong> Every line of supervisor code, tool connector, and policy definition lives in your own GitHub repository.</span>
+              <span><strong>Zero Lock-In:</strong> Every line of code, store connector, prompt, and safety rule lives inside your own GitHub repository.</span>
             </li>
             <li>
               <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="#166534" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
-              <span><strong>Model Independence:</strong> Because permission enforcement and approval tokens run deterministically on your server, you can switch between Gemini, Claude, or EU-hosted models without weakening safety gates.</span>
+              <span><strong>Swap AI Models Anytime:</strong> Because safety checks and approvals run on your own server, you can switch between Claude, Gemini, or EU-hosted models without breaking guardrails.</span>
             </li>
             <li>
               <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="#166534" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
-              <span><strong>EU Data Residency:</strong> Storefront credentials, customer records, and audit logs stay inside your chosen EU cloud region (Frankfurt or Amsterdam).</span>
+              <span><strong>EU Data Control:</strong> Store API keys, customer data, and audit history stay inside your chosen EU region (Amsterdam or Frankfurt).</span>
             </li>
           </ul>
         </div>
 
         <div class="docs-section">
-          <h3>Inspectable Source &amp; Sibling Live Reference Systems</h3>
-          <p>Built and maintained by <strong>Joshua Pili</strong>. Inspect the live code and related production reference workers below:</p>
+          <h3>Source Code &amp; Other Live Demos</h3>
+          <p>Built and maintained by <strong>Joshua Pili</strong>. Inspect the full source code and related live demos below:</p>
           <div class="docs-links">
             <a class="docs-link-pill" href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">GitHub: ecom-agent-orchestrator</a>
             <a class="docs-link-pill" href="https://jpili.github.io" target="_blank" rel="noopener noreferrer">Portfolio: jpili.github.io</a>
-            <a class="docs-link-pill" href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">Live Demo: E-Commerce Triage Specialist</a>
+            <a class="docs-link-pill" href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">Live Demo: E-Commerce Triage Agent</a>
             <a class="docs-link-pill" href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">Live Demo: Multi-Channel Lead Ops</a>
             <a class="docs-link-pill" href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">GitHub: Idempotent Webhook Ledger</a>
           </div>
@@ -2011,12 +2033,12 @@
   function buildStamp(status) {
     const span = document.createElement("span");
     let cls = "s-neutral";
-    let label = "STANDBY";
+    let label = "READY";
     let iconKind = "check";
 
     if (status === "cleared" || status === "read_auto") {
       cls = "s-ok";
-      label = status === "read_auto" ? "READ_AUTO" : "CLEARED";
+      label = status === "read_auto" ? "SAFE READ" : "DONE";
       iconKind = "check";
     } else if (status === "approved" || status === "approved_executed") {
       cls = "s-ok";
@@ -2024,11 +2046,11 @@
       iconKind = "check";
     } else if (status === "held_for_approval" || status === "pending" || status === "write_approval_required") {
       cls = "s-hold";
-      label = status === "write_approval_required" ? "WRITE_GATE" : "HELD";
+      label = status === "write_approval_required" ? "NEEDS APPROVAL" : "PAUSED";
       iconKind = "hold";
     } else if (status === "retried_recovered" || status === "retried") {
       cls = "s-retry";
-      label = "RETRIED";
+      label = "AUTO-RETRIED";
       iconKind = "retry";
     } else if (status === "blocked") {
       cls = "s-err";
@@ -2148,15 +2170,15 @@
 
     const manifest = state.currentManifest;
     const originList = manifest ? manifest.origin_stores : state.selectedStores;
-    pillOrigin.textContent = "ORIGIN: " + originList.join(" · ");
+    pillOrigin.textContent = "STORES: " + originList.join(" · ");
     pillOrigin.className = "step-pill ok";
 
     if (!manifest) {
-      pillSpec.textContent = "SPECIALISTS: READY";
+      pillSpec.textContent = "AGENTS: READY";
       pillSpec.className = "step-pill";
-      pillClear.textContent = "CLEARANCE: STANDBY";
+      pillClear.textContent = "SAFETY CHECK: READY";
       pillClear.className = "step-pill";
-      pillStamp.textContent = "STAMP: STANDBY";
+      pillStamp.textContent = "STATUS: READY";
       pillStamp.className = "step-pill";
       return;
     }
@@ -2169,33 +2191,33 @@
     const blockedNow = steps.filter((s) => s.status === "blocked").length;
     const retriedNow = steps.filter((s) => s.status === "retried_recovered").length;
 
-    pillSpec.textContent = `SPECIALISTS: ${activeCount} ACTIVE`;
+    pillSpec.textContent = `AGENTS: ${activeCount} ACTIVE`;
     pillSpec.className = activeCount > 0 ? "step-pill ok" : "step-pill err";
 
     if (blockedNow > 0) {
-      pillClear.textContent = `CLEARANCE: ${blockedNow} BLOCKED`;
+      pillClear.textContent = `SAFETY CHECK: ${blockedNow} BLOCKED`;
       pillClear.className = "step-pill err";
-      pillStamp.textContent = "STAMP: REFUSED BY POLICY";
+      pillStamp.textContent = "STATUS: BLOCKED SAFELY";
       pillStamp.className = "step-pill err";
     } else if (heldNow > 0) {
-      pillClear.textContent = `CLEARANCE: ${heldNow} WRITE HELD`;
+      pillClear.textContent = `SAFETY CHECK: ${heldNow} PAUSED`;
       pillClear.className = "step-pill hold";
-      pillStamp.textContent = "STAMP: AWAITING RELEASE";
+      pillStamp.textContent = "STATUS: WAITING FOR APPROVAL";
       pillStamp.className = "step-pill";
     } else if (rejectedNow > 0) {
-      pillClear.textContent = "CLEARANCE: WRITE HALTED";
+      pillClear.textContent = "SAFETY CHECK: STOPPED";
       pillClear.className = "step-pill err";
-      pillStamp.textContent = "STAMP: REJECTED BY FOUNDER";
+      pillStamp.textContent = "STATUS: REJECTED";
       pillStamp.className = "step-pill err";
     } else if (approvedNow > 0) {
-      pillClear.textContent = retriedNow > 0 ? "CLEARANCE: ALL CLEARED + RETRIED" : "CLEARANCE: ALL CLEARED";
+      pillClear.textContent = retriedNow > 0 ? "SAFETY CHECK: APPROVED + RETRIED" : "SAFETY CHECK: APPROVED";
       pillClear.className = "step-pill ok";
-      pillStamp.textContent = "STAMP: SIGNED & RELEASED";
+      pillStamp.textContent = "STATUS: APPROVED & RUN";
       pillStamp.className = "step-pill ok";
     } else {
-      pillClear.textContent = retriedNow > 0 ? "CLEARANCE: READS + 429 RECOVERED" : "CLEARANCE: ALL READS CLEARED";
+      pillClear.textContent = retriedNow > 0 ? "SAFETY CHECK: READS + RETRIED" : "SAFETY CHECK: ALL SAFE READS";
       pillClear.className = retriedNow > 0 ? "step-pill retry" : "step-pill ok";
-      pillStamp.textContent = "STAMP: AUTO-CLEARED";
+      pillStamp.textContent = "STATUS: COMPLETED";
       pillStamp.className = "step-pill ok";
     }
 
@@ -2205,8 +2227,13 @@
       pillStamp.classList.add("stamp-pulse");
     }
 
-    const mode = String(manifest.execution_mode || "deterministic_fallback").toUpperCase();
-    engineEl.textContent = `ENGINE: ${mode} · ${manifest.latency_ms} ms`;
+    const modeLabel =
+      manifest.execution_mode === "live_gemini"
+        ? "LIVE AI"
+        : manifest.execution_mode === "deterministic_policy_screen"
+        ? "SAFETY BLOCK"
+        : "SANDBOX ROUTER";
+    engineEl.textContent = `MODE: ${modeLabel} · ${manifest.latency_ms} ms`;
     if (manifest.execution_mode === "live_gemini") {
       engineEl.className = "engine-readout live";
     } else if (manifest.execution_mode === "deterministic_policy_screen") {
@@ -2457,13 +2484,13 @@
       const isPostLlm = manifest.guardrail_triggered === "POLICY_TOOL_BLOCKED";
       band.className = "gate-band state-err";
       titleEl.textContent = isPostLlm
-        ? "Blocked by Post-Plan Server Tool Policy"
-        : "Blocked by Pre-Execution Security Screen";
+        ? "Blocked by Server Safety Policy"
+        : "Blocked Before Running";
       badgeEl.className = "stamp s-err";
-      badgeEl.textContent = manifest.guardrail_triggered || "PROMPT_INJECTION_REFUSED";
+      badgeEl.textContent = "SAFETY BLOCK";
       copyEl.textContent = isPostLlm
-        ? "The planner proposed a forbidden or unregistered tool call; the Cloudflare Worker server policy engine refused execution deterministically."
-        : "The Cloudflare Worker screened this request before calling any LLM or storefront tool. Zero external writes, refunds, or data exports were queued.";
+        ? "The router suggested an action that is not allowed for this agent. The server blocked it automatically."
+        : "The server screened this request before calling any AI model or store tool. Zero emails, refunds, or customer data exports were run.";
       metaEl.textContent = "BLOCKED";
       metaEl.className = "sheet-meta err";
 
@@ -2471,7 +2498,7 @@
       if (rules.length > 0) {
         const list = document.createElement("div");
         list.className = "gate-feedback err";
-        list.textContent = rules.map((r) => `${r.code}: ${r.reason}`).join(" | ");
+        list.textContent = rules.map((r) => r.reason).join(" ");
         dynamicEl.appendChild(list);
       }
       return;
@@ -2486,11 +2513,11 @@
       if (state.selectedGateIndex >= heldSteps.length) state.selectedGateIndex = 0;
       const step = heldSteps[state.selectedGateIndex];
       band.className = "gate-band state-hold";
-      titleEl.textContent = step.approval_question || `Authorize ${step.agent_name} Action?`;
+      titleEl.textContent = step.approval_question || `Approve ${step.agent_name} Action?`;
       badgeEl.className = "stamp s-hold";
-      badgeEl.textContent = "WRITE_APPROVAL_REQUIRED";
+      badgeEl.textContent = "NEEDS APPROVAL";
       copyEl.textContent = step.business_impact || step.plain_explanation;
-      metaEl.textContent = step.token_id || "HELD";
+      metaEl.textContent = step.token_id || "PAUSED";
       metaEl.className = "sheet-meta hold";
 
       if (heldSteps.length > 1) {
@@ -2513,7 +2540,7 @@
 
       const facts = document.createElement("div");
       facts.className = "gate-facts";
-      facts.textContent = `Tool: ${step.tool}  |  Stores: ${(step.stores || []).join(", ")}  |  Token: ${step.token_id}`;
+      facts.textContent = `Action: ${step.tool}  |  Stores: ${(step.stores || []).join(", ")}  |  ID: ${step.token_id}`;
       dynamicEl.appendChild(facts);
 
       const noteInput = document.createElement("input");
@@ -2521,8 +2548,8 @@
       noteInput.id = "gateNoteInput";
       noteInput.className = "gate-note-input";
       noteInput.maxLength = 240;
-      noteInput.placeholder = "Optional audit note (e.g., DE margin verified)";
-      noteInput.setAttribute("aria-label", "Optional sign-off note for audit ledger");
+      noteInput.placeholder = "Optional note for the run log (e.g., Margin looks good)";
+      noteInput.setAttribute("aria-label", "Optional note for the run log");
       dynamicEl.appendChild(noteInput);
 
       const actions = document.createElement("div");
@@ -2533,7 +2560,7 @@
       okBtn.className = "btn-approve";
       okBtn.appendChild(createIconSvg("check"));
       const okSpan = document.createElement("span");
-      okSpan.textContent = "Sign & Release";
+      okSpan.textContent = "Approve & Run";
       okBtn.appendChild(okSpan);
       okBtn.addEventListener("click", () => submitApprovalDecision(step.approval_token, "approve", noteInput.value));
 
@@ -2542,7 +2569,7 @@
       noBtn.className = "btn-reject";
       noBtn.appendChild(createIconSvg("x"));
       const noSpan = document.createElement("span");
-      noSpan.textContent = "Reject Action";
+      noSpan.textContent = "Reject";
       noBtn.appendChild(noSpan);
       noBtn.addEventListener("click", () => submitApprovalDecision(step.approval_token, "reject", noteInput.value));
 
@@ -2566,21 +2593,21 @@
 
       band.className = "gate-band " + (approved ? "state-ok" : "state-err");
       titleEl.textContent = approved
-        ? "Release Signed & Executed"
-        : "Action Rejected & Halted";
+        ? "Approved & Executed"
+        : "Rejected & Stopped";
       badgeEl.className = "stamp " + (approved ? "s-ok" : "s-err");
-      badgeEl.textContent = approved ? "HMAC VERIFIED · RELEASED" : "HMAC VERIFIED · HALTED";
+      badgeEl.textContent = approved ? "VERIFIED · RUN COMPLETE" : "VERIFIED · STOPPED";
       copyEl.textContent =
         receipt.execution_receipt ||
         (approved
-          ? "Server verified the HMAC-SHA256 token and executed the action on synthetic stores."
-          : "Server verified the rejection decision and halted external write execution.");
-      metaEl.textContent = receipt.token_id || latest.token_id || "RESOLVED";
+          ? "The server verified your one-time approval and executed the action on the demo stores."
+          : "The server logged your rejection and stopped the live store action.");
+      metaEl.textContent = receipt.token_id || latest.token_id || "DONE";
       metaEl.className = "sheet-meta " + (approved ? "ok" : "err");
 
       const facts = document.createElement("div");
       facts.className = "gate-facts";
-      facts.textContent = `Audit Event: ${receipt.audit_event_id || "recorded"}  |  Tool: ${latest.tool}  |  Guard: Isolate Replay Guard`;
+      facts.textContent = `Log ID: ${receipt.audit_event_id || "recorded"}  |  Action: ${latest.tool}  |  Single-Use Token`;
       dynamicEl.appendChild(facts);
 
       const actionRow = document.createElement("div");
@@ -2588,7 +2615,7 @@
       const replayBtn = document.createElement("button");
       replayBtn.type = "button";
       replayBtn.className = "btn-secondary btn-xs";
-      replayBtn.textContent = "Test Replay Guard (Expect HTTP 409)";
+      replayBtn.textContent = "Verify Double-Run Block";
       replayBtn.addEventListener("click", async () => {
         replayBtn.disabled = true;
         try {
@@ -2604,14 +2631,17 @@
           const box = document.getElementById("replayProbeResult") || document.createElement("div");
           box.id = "replayProbeResult";
           box.className = "gate-feedback";
-          box.textContent = `HTTP ${res.status} (${data.error || "CHECKED"}): ${data.message || "Replay refused."}`;
+          box.textContent =
+            res.status === 409
+              ? "Blocked safely (HTTP 409): This approval was already used, so the action cannot run twice."
+              : `Server check (HTTP ${res.status}): ${data.message || "Checked."}`;
           if (!box.parentNode) dynamicEl.appendChild(box);
-          announce(`Replay guard verified with HTTP ${res.status}.`);
+          announce(`Double-run safety check returned HTTP ${res.status}.`);
         } catch (err) {
           const box = document.getElementById("replayProbeResult") || document.createElement("div");
           box.id = "replayProbeResult";
           box.className = "gate-feedback err";
-          box.textContent = "Network error testing replay guard: " + String(err.message || err);
+          box.textContent = "Network error testing double-run block: " + String(err.message || err);
           if (!box.parentNode) dynamicEl.appendChild(box);
         } finally {
           replayBtn.disabled = false;
@@ -2623,12 +2653,12 @@
     }
 
     band.className = "gate-band state-ok";
-    titleEl.textContent = "All Read Diagnostics Cleared Automatically";
+    titleEl.textContent = "All Read Checks Finished Automatically";
     badgeEl.className = "stamp s-ok";
-    badgeEl.textContent = "READ_AUTO";
+    badgeEl.textContent = "SAFE READ";
     copyEl.textContent =
-      "Every step in this run used read-only store diagnostics. No external write, spend change, or live dispatch required founder approval.";
-    metaEl.textContent = "ALL CLEARED";
+      "Every step in this run only read store data. No live changes, ad spend edits, or customer emails were triggered.";
+    metaEl.textContent = "ALL DONE";
     metaEl.className = "sheet-meta ok";
   }
 
@@ -2664,7 +2694,7 @@
 
     btn.disabled = true;
     btnText.textContent = "Running...";
-    tagEl.textContent = "DISPATCHING...";
+    tagEl.textContent = "RUNNING...";
 
     try {
       const res = await fetch("/api/orchestrate", {
@@ -2767,7 +2797,7 @@
     } finally {
       state.busy = false;
       btn.disabled = false;
-      btnText.textContent = "Dispatch Run";
+      btnText.textContent = "Run Agents";
       if (!updatedTag) {
         tagEl.textContent = previousTag || "READY";
       }
@@ -2876,7 +2906,7 @@
     tbody.textContent = "";
 
     const pendingCount = state.approvals.filter((a) => a.status === "pending").length;
-    meta.textContent = `${pendingCount} PENDING · ${state.approvals.length} TOTAL`;
+    meta.textContent = `${pendingCount} WAITING · ${state.approvals.length} TOTAL`;
     meta.className = "sheet-meta " + (pendingCount > 0 ? "hold" : "ok");
 
     if (state.approvals.length === 0) {
@@ -2884,7 +2914,7 @@
       const td = document.createElement("td");
       td.colSpan = 5;
       td.className = "empty-state";
-      td.textContent = "No approval gates issued yet. Dispatch a preset workflow to inspect server-signed approvals.";
+      td.textContent = "No actions waiting for approval yet. Pick a scenario on Run Agents to test human approval.";
       tr.appendChild(td);
       tbody.appendChild(tr);
       return;
@@ -2932,7 +2962,7 @@
         const aBtn = document.createElement("button");
         aBtn.type = "button";
         aBtn.className = "btn-approve btn-xs";
-        aBtn.textContent = "Sign & Release";
+        aBtn.textContent = "Approve & Run";
         aBtn.addEventListener("click", () => submitApprovalDecision(item.approval_token, "approve", ""));
         const rBtn = document.createElement("button");
         rBtn.type = "button";
@@ -2946,8 +2976,8 @@
         const info = document.createElement("div");
         info.className = "agent-cell-sub";
         info.textContent = item.receipt
-          ? `HMAC verified (${item.receipt.audit_event_id})`
-          : "Resolved";
+          ? `Signed & verified (${item.receipt.audit_event_id})`
+          : "Completed";
         tdAct.appendChild(info);
       }
 
@@ -3023,7 +3053,7 @@
       const testBtn = document.createElement("button");
       testBtn.type = "button";
       testBtn.className = "btn-secondary btn-xs";
-      testBtn.textContent = "Test Route";
+      testBtn.textContent = "Run This Agent";
       testBtn.addEventListener("click", () => {
         const hasWrite = (agent.tools || []).some((t) => t.permission_tier === "write_approval_required");
         const taskPrompt = hasWrite
@@ -3106,12 +3136,12 @@
 
     const filters = [
       { id: "all", label: "All" },
-      { id: "cleared", label: "Cleared" },
-      { id: "held_for_approval", label: "Held" },
+      { id: "cleared", label: "Done" },
+      { id: "held_for_approval", label: "Paused" },
       { id: "approved", label: "Approved" },
       { id: "rejected", label: "Rejected" },
       { id: "blocked", label: "Blocked" },
-      { id: "retried", label: "Retried" }
+      { id: "retried", label: "Auto-Retried" }
     ];
 
     filterGroup.textContent = "";
@@ -3231,6 +3261,19 @@
   }
 
   function wireStaticListeners() {
+    document.getElementById("pillSpecialists").addEventListener("click", () => {
+      switchView("registry");
+    });
+
+    document.getElementById("pillClearance").addEventListener("click", () => {
+      if (state.view === "dispatch") {
+        const card = document.getElementById("approvalCardSheet");
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        switchView("approvals");
+      }
+    });
+
     const tabs = Array.from(document.querySelectorAll(".tab-btn[data-view]"));
     tabs.forEach((btn, idx) => {
       btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
@@ -3361,8 +3404,8 @@
         resultBox.className = "policy-banner" + (data.policy_clamped ? " clamped" : "");
         const title = document.createElement("strong");
         title.textContent = data.policy_clamped
-          ? `Registered "${agent.name}" (Server Policy Clamp Enforced)`
-          : `Registered "${agent.name}"`;
+          ? `Saved "${agent.name}" (Server Safety Lock Active)`
+          : `Saved "${agent.name}"`;
         const notice = document.createElement("div");
         notice.textContent = data.policy_notice;
 
@@ -3371,7 +3414,7 @@
         const routeBtn = document.createElement("button");
         routeBtn.type = "button";
         routeBtn.className = "btn-primary btn-xs";
-        routeBtn.textContent = "Dispatch Task to New Agent";
+        routeBtn.textContent = `Run "${agent.name}" Now`;
         routeBtn.addEventListener("click", () => {
           const hasWrite = (agent.tools || []).some((t) => t.permission_tier === "write_approval_required");
           const promptText = hasWrite

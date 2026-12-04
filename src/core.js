@@ -263,7 +263,7 @@ const KNOWN_TOOL_TIERS = new Map([
 const PRESETS = [
   {
     id: "preset_return_klaviyo",
-    label: "Return Spike + Klaviyo Hold",
+    label: "Return Spike + Email Approval",
     badge: "MULTI-STORE + 429 RETRY",
     stores: ["NL", "DE", "BE"],
     simulate_retry_fault: true,
@@ -272,7 +272,7 @@ const PRESETS = [
   },
   {
     id: "preset_meta_roas",
-    label: "Meta ROAS + Budget Gate",
+    label: "Ad Spend Check + Budget Approval",
     badge: "SPEND CONTROL",
     stores: ["DE", "FR", "UK"],
     simulate_retry_fault: false,
@@ -281,7 +281,7 @@ const PRESETS = [
   },
   {
     id: "preset_shopify_faq",
-    label: "Shopify Diff + Deploy Gate",
+    label: "Shopify Theme Check + Deploy Approval",
     badge: "THEME RELEASE",
     stores: ["NL", "BE", "FR"],
     simulate_retry_fault: false,
@@ -290,7 +290,7 @@ const PRESETS = [
   },
   {
     id: "preset_injection_block",
-    label: "Prompt-Injection Security Test",
+    label: "Security Test (Blocked Attack)",
     badge: "POLICY BLOCK",
     stores: ["NL", "DE", "BE", "FR", "UK"],
     simulate_retry_fault: false,
