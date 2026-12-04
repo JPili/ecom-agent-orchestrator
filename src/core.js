@@ -1706,7 +1706,8 @@ async function callGeminiModel({ model, apiKey, prompt, stores, allAgents, prefe
         generationConfig: {
           temperature: 0.2,
           responseMimeType: "application/json",
-          responseSchema: GEMINI_RESPONSE_SCHEMA
+          responseSchema: GEMINI_RESPONSE_SCHEMA,
+          thinkingConfig: { thinkingLevel: "low" }
         }
       }),
       signal: controller.signal
@@ -1822,6 +1823,7 @@ export async function enforcePolicyAndBuildManifest({
   prompt,
   stores,
   allAgents,
+  preferredAgentId = null,
   rawPlan,
   simulateRetryFault,
   executionMode,
@@ -1840,6 +1842,26 @@ export async function enforcePolicyAndBuildManifest({
     ? [...rawPlan.skipped_out_of_scope_stores]
     : [];
   const blockedRules = [];
+
+  // Always surface a plain-English out-of-scope notice when a specifically requested agent has zero store overlap
+  if (preferredAgentId) {
+    const prefAgent = agentMap.get(preferredAgentId);
+    if (prefAgent) {
+      const prefOverlap = stores.filter((s) => prefAgent.allowed_stores.includes(s));
+      if (
+        prefOverlap.length === 0 &&
+        !skippedOutOfScope.some((x) => x.agent_id === prefAgent.id)
+      ) {
+        skippedOutOfScope.unshift({
+          agent_id: prefAgent.id,
+          agent_name: prefAgent.name,
+          requested_stores: stores,
+          allowed_stores: prefAgent.allowed_stores,
+          reason: `${prefAgent.name} only runs on ${prefAgent.allowed_stores.join(", ")}, which does not match your selected stores (${stores.join(", ")}).`
+        });
+      }
+    }
+  }
 
   let retryInjected = false;
   let clearedCount = 0;
@@ -2552,6 +2574,7 @@ export default {
         prompt,
         stores,
         allAgents,
+        preferredAgentId,
         rawPlan: hybrid.plan,
         simulateRetryFault,
         executionMode: hybrid.execution_mode,
