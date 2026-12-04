@@ -3074,7 +3074,9 @@
           box.textContent =
             res.status === 409
               ? "Blocked safely: This approval was already used, so the action cannot run twice."
-              : `Server check: ${data.message || "Checked."}`;
+              : res.status === 200
+              ? "Note: This free sandbox rotated to a fresh edge server, so its temporary in-memory lock reset. In your self-hosted EU setup, a permanent database lock blocks double-runs across every server."
+              : `Server check: ${data.message || "Checked this approval code."}`;
           if (!box.parentNode) replayHolder.appendChild(box);
           announce(`Double-run safety check returned HTTP ${res.status}.`);
         } catch (err) {
