@@ -1,0 +1,786 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T04:47:56.986Z",
+  "title": "Design System: Multi-Agent Supervisor",
+  "extensions": {
+    "colorMeta": {
+      "harbour-navy": {
+        "role": "primary",
+        "displayName": "Harbour Navy",
+        "canonical": "oklch(25.2% 0.0562 264.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0279 264.0)",
+          "oklch(28.0% 0.0423 264.0)",
+          "oklch(40.0% 0.0523 264.0)",
+          "oklch(52.0% 0.0562 264.0)",
+          "oklch(64.0% 0.0534 264.0)",
+          "oklch(76.0% 0.0444 264.0)",
+          "oklch(87.0% 0.0318 264.0)",
+          "oklch(96.0% 0.0197 264.0)"
+        ]
+      },
+      "harbour-navy-hover": {
+        "role": "primary",
+        "displayName": "Harbour Navy Hover",
+        "canonical": "oklch(31.9% 0.0741 263.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0368 263.2)",
+          "oklch(28.0% 0.0558 263.2)",
+          "oklch(40.0% 0.0690 263.2)",
+          "oklch(52.0% 0.0741 263.2)",
+          "oklch(64.0% 0.0704 263.2)",
+          "oklch(76.0% 0.0585 263.2)",
+          "oklch(87.0% 0.0419 263.2)",
+          "oklch(96.0% 0.0259 263.2)"
+        ]
+      },
+      "harbour-navy-tab": {
+        "role": "primary",
+        "displayName": "Harbour Navy Tab",
+        "canonical": "oklch(33.4% 0.0714 263.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0354 263.8)",
+          "oklch(28.0% 0.0538 263.8)",
+          "oklch(40.0% 0.0664 263.8)",
+          "oklch(52.0% 0.0714 263.8)",
+          "oklch(64.0% 0.0678 263.8)",
+          "oklch(76.0% 0.0563 263.8)",
+          "oklch(87.0% 0.0404 263.8)",
+          "oklch(96.0% 0.0250 263.8)"
+        ]
+      },
+      "seal-green": {
+        "role": "secondary",
+        "displayName": "Forest Seal Green",
+        "canonical": "oklch(44.8% 0.1083 151.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0537 151.3)",
+          "oklch(28.0% 0.0816 151.3)",
+          "oklch(40.0% 0.1008 151.3)",
+          "oklch(52.0% 0.1083 151.3)",
+          "oklch(64.0% 0.1029 151.3)",
+          "oklch(76.0% 0.0855 151.3)",
+          "oklch(87.0% 0.0613 151.3)",
+          "oklch(96.0% 0.0379 151.3)"
+        ]
+      },
+      "seal-green-deep": {
+        "role": "secondary",
+        "displayName": "Forest Seal Deep",
+        "canonical": "oklch(39.3% 0.0896 152.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0445 152.5)",
+          "oklch(28.0% 0.0675 152.5)",
+          "oklch(40.0% 0.0834 152.5)",
+          "oklch(52.0% 0.0896 152.5)",
+          "oklch(64.0% 0.0851 152.5)",
+          "oklch(76.0% 0.0707 152.5)",
+          "oklch(87.0% 0.0507 152.5)",
+          "oklch(96.0% 0.0314 152.5)"
+        ]
+      },
+      "seal-green-bg": {
+        "role": "secondary",
+        "displayName": "Forest Seal Badge Fill",
+        "canonical": "oklch(96.2% 0.0434 156.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0215 156.7)",
+          "oklch(28.0% 0.0327 156.7)",
+          "oklch(40.0% 0.0404 156.7)",
+          "oklch(52.0% 0.0434 156.7)",
+          "oklch(64.0% 0.0412 156.7)",
+          "oklch(76.0% 0.0342 156.7)",
+          "oklch(87.0% 0.0245 156.7)",
+          "oklch(96.0% 0.0152 156.7)"
+        ]
+      },
+      "seal-green-surface": {
+        "role": "secondary",
+        "displayName": "Forest Seal Surface",
+        "canonical": "oklch(98.2% 0.0181 155.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0090 155.8)",
+          "oklch(28.0% 0.0136 155.8)",
+          "oklch(40.0% 0.0168 155.8)",
+          "oklch(52.0% 0.0181 155.8)",
+          "oklch(64.0% 0.0172 155.8)",
+          "oklch(76.0% 0.0143 155.8)",
+          "oklch(87.0% 0.0102 155.8)",
+          "oklch(96.0% 0.0063 155.8)"
+        ]
+      },
+      "seal-green-border": {
+        "role": "secondary",
+        "displayName": "Forest Seal Border",
+        "canonical": "oklch(87.1% 0.1363 154.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0676 154.4)",
+          "oklch(28.0% 0.1026 154.4)",
+          "oklch(40.0% 0.1268 154.4)",
+          "oklch(52.0% 0.1362 154.4)",
+          "oklch(64.0% 0.1294 154.4)",
+          "oklch(76.0% 0.1075 154.4)",
+          "oklch(87.0% 0.0771 154.4)",
+          "oklch(96.0% 0.0477 154.4)"
+        ]
+      },
+      "hold-amber": {
+        "role": "secondary",
+        "displayName": "Customs Hold Amber",
+        "canonical": "oklch(47.3% 0.1247 46.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0619 46.2)",
+          "oklch(28.0% 0.0939 46.2)",
+          "oklch(40.0% 0.1160 46.2)",
+          "oklch(52.0% 0.1246 46.2)",
+          "oklch(64.0% 0.1184 46.2)",
+          "oklch(76.0% 0.0984 46.2)",
+          "oklch(87.0% 0.0705 46.2)",
+          "oklch(96.0% 0.0436 46.2)"
+        ]
+      },
+      "hold-amber-deep": {
+        "role": "secondary",
+        "displayName": "Customs Hold Deep",
+        "canonical": "oklch(41.4% 0.1054 45.9)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0523 45.9)",
+          "oklch(28.0% 0.0793 45.9)",
+          "oklch(40.0% 0.0980 45.9)",
+          "oklch(52.0% 0.1053 45.9)",
+          "oklch(64.0% 0.1001 45.9)",
+          "oklch(76.0% 0.0831 45.9)",
+          "oklch(87.0% 0.0596 45.9)",
+          "oklch(96.0% 0.0369 45.9)"
+        ]
+      },
+      "hold-amber-border": {
+        "role": "secondary",
+        "displayName": "Customs Hold Border",
+        "canonical": "oklch(66.6% 0.1574 58.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0781 58.3)",
+          "oklch(28.0% 0.1186 58.3)",
+          "oklch(40.0% 0.1465 58.3)",
+          "oklch(52.0% 0.1574 58.3)",
+          "oklch(64.0% 0.1495 58.3)",
+          "oklch(76.0% 0.1242 58.3)",
+          "oklch(87.0% 0.0891 58.3)",
+          "oklch(96.0% 0.0551 58.3)"
+        ]
+      },
+      "hold-amber-bg": {
+        "role": "secondary",
+        "displayName": "Customs Hold Badge Fill",
+        "canonical": "oklch(96.2% 0.0580 95.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0288 95.6)",
+          "oklch(28.0% 0.0437 95.6)",
+          "oklch(40.0% 0.0540 95.6)",
+          "oklch(52.0% 0.0580 95.6)",
+          "oklch(64.0% 0.0551 95.6)",
+          "oklch(76.0% 0.0458 95.6)",
+          "oklch(87.0% 0.0328 95.6)",
+          "oklch(96.0% 0.0203 95.6)"
+        ]
+      },
+      "hold-amber-surface": {
+        "role": "secondary",
+        "displayName": "Customs Hold Surface",
+        "canonical": "oklch(98.7% 0.0214 95.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0106 95.3)",
+          "oklch(28.0% 0.0161 95.3)",
+          "oklch(40.0% 0.0199 95.3)",
+          "oklch(52.0% 0.0214 95.3)",
+          "oklch(64.0% 0.0203 95.3)",
+          "oklch(76.0% 0.0169 95.3)",
+          "oklch(87.0% 0.0121 95.3)",
+          "oklch(96.0% 0.0075 95.3)"
+        ]
+      },
+      "hold-amber-beacon": {
+        "role": "secondary",
+        "displayName": "Customs Hold Beacon",
+        "canonical": "oklch(76.9% 0.1647 70.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0817 70.1)",
+          "oklch(28.0% 0.1240 70.1)",
+          "oklch(40.0% 0.1532 70.1)",
+          "oklch(52.0% 0.1646 70.1)",
+          "oklch(64.0% 0.1564 70.1)",
+          "oklch(76.0% 0.1299 70.1)",
+          "oklch(87.0% 0.0931 70.1)",
+          "oklch(96.0% 0.0576 70.1)"
+        ]
+      },
+      "refusal-crimson": {
+        "role": "secondary",
+        "displayName": "Refusal Crimson",
+        "canonical": "oklch(44.4% 0.1613 26.9)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0800 26.9)",
+          "oklch(28.0% 0.1215 26.9)",
+          "oklch(40.0% 0.1501 26.9)",
+          "oklch(52.0% 0.1613 26.9)",
+          "oklch(64.0% 0.1532 26.9)",
+          "oklch(76.0% 0.1273 26.9)",
+          "oklch(87.0% 0.0913 26.9)",
+          "oklch(96.0% 0.0565 26.9)"
+        ]
+      },
+      "refusal-crimson-deep": {
+        "role": "secondary",
+        "displayName": "Refusal Crimson Deep",
+        "canonical": "oklch(39.6% 0.1331 25.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0660 25.7)",
+          "oklch(28.0% 0.1002 25.7)",
+          "oklch(40.0% 0.1238 25.7)",
+          "oklch(52.0% 0.1330 25.7)",
+          "oklch(64.0% 0.1264 25.7)",
+          "oklch(76.0% 0.1050 25.7)",
+          "oklch(87.0% 0.0753 25.7)",
+          "oklch(96.0% 0.0466 25.7)"
+        ]
+      },
+      "refusal-crimson-bg": {
+        "role": "secondary",
+        "displayName": "Refusal Crimson Badge Fill",
+        "canonical": "oklch(93.6% 0.0309 17.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0153 17.7)",
+          "oklch(28.0% 0.0233 17.7)",
+          "oklch(40.0% 0.0287 17.7)",
+          "oklch(52.0% 0.0309 17.7)",
+          "oklch(64.0% 0.0293 17.7)",
+          "oklch(76.0% 0.0244 17.7)",
+          "oklch(87.0% 0.0175 17.7)",
+          "oklch(96.0% 0.0108 17.7)"
+        ]
+      },
+      "refusal-crimson-surface": {
+        "role": "secondary",
+        "displayName": "Refusal Crimson Surface",
+        "canonical": "oklch(97.1% 0.0129 17.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0064 17.4)",
+          "oklch(28.0% 0.0098 17.4)",
+          "oklch(40.0% 0.0120 17.4)",
+          "oklch(52.0% 0.0129 17.4)",
+          "oklch(64.0% 0.0123 17.4)",
+          "oklch(76.0% 0.0102 17.4)",
+          "oklch(87.0% 0.0073 17.4)",
+          "oklch(96.0% 0.0045 17.4)"
+        ]
+      },
+      "refusal-crimson-border": {
+        "role": "secondary",
+        "displayName": "Refusal Crimson Border",
+        "canonical": "oklch(80.8% 0.1035 19.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0513 19.6)",
+          "oklch(28.0% 0.0779 19.6)",
+          "oklch(40.0% 0.0963 19.6)",
+          "oklch(52.0% 0.1034 19.6)",
+          "oklch(64.0% 0.0983 19.6)",
+          "oklch(76.0% 0.0817 19.6)",
+          "oklch(87.0% 0.0585 19.6)",
+          "oklch(96.0% 0.0362 19.6)"
+        ]
+      },
+      "retry-indigo": {
+        "role": "secondary",
+        "displayName": "Carbon Indigo",
+        "canonical": "oklch(39.8% 0.1773 277.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0880 277.4)",
+          "oklch(28.0% 0.1336 277.4)",
+          "oklch(40.0% 0.1650 277.4)",
+          "oklch(52.0% 0.1773 277.4)",
+          "oklch(64.0% 0.1685 277.4)",
+          "oklch(76.0% 0.1399 277.4)",
+          "oklch(87.0% 0.1003 277.4)",
+          "oklch(96.0% 0.0621 277.4)"
+        ]
+      },
+      "retry-indigo-deep": {
+        "role": "secondary",
+        "displayName": "Carbon Indigo Deep",
+        "canonical": "oklch(35.9% 0.1354 278.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0672 278.7)",
+          "oklch(28.0% 0.1020 278.7)",
+          "oklch(40.0% 0.1260 278.7)",
+          "oklch(52.0% 0.1354 278.7)",
+          "oklch(64.0% 0.1286 278.7)",
+          "oklch(76.0% 0.1069 278.7)",
+          "oklch(87.0% 0.0766 278.7)",
+          "oklch(96.0% 0.0474 278.7)"
+        ]
+      },
+      "retry-indigo-bg": {
+        "role": "secondary",
+        "displayName": "Carbon Indigo Badge Fill",
+        "canonical": "oklch(93.0% 0.0334 272.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0166 272.8)",
+          "oklch(28.0% 0.0252 272.8)",
+          "oklch(40.0% 0.0311 272.8)",
+          "oklch(52.0% 0.0334 272.8)",
+          "oklch(64.0% 0.0318 272.8)",
+          "oklch(76.0% 0.0264 272.8)",
+          "oklch(87.0% 0.0189 272.8)",
+          "oklch(96.0% 0.0117 272.8)"
+        ]
+      },
+      "retry-indigo-surface": {
+        "role": "secondary",
+        "displayName": "Carbon Indigo Surface",
+        "canonical": "oklch(96.2% 0.0179 272.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0089 272.3)",
+          "oklch(28.0% 0.0135 272.3)",
+          "oklch(40.0% 0.0167 272.3)",
+          "oklch(52.0% 0.0179 272.3)",
+          "oklch(64.0% 0.0170 272.3)",
+          "oklch(76.0% 0.0142 272.3)",
+          "oklch(87.0% 0.0101 272.3)",
+          "oklch(96.0% 0.0063 272.3)"
+        ]
+      },
+      "retry-indigo-border": {
+        "role": "secondary",
+        "displayName": "Carbon Indigo Border",
+        "canonical": "oklch(78.5% 0.1041 274.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0517 274.7)",
+          "oklch(28.0% 0.0784 274.7)",
+          "oklch(40.0% 0.0969 274.7)",
+          "oklch(52.0% 0.1041 274.7)",
+          "oklch(64.0% 0.0989 274.7)",
+          "oklch(76.0% 0.0822 274.7)",
+          "oklch(87.0% 0.0589 274.7)",
+          "oklch(96.0% 0.0364 274.7)"
+        ]
+      },
+      "archival-paper": {
+        "role": "neutral",
+        "displayName": "Archival Bond Paper",
+        "canonical": "oklch(96.7% 0.0082 91.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0041 91.5)",
+          "oklch(28.0% 0.0062 91.5)",
+          "oklch(40.0% 0.0077 91.5)",
+          "oklch(52.0% 0.0082 91.5)",
+          "oklch(64.0% 0.0078 91.5)",
+          "oklch(76.0% 0.0065 91.5)",
+          "oklch(87.0% 0.0047 91.5)",
+          "oklch(96.0% 0.0029 91.5)"
+        ]
+      },
+      "manifest-sheet": {
+        "role": "neutral",
+        "displayName": "Manifest Sheet White",
+        "canonical": "oklch(100.0% 0.0000 0.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0000 0.0)",
+          "oklch(28.0% 0.0000 0.0)",
+          "oklch(40.0% 0.0000 0.0)",
+          "oklch(52.0% 0.0000 0.0)",
+          "oklch(64.0% 0.0000 0.0)",
+          "oklch(76.0% 0.0000 0.0)",
+          "oklch(87.0% 0.0000 0.0)",
+          "oklch(96.0% 0.0000 0.0)"
+        ]
+      },
+      "stone-band": {
+        "role": "neutral",
+        "displayName": "Stone Band",
+        "canonical": "oklch(98.0% 0.0057 84.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0028 84.6)",
+          "oklch(28.0% 0.0043 84.6)",
+          "oklch(40.0% 0.0053 84.6)",
+          "oklch(52.0% 0.0057 84.6)",
+          "oklch(64.0% 0.0054 84.6)",
+          "oklch(76.0% 0.0045 84.6)",
+          "oklch(87.0% 0.0032 84.6)",
+          "oklch(96.0% 0.0020 84.6)"
+        ]
+      },
+      "composer-tint": {
+        "role": "neutral",
+        "displayName": "Composer Tint",
+        "canonical": "oklch(98.8% 0.0041 91.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0025 91.4)",
+          "oklch(28.0% 0.0038 91.4)",
+          "oklch(40.0% 0.0043 91.4)",
+          "oklch(52.0% 0.0043 91.4)",
+          "oklch(64.0% 0.0043 91.4)",
+          "oklch(76.0% 0.0039 91.4)",
+          "oklch(87.0% 0.0028 91.4)",
+          "oklch(96.0% 0.0017 91.4)"
+        ]
+      },
+      "hairline-border": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "oklch(89.0% 0.0146 84.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0072 84.6)",
+          "oklch(28.0% 0.0110 84.6)",
+          "oklch(40.0% 0.0136 84.6)",
+          "oklch(52.0% 0.0146 84.6)",
+          "oklch(64.0% 0.0139 84.6)",
+          "oklch(76.0% 0.0115 84.6)",
+          "oklch(87.0% 0.0082 84.6)",
+          "oklch(96.0% 0.0051 84.6)"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "canonical": "oklch(81.2% 0.0221 86.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0109 86.0)",
+          "oklch(28.0% 0.0166 86.0)",
+          "oklch(40.0% 0.0205 86.0)",
+          "oklch(52.0% 0.0221 86.0)",
+          "oklch(64.0% 0.0210 86.0)",
+          "oklch(76.0% 0.0174 86.0)",
+          "oklch(87.0% 0.0125 86.0)",
+          "oklch(96.0% 0.0077 86.0)"
+        ]
+      },
+      "section-divider": {
+        "role": "neutral",
+        "displayName": "Section Divider",
+        "canonical": "oklch(92.9% 0.0144 84.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0072 84.6)",
+          "oklch(28.0% 0.0109 84.6)",
+          "oklch(40.0% 0.0134 84.6)",
+          "oklch(52.0% 0.0144 84.6)",
+          "oklch(64.0% 0.0137 84.6)",
+          "oklch(76.0% 0.0114 84.6)",
+          "oklch(87.0% 0.0082 84.6)",
+          "oklch(96.0% 0.0050 84.6)"
+        ]
+      },
+      "row-hairline": {
+        "role": "neutral",
+        "displayName": "Row Hairline",
+        "canonical": "oklch(94.7% 0.0127 86.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0063 86.8)",
+          "oklch(28.0% 0.0096 86.8)",
+          "oklch(40.0% 0.0118 86.8)",
+          "oklch(52.0% 0.0127 86.8)",
+          "oklch(64.0% 0.0121 86.8)",
+          "oklch(76.0% 0.0100 86.8)",
+          "oklch(87.0% 0.0072 86.8)",
+          "oklch(96.0% 0.0045 86.8)"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "oklch(44.6% 0.0374 257.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0186 257.3)",
+          "oklch(28.0% 0.0282 257.3)",
+          "oklch(40.0% 0.0348 257.3)",
+          "oklch(52.0% 0.0374 257.3)",
+          "oklch(64.0% 0.0356 257.3)",
+          "oklch(76.0% 0.0295 257.3)",
+          "oklch(87.0% 0.0212 257.3)",
+          "oklch(96.0% 0.0131 257.3)"
+        ]
+      },
+      "slate-soft": {
+        "role": "neutral",
+        "displayName": "Slate Soft",
+        "canonical": "oklch(49.8% 0.0314 262.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0156 262.2)",
+          "oklch(28.0% 0.0236 262.2)",
+          "oklch(40.0% 0.0292 262.2)",
+          "oklch(52.0% 0.0314 262.2)",
+          "oklch(64.0% 0.0298 262.2)",
+          "oklch(76.0% 0.0248 262.2)",
+          "oklch(87.0% 0.0177 262.2)",
+          "oklch(96.0% 0.0110 262.2)"
+        ]
+      },
+      "navy-chrome-text": {
+        "role": "neutral",
+        "displayName": "Navy Chrome Text",
+        "canonical": "oklch(89.1% 0.0233 258.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0115 258.4)",
+          "oklch(28.0% 0.0175 258.4)",
+          "oklch(40.0% 0.0217 258.4)",
+          "oklch(52.0% 0.0233 258.4)",
+          "oklch(64.0% 0.0221 258.4)",
+          "oklch(76.0% 0.0184 258.4)",
+          "oklch(87.0% 0.0132 258.4)",
+          "oklch(96.0% 0.0081 258.4)"
+        ]
+      },
+      "navy-tag-text": {
+        "role": "neutral",
+        "displayName": "Navy Tag Text",
+        "canonical": "oklch(79.2% 0.0456 256.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0226 256.8)",
+          "oklch(28.0% 0.0343 256.8)",
+          "oklch(40.0% 0.0424 256.8)",
+          "oklch(52.0% 0.0456 256.8)",
+          "oklch(64.0% 0.0433 256.8)",
+          "oklch(76.0% 0.0360 256.8)",
+          "oklch(87.0% 0.0258 256.8)",
+          "oklch(96.0% 0.0160 256.8)"
+        ]
+      },
+      "proof-code-ink": {
+        "role": "neutral",
+        "displayName": "Proof Code Ink",
+        "canonical": "oklch(92.9% 0.0126 255.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0063 255.5)",
+          "oklch(28.0% 0.0095 255.5)",
+          "oklch(40.0% 0.0117 255.5)",
+          "oklch(52.0% 0.0126 255.5)",
+          "oklch(64.0% 0.0120 255.5)",
+          "oklch(76.0% 0.0100 255.5)",
+          "oklch(87.0% 0.0071 255.5)",
+          "oklch(96.0% 0.0044 255.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Topbar application identity (19px desktop, 17px below 480px)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Manifest sheet headings, Self-Host Docs section titles, and inline sign-off gate prompts."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Root document baseline and Self-Host Docs prose capped at 72ch."
+      },
+      "body-dense": {
+        "displayName": "Body Dense",
+        "purpose": "Operational manifest tables, routing rationale, gate explanations (68ch max), tabs, inputs, and primary CTAs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase IBM Plex Mono tabular column headers, permission stamps, token metadata, tool IDs, and inline topbar tag."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Recessed harbour-navy JSON audit proof, expanded tool argument blocks, live engine readout, and store ISO toggle chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-hairline",
+        "value": "0 1px 3px rgba(20, 33, 61, 0.04)",
+        "purpose": "Restrained ambient lift exclusively on top-level archival manifest sheets over the #F6F4EE bond paper bed."
+      },
+      {
+        "name": "stamp-confirm-peak",
+        "value": "0 3px 10px rgba(20, 33, 61, 0.14)",
+        "purpose": "Peak 45% keyframe impression of the 420ms stampConfirm pulse fired on the final clearance strip stamp pill."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary deceleration curve for topbar tabs, step pills, gate-band transitions, row chevron rotation, and stampConfirm."
+      },
+      {
+        "name": "duration-fast",
+        "value": "120ms",
+        "purpose": "Snappy color and border transitions on store toggles, preset chips, secondary/approve/reject buttons, and table rows."
+      },
+      {
+        "name": "duration-standard",
+        "value": "140ms",
+        "purpose": "Navigation tab hover/selection, primary button hover, and 90-degree chevron expansion rotation."
+      },
+      {
+        "name": "duration-state",
+        "value": "220ms",
+        "purpose": "Semantic surface transitions on Clearance Manifest Strip pills and full-bleed Release Sign-Off gate bands."
+      },
+      {
+        "name": "duration-stamp",
+        "value": "420ms",
+        "purpose": "Transient stampConfirm confirmation pulse on the STAMP pill after dispatch or approval sign-off; collapses to 0.01ms under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1060px"
+      },
+      {
+        "name": "compact",
+        "value": "760px"
+      },
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "narrow",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Dispatch Run)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary harbour-navy operational CTA for launching orchestration runs and registering custom specialist agents.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 8h11M9 3l5 5-5 5\"/></svg><span>Dispatch Run</span></button>",
+      "css": ".ds-btn-primary { background: var(--navy, #14213D); color: #FFFFFF; border: 1px solid var(--navy, #14213D); padding: 10px 18px; min-height: 42px; border-radius: 6px; font-family: var(--sans, 'Inter', system-ui, sans-serif); font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; transition: background-color 140ms ease, opacity 140ms ease; } .ds-btn-primary:hover:not(:disabled) { background: var(--navy-hover, #1E3158); } .ds-btn-primary:focus-visible { outline: 2px solid var(--navy, #14213D); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.6; cursor: wait; } .ds-icon { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; }"
+    },
+    {
+      "name": "Release Approve Button (Sign & Release)",
+      "kind": "button",
+      "refersTo": "button-approve",
+      "description": "Forest-seal positive sign-off button inside the inline Release Sign-Off Gate and Approvals queue.",
+      "html": "<button type=\"button\" class=\"ds-btn-approve\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8.5l3.2 3.2L13 4.8\"/></svg><span>Sign &amp; Release</span></button>",
+      "css": ".ds-btn-approve { background: var(--ok-ink, #166534); color: #FFFFFF; border: 1px solid var(--ok-ink, #166534); padding: 9px 16px; border-radius: 6px; font-family: var(--sans, 'Inter', system-ui, sans-serif); font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: background-color 120ms ease, opacity 120ms ease; } .ds-btn-approve:hover:not(:disabled) { background: var(--ok-tint-ink, #14532D); } .ds-btn-approve:focus-visible { outline: 2px solid var(--navy, #14213D); outline-offset: 2px; } .ds-btn-approve:disabled { opacity: 0.55; cursor: not-allowed; } .ds-icon { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; }"
+    },
+    {
+      "name": "Release Reject Button (Reject Action)",
+      "kind": "button",
+      "refersTo": "button-reject",
+      "description": "High-contrast crimson-bordered refusal action paired beside Sign & Release to halt held external writes.",
+      "html": "<button type=\"button\" class=\"ds-btn-reject\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg><span>Reject Action</span></button>",
+      "css": ".ds-btn-reject { background: var(--sheet, #FFFFFF); color: var(--err-ink, #991B1B); border: 1px solid var(--err-border, #FCA5A5); padding: 9px 16px; border-radius: 6px; font-family: var(--sans, 'Inter', system-ui, sans-serif); font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: background-color 120ms ease, border-color 120ms ease; } .ds-btn-reject:hover:not(:disabled) { background: var(--err-surface, #FEF2F2); border-color: var(--err-ink, #991B1B); } .ds-btn-reject:focus-visible { outline: 2px solid var(--navy, #14213D); outline-offset: 2px; } .ds-btn-reject:disabled { opacity: 0.55; cursor: not-allowed; } .ds-icon { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; }"
+    },
+    {
+      "name": "Secondary Utility Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Restrained white-on-stone utility button for JSON copy/export, replay testing, and registry schema inspection.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"9\" height=\"9\" rx=\"1.5\"/><path d=\"M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5\"/></svg><span>Copy JSON</span></button>",
+      "css": ".ds-btn-secondary { background: var(--sheet, #FFFFFF); color: var(--ink, #14213D); border: 1px solid #C8C1B2; padding: 7px 12px; border-radius: 6px; font-family: var(--sans, 'Inter', system-ui, sans-serif); font-weight: 600; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background-color 120ms ease, border-color 120ms ease; } .ds-btn-secondary:hover:not(:disabled) { background: var(--band, #FAF8F4); border-color: var(--navy, #14213D); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--navy, #14213D); outline-offset: 2px; } .ds-icon { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; }"
+    },
+    {
+      "name": "Harbour-Navy Workspace Tabs",
+      "kind": "nav",
+      "refersTo": "tab-nav",
+      "description": "Single-line harbour-navy workspace tablist with tabular monospace counter pills and amber pending-hold beacon.",
+      "html": "<nav class=\"ds-nav\" role=\"tablist\" aria-label=\"Workspace views\"><button type=\"button\" class=\"ds-tab-btn\" role=\"tab\" aria-selected=\"true\">Manifest Dispatch</button><button type=\"button\" class=\"ds-tab-btn\" role=\"tab\" aria-selected=\"false\">Approvals <span class=\"ds-tab-count ds-has-hold\">1</span></button><button type=\"button\" class=\"ds-tab-btn\" role=\"tab\" aria-selected=\"false\">Agent Registry <span class=\"ds-tab-count\">5</span></button><button type=\"button\" class=\"ds-tab-btn\" role=\"tab\" aria-selected=\"false\">Audit Trail</button></nav>",
+      "css": ".ds-nav { background: var(--navy, #14213D); padding: 10px 16px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; } .ds-tab-btn { background: transparent; border: 1px solid transparent; color: #D2DCEB; padding: 7px 13px; border-radius: 6px; font-family: var(--sans, 'Inter', system-ui, sans-serif); font-size: 13px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: background-color 140ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 140ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), border-color 140ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-tab-btn:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; } .ds-tab-btn[aria-selected=\"true\"] { background: var(--navy-tab, #23355B); border-color: #364E7C; color: #FFFFFF; font-weight: 600; } .ds-tab-btn:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; } .ds-tab-count { font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #F8FAFC; font-variant-numeric: tabular-nums; } .ds-tab-count.ds-has-hold { background: #F59E0B; color: var(--navy, #14213D); }"
+    },
+    {
+      "name": "EU Store Scope Toggle Chips",
+      "kind": "chip",
+      "refersTo": "store-toggle",
+      "description": "Tabular monospace ISO storefront toggle chips inverting to solid harbour navy when selected.",
+      "html": "<div class=\"ds-store-row\" role=\"group\" aria-label=\"Target EU storefronts\"><span class=\"ds-control-label\">EU Stores</span><button type=\"button\" class=\"ds-store-btn\" aria-pressed=\"true\">NL</button><button type=\"button\" class=\"ds-store-btn\" aria-pressed=\"true\">DE</button><button type=\"button\" class=\"ds-store-btn\" aria-pressed=\"true\">BE</button><button type=\"button\" class=\"ds-store-btn\" aria-pressed=\"false\">FR</button><button type=\"button\" class=\"ds-store-btn\" aria-pressed=\"false\">UK</button></div>",
+      "css": ".ds-store-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--band, #FAF8F4); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--divider, #ECE7DD); } .ds-control-label { font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--ink-soft, #596375); margin-right: 4px; } .ds-store-btn { background: var(--sheet, #FFFFFF); border: 1px solid #CFC8BA; border-radius: 5px; padding: 4px 9px; font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11.5px; font-weight: 600; color: var(--ink-muted, #475569); cursor: pointer; font-variant-numeric: tabular-nums; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; } .ds-store-btn:hover { border-color: var(--navy, #14213D); color: var(--navy, #14213D); } .ds-store-btn[aria-pressed=\"true\"] { background: var(--navy, #14213D); border-color: var(--navy, #14213D); color: #FFFFFF; } .ds-store-btn:focus-visible { outline: 2px solid var(--navy, #14213D); outline-offset: 2px; }"
+    },
+    {
+      "name": "Permission & Clearance Stamps",
+      "kind": "chip",
+      "refersTo": "stamp-cleared",
+      "description": "Four-state uppercase monospace customs stamps always pairing tinted fills with 14px inline SVG stroke glyphs.",
+      "html": "<div class=\"ds-stamp-row\"><span class=\"ds-stamp ds-s-ok\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8.5l3.2 3.2L13 4.8\"/></svg>CLEARED</span><span class=\"ds-stamp ds-s-hold\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M8 4.8v3.6l2.4 1.4\"/></svg>HELD</span><span class=\"ds-stamp ds-s-retry\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 8a5 5 0 1 1-1.3-3.4\"/><path d=\"M13 3v3h-3\"/></svg>RETRIED</span><span class=\"ds-stamp ds-s-err\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M4.8 4.8l6.4 6.4\"/></svg>BLOCKED</span></div>",
+      "css": ".ds-stamp-row { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; } .ds-stamp { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; white-space: nowrap; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; } .ds-s-ok { background: var(--ok-bg, #DCFCE7); color: var(--ok-ink, #166534); border: 1px solid var(--ok-border, #86EFAC); } .ds-s-hold { background: var(--hold-bg, #FEF3C7); color: var(--hold-ink, #92400E); border: 1px solid var(--hold-border, #D97706); } .ds-s-retry { background: var(--retry-bg, #E0E7FF); color: var(--retry-ink, #3730A3); border: 1px solid var(--retry-border, #A5B4FC); } .ds-s-err { background: var(--err-bg, #FEE2E2); color: var(--err-ink, #991B1B); border: 1px solid var(--err-border, #FCA5A5); } .ds-icon { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; }"
+    },
+    {
+      "name": "Operational Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Warm stone-bordered white input field with crisp navy focus outline for audit notes and agent registry fields.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-audit-note\" class=\"ds-field-label\">Audit Sign-Off Note</label><input id=\"ds-audit-note\" type=\"text\" class=\"ds-field-input\" placeholder=\"Optional audit note (e.g., DE margin verified)\"></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 5px; max-width: 380px; } .ds-field-label { font-family: var(--sans, 'Inter', system-ui, sans-serif); font-size: 12.5px; font-weight: 600; color: var(--ink, #14213D); } .ds-field-input { width: 100%; padding: 8px 10px; border: 1px solid #C8C1B2; border-radius: 6px; background: var(--sheet, #FFFFFF); font-family: var(--sans, 'Inter', system-ui, sans-serif); font-size: 13px; color: var(--ink, #14213D); } .ds-field-input::placeholder { color: var(--ink-soft, #596375); opacity: 1; } .ds-field-input:focus-visible { outline: 2px solid var(--navy, #14213D); outline-offset: 2px; }"
+    },
+    {
+      "name": "Clearance Manifest Strip",
+      "kind": "custom",
+      "refersTo": "manifest-sheet",
+      "description": "Signature four-station clearance chain pairing Origin, Specialists, Policy Clearance, and Release Stamp with honest runtime mode.",
+      "html": "<div class=\"ds-manifest-bar\"><div class=\"ds-chain\"><span class=\"ds-step-pill ds-ok\">ORIGIN: NL · DE · BE</span><svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg><span class=\"ds-step-pill ds-ok\">SPECIALISTS: 5 ACTIVE</span><svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg><span class=\"ds-step-pill ds-hold\">CLEARANCE: 1 WRITE HELD</span><svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg><span class=\"ds-step-pill\">STAMP: AWAITING RELEASE</span></div><span class=\"ds-engine-readout\">ENGINE: DETERMINISTIC_FALLBACK · 33 ms</span></div>",
+      "css": ".ds-manifest-bar { background: var(--sheet, #FFFFFF); border: 1px solid var(--border, #DFDAD0); border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .ds-chain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .ds-step-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid var(--border, #DFDAD0); border-radius: 6px; background: var(--band, #FAF8F4); color: var(--ink, #14213D); font-family: var(--sans, 'Inter', system-ui, sans-serif); font-size: 11.5px; font-weight: 600; letter-spacing: 0.015em; font-variant-numeric: tabular-nums; transition: background-color 220ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), border-color 220ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 220ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-step-pill.ds-ok { border-color: var(--ok-border, #86EFAC); background: var(--ok-surface, #F0FDF4); color: var(--ok-ink, #166534); } .ds-step-pill.ds-hold { border-color: var(--hold-border, #D97706); background: var(--hold-surface, #FFFBEB); color: var(--hold-ink, #92400E); } .ds-arrow { width: 14px; height: 14px; color: #64748B; flex-shrink: 0; } .ds-engine-readout { font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 5px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #1E3A5F; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Inline Release Sign-Off Gate",
+      "kind": "card",
+      "refersTo": "manifest-sheet",
+      "description": "Full-bleed amber hold band mounted inside an archival manifest sheet with surface-matched ink and inline approve/reject controls.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-sheet-hd\"><strong>Release Sign-Off &amp; Structured Proof</strong><span class=\"ds-meta\">APR-5ACB</span></div><div class=\"ds-gate-hold\"><div class=\"ds-gate-head\"><h3>Authorize Klaviyo Recovery Campaign Dispatch?</h3><span class=\"ds-badge-hold\">WRITE_APPROVAL_REQUIRED</span></div><p class=\"ds-gate-copy\">External customer email dispatch to 2,410 buyers is paused until you sign and release.</p><div class=\"ds-gate-facts\">Tool: klaviyo.send_campaign | Stores: NL, DE, BE | Token: APR-5ACB</div><div class=\"ds-gate-actions\"><button type=\"button\" class=\"ds-act-approve\">Sign &amp; Release</button><button type=\"button\" class=\"ds-act-reject\">Reject Action</button></div></div></div>",
+      "css": ".ds-sheet { background: var(--sheet, #FFFFFF); border: 1px solid var(--border, #DFDAD0); border-radius: 8px; box-shadow: 0 1px 3px rgba(20, 33, 61, 0.04); overflow: hidden; max-width: 460px; font-family: var(--sans, 'Inter', system-ui, sans-serif); } .ds-sheet-hd { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--ink, #14213D); font-size: 16px; letter-spacing: -0.015em; } .ds-meta { font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11px; font-weight: 600; color: var(--hold-ink, #92400E); font-variant-numeric: tabular-nums; } .ds-gate-hold { padding: 16px 18px; background: var(--hold-surface, #FFFBEB); border-top: 1.5px solid var(--hold-border, #D97706); border-bottom: 1.5px solid var(--hold-border, #D97706); } .ds-gate-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; } .ds-gate-head h3 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink, #14213D); line-height: 1.3; } .ds-badge-hold { font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: var(--hold-bg, #FEF3C7); color: var(--hold-ink, #92400E); border: 1px solid var(--hold-border, #D97706); white-space: nowrap; } .ds-gate-copy { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: var(--hold-tint-ink, #78350F); } .ds-gate-facts { font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11px; font-weight: 500; color: var(--hold-tint-ink, #78350F); margin-bottom: 12px; } .ds-gate-actions { display: flex; gap: 10px; } .ds-act-approve { flex: 1; background: var(--ok-ink, #166534); color: #FFFFFF; border: 1px solid var(--ok-ink, #166534); padding: 9px 16px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; transition: background-color 120ms ease; } .ds-act-approve:hover { background: var(--ok-tint-ink, #14532D); } .ds-act-approve:focus-visible, .ds-act-reject:focus-visible { outline: 2px solid var(--navy, #14213D); outline-offset: 2px; } .ds-act-reject { background: var(--sheet, #FFFFFF); color: var(--err-ink, #991B1B); border: 1px solid var(--err-border, #FCA5A5); padding: 9px 16px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; transition: background-color 120ms ease, border-color 120ms ease; } .ds-act-reject:hover { background: var(--err-surface, #FEF2F2); border-color: var(--err-ink, #991B1B); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Antwerp Customs Clearing",
+    "overview": "The Multi-Agent Supervisor visual system frames cross-store e-commerce AI orchestration as a European port customs clearing desk: crisp white manifest sheets resting on warm archival bond paper, anchored by a committed harbour-navy top shell and marked with high-contrast, ink-stamped clearance outcomes. Rather than borrowing the floating cards of generic white-and-slate SaaS KPI dashboards or the neon syntax glow of dark developer terminals, the interface treats every agent run as an inspectable bill of lading where origin storefronts, specialist routing, server-enforced permission holds, retry recovery, and signed release receipts remain legible in one calm scan.\n\nOperational governance drives every visual decision. Read-only diagnostics clear quietly in forest-green ink; writes, live sends, and budget edits cut decisively across the right-hand manifest sheet in a full-bleed amber hold band so a non-technical founder can read the business impact, add an optional audit note, and release or reject the server-signed token inline without modal interruption. Machine facts (latencies, manifest IDs, store codes, tool names, and the recessed harbour-navy JSON proof ledger) stay locked in tabular monospace so founders and engineering reviewers share one truthful instrument panel.",
+    "keyCharacteristics": [
+      "Warm archival bond paper workspace bed (#F6F4EE) paired with crisp white hairline-bordered manifest sheets (#FFFFFF) and stone-tinted control bands (#FAF8F4).",
+      "Committed harbour-navy (#14213D) structural anchor used for the 64px top navigation shell, primary actions, active store toggles, primary text ink, and the recessed JSON audit proof well.",
+      "Strict four-hue operational clearance vocabulary (forest seal green for cleared/approved, deepened customs amber for write hold, refusal crimson for blocked/rejected, and carbon indigo for 429 retry recovered or custom agents) always paired with explicit text labels and 14px inline SVG stroke glyphs.",
+      "High-density neo-grotesk prose (Inter) strictly separated from tabular monospace telemetry (IBM Plex Mono) with zero marketing display hero bloat.",
+      "Nearly flat paper-and-hairline elevation (1px warm borders plus a 0 1px 3px rgba(20, 33, 61, 0.04) sheet lift) and inline non-modal approval sign-off."
+    ],
+    "rules": [
+      {
+        "name": "The Status-Only Chroma Rule",
+        "body": "Saturated color is reserved exclusively for operational clearance states (forest seal green, customs amber, refusal crimson, carbon indigo) and the harbour-navy architectural shell; all ambient workspace beds, sheets, bands, and borders stay strictly in warm archival paper and stone neutrals.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired-Stamp Rule",
+        "body": "No permission tier or execution outcome may rely on color alone; every tinted stamp, pill, or alert pairs its hue with an explicit uppercase monospace status label (CLEARED, HELD, RETRIED, BLOCKED, REJECTED, READ_AUTO, WRITE_GATE) and a 14px inline SVG stroke icon.",
+        "section": "colors"
+      },
+      {
+        "name": "The Surface-Matched Ink Rule",
+        "body": "Whenever a table row, gate band, or policy banner shifts onto a semantic surface (#FFFBEB, #F0FDF4, #FEF2F2, #EEF2FF), secondary prose and monospace metadata switch to the matching deepened tint-ink (#78350F, #14532D, #7F1D1D, #312E81) rather than cool slate grey so legibility stays above 6:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Instrument-Mono Rule",
+        "body": "IBM Plex Mono with font-variant-numeric: tabular-nums is strictly reserved for machine-verifiable telemetry (latencies, manifest and token IDs, EU store ISO codes, tool signatures, permission stamps, table column labels, and JSON audit proofs) while all plain-language routing explanations, headings, and founder actions remain in Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet-Density Rule",
+        "body": "Operational views omit oversized marketing hero display scales; visual hierarchy comes from crisp 700 vs. 400 weight contrast, tight negative tracking on 16px-19px headings, and hairline band stratification rather than tall vertical type jumps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-First Rule",
+        "body": "Containment and hierarchy are built from 1px warm stone hairlines (#DFDAD0 sheet frame, #ECE7DD band dividers, #F1EDE4 table row lines) and tonal shifts across paper, sheet, and stone surfaces, never layered drop shadows, glowing borders, or blurred glass cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do anchor every view with the #14213D harbour-navy top shell over the #F6F4EE archival paper bed and house operational workspaces inside #FFFFFF hairline-bordered (#DFDAD0) manifest sheets.",
+      "Do keep human approval sign-offs inline inside the Release Sign-Off band so founders can verify specialist steps, tool arguments, and the live JSON audit proof simultaneously.",
+      "Do pair every semantic status tint (green cleared, amber held, crimson blocked/rejected, indigo retried) with an explicit uppercase IBM Plex Mono label, a 14px inline SVG stroke glyph (stroke-width: 1.75), and the matching deepened tint-ink (#14532D, #78350F, #7F1D1D, #312E81).",
+      "Do apply IBM Plex Mono with font-variant-numeric: tabular-nums to all latencies, token IDs, store codes, tool identifiers, timestamps, and JSON proofs while keeping founder explanations in Inter.",
+      "Do preserve truthful runtime telemetry (live_gemini vs. deterministic_fallback, measured milliseconds, and synthetic fixture disclosure) and honor prefers-reduced-motion: reduce."
+    ],
+    "donts": [
+      "Don't open modal popups or blocking overlays for approval sign-offs or step inspection; keep sign-off and detail expansion inline inside the manifest sheets.",
+      "Don't introduce dark-mode page canvases or cool slate SaaS backgrounds; keep #14213D harbour navy strictly bounded to the top shell, primary CTAs, active toggles, and the recessed Structured Audit Proof well.",
+      "Don't stack heavy drop shadows, neon glows, gradients, or glassmorphic blur onto manifest sheets; stay within the 0 1px 3px rgba(20, 33, 61, 0.04) sheet hairline and warm stone tonal banding.",
+      "Don't rely on color alone for permission tiers, approval holds, or security refusals, and never substitute emoji or icon fonts for the 14px inline SVG stroke set.",
+      "Don't add oversized marketing display headings, decorative KPI stat cards, or fabricated uptime/live-LLM claims to operational views."
+    ]
+  }
+}
