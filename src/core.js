@@ -2137,6 +2137,18 @@ export default {
       });
     }
 
+    if (method === "GET" && pathname === "/favicon.ico") {
+      const iconSvg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#14213D"/><text x="16" y="21" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#F6F4EE">MS</text></svg>';
+      return new Response(iconSvg, {
+        status: 200,
+        headers: {
+          ...getSecurityHeaders("image/svg+xml"),
+          "Cache-Control": "public, max-age=86400"
+        }
+      });
+    }
+
     // Apply per-IP rate limiting across ALL /api/* endpoints (GET and POST)
     if (pathname.startsWith("/api/")) {
       const rateCheck = await checkRateLimit(request, env, method);
