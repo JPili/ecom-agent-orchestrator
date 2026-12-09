@@ -1,0 +1,17 @@
+{
+  "name": "ecom-agent-orchestrator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Permissioned multi-agent supervisor reference sandbox for multi-store EU e-commerce operations on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "dry-run": "wrangler deploy --dry-run",
+    "test": "node tests/smoke.mjs",
+    "test:live": "node tests/smoke.mjs --live"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
