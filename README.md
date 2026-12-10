@@ -13,7 +13,7 @@ Working Cloudflare Workers prototype built on fictional multi-store e-commerce f
 ## What It Demonstrates
 
 1. **Read vs. Write Tool Separation:** Built-in specialists (`Customer Service`, `Klaviyo & Email`, `Paid Ads`, `Content & SEO`, `Shopify Store Ops`) execute read-only checks automatically (`read_auto`), while any state-mutating write action (ad spend changes, campaign launches, price updates, customer sends) pauses on a single-use HMAC-SHA256 approval token (`write_approval_required`).
-2. **Pre-Execution Policy Screening:** Prompt-injection attempts, approval bypass requests, bulk customer PII exports, and credential probes are refused server-side before model or tool execution.
+2. **Fail-Closed Post-LLM Capability Boundary (`enforcePolicyAndBuildManifest` + Execution Re-Check):** Cheap regex pre-screening blocks obvious prompt-injection noise before spending LLM tokens, while the real security boundary runs deterministically post-LLM: every planned step is checked against registered agent IDs, intersected with allowed store scopes without silent substitution, verified against that agent's strict tool allowlist (`POLICY_TOOL_BLOCKED` / `POLICY_TOOL_NOT_REGISTERED`), and has its permission tier overridden server-side, then re-checked a second time at `/api/approvals/:token/decision` execution time.
 3. **Simulated HTTP 429 Retry Recovery:** Enabling retry simulation injects a transient 429 fault on the first attempt and records exponential backoff timing and recovery in the run manifest.
 4. **Custom Specialist Clamping (`Agents` tab):** Registering a custom specialist runs server-side verb classification so a write tool entered into a read-only field is clamped back to `write_approval_required`.
 5. **Inspectable Run History (`Run History` & `Architecture & Local Run` tabs):** Each run records plain-text step summaries alongside the raw JSON manifest.
@@ -26,7 +26,7 @@ Working Cloudflare Workers prototype built on fictional multi-store e-commerce f
 | --- | --- | --- |
 | Supervisor Runtime | Cloudflare Worker (optional Gemini Flash key + deterministic fallback) | Containerized TypeScript or Python worker calling Claude, Gemini, or self-hosted models |
 | Policy Guardrails | Server-side tool classifier (`read_auto`, `write_approval_required`, `blocked`) | Versioned policy config enforcing store scopes, spend limits, and approval gates outside prompts |
-| Human Approvals | Stateless HMAC-SHA256 tokens + per-isolate replay guard | Database-backed single-use tokens (`UNIQUE(token_id)`) wired to Slack, email, or admin UI |
+| Human Approvals | Stateless HMAC-SHA256 tokens + per-isolate replay guard | Database-backed single-use tokens (`UNIQUE(token_id)`) + OIDC/SSO approver binding (`approver != requester`) wired to Slack, email, or admin UI |
 | Retries & Audit | Browser session history + JSON export | Append-only PostgreSQL audit table + persistent retry / dead-letter queues |
 | Custom Agents | Runtime registration form with server-side write clamping | Declarative specialist configs validated in CI |
 

@@ -1839,7 +1839,7 @@
         <span id="approvalsSummaryMeta" class="sheet-meta">0 WAITING</span>
       </div>
       <div class="rationale-band">
-        <div>Every live store change, ad budget edit, or customer email pauses here until a human approves it. Each approval uses a <strong>one-time signed server lock</strong> so it can never be forged or accidentally run twice (saved permanently in your own EU database).</div>
+        <div>Every live store change, ad budget edit, or customer email pauses here until a human approves it. Each approval uses a <strong>one-time signed server lock</strong> so it can never be forged or accidentally run twice (per-isolate replay guard in this sandbox; database-backed <code>UNIQUE(token_id)</code> in production).</div>
       </div>
       <div id="approvalsAlert" class="inline-alert" role="alert" hidden></div>
       <div class="table-wrap">
@@ -2380,7 +2380,7 @@
     const hostBtn = document.createElement("button");
     hostBtn.type = "button";
     hostBtn.className = "btn-secondary btn-xs";
-    hostBtn.textContent = "See EU Hosting & Ownership";
+    hostBtn.textContent = "Architecture & Local Run";
     hostBtn.addEventListener("click", () => {
       switchView("docs");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3037,7 +3037,7 @@
             res.status === 409
               ? "Blocked safely: This approval was already used, so the action cannot run twice."
               : res.status === 200
-              ? "Note: This free sandbox rotated to a fresh edge server, so its temporary in-memory lock reset. In your self-hosted EU setup, a permanent database lock blocks double-runs across every server."
+              ? "Note: This free sandbox rotated to a fresh edge server, so its temporary in-memory lock reset. In production, a database-backed UNIQUE(token_id) constraint blocks double-runs across every server."
               : `Server check: ${data.message || "Checked this approval code."}`;
           if (!box.parentNode) replayHolder.appendChild(box);
           announce(`Double-run safety check returned HTTP ${res.status}.`);
