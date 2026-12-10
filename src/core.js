@@ -2249,8 +2249,8 @@ export default {
     const { pathname } = url;
     const method = request.method.toUpperCase();
 
-    if (method === "GET" && (pathname === "/" || pathname === "/index.html")) {
-      return new Response(UI_HTML, {
+    if ((method === "GET" || method === "HEAD") && (pathname === "/" || pathname === "/index.html")) {
+      return new Response(method === "HEAD" ? null : UI_HTML, {
         status: 200,
         headers: getSecurityHeaders("text/html; charset=utf-8")
       });

@@ -4,7 +4,6 @@
 
 Working Cloudflare Workers prototype built on fictional multi-store e-commerce fixtures (`NordLux Wellness EU`, stores `NL`, `DE`, `BE`, `FR`, `UK`) to demonstrate server-enforced orchestration safety without connecting live merchant credentials.
 
-- **Portfolio & Notes:** [jpili.github.io](https://jpili.github.io)
 - **Author:** Joshua Pili ([github.com/JPili](https://github.com/JPili))
 - **Fixture Notice:** All stores, revenue numbers, SKUs, and subscriber counts are synthetic sandbox data. No live store APIs or customer records are accessed or stored.
 
@@ -68,10 +67,8 @@ npm run deploy
 
 ---
 
-## Related Portfolio & Code
+## Related Code
 
-- [jpili.github.io](https://jpili.github.io) - Portfolio and engineering notes
-- [jpili.github.io/notes/wholesale-erp.html](https://jpili.github.io/notes/wholesale-erp.html) - Wholesale distribution Order-to-Cash ERP note
 - [github.com/JPili/idempotent-webhook-ledger](https://github.com/JPili/idempotent-webhook-ledger) - Clean-room Python reference for idempotent payment webhooks and integer-cent ledgers
 
 ---
