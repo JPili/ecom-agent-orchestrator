@@ -87,11 +87,23 @@ await test("static: src/ui.html avoids innerHTML, sub-11px fonts, and interactiv
   assert.equal(/tr\.setAttribute\("role",\s*"button"\)/i.test(html), false, "Found interactive role=button on tr");
 });
 
-await test("static: src/index.js and src/core.js omit hardcoded fallback secret and export default-only worker entrypoint", async () => {
+await test("static: src/index.js, src/core.js, src/ui.html, and README.md omit fallback secret, export default-only, and preserve Surface-2 isolation", async () => {
   const entrySrc = await readFile(path.join(repoRoot, "src/index.js"), "utf8");
   const coreSrc = await readFile(path.join(repoRoot, "src/core.js"), "utf8");
+  const uiSrc = await readFile(path.join(repoRoot, "src/ui.html"), "utf8");
+  const readmeSrc = await readFile(path.join(repoRoot, "README.md"), "utf8");
   for (const [label, src] of [["src/index.js", entrySrc], ["src/core.js", coreSrc]]) {
     assert.equal(/FALLBACK_SIGNING_SECRET/i.test(src), false, `Found hardcoded fallback secret constant in ${label}`);
+  }
+  const surface2BannedRe = /\b(?:jpili\.github\.io|resume\.html|freelance|retainer|hourly)\b/i;
+  for (const [label, src] of [
+    ["README.md", readmeSrc],
+    ["src/core.js", coreSrc],
+    ["src/index.js", entrySrc],
+    ["src/ui.html", uiSrc]
+  ]) {
+    const match = src.match(surface2BannedRe);
+    assert.equal(match, null, `Found Surface-2 forbidden term "${match?.[0]}" in ${label}`);
   }
   assert.deepEqual(Object.keys(entryMod), ["default"], "src/index.js must export only default for workerd compatibility");
 });
@@ -294,21 +306,82 @@ await test("unit: enforcePolicyAndBuildManifest blocks unregistered tools with P
 // Reset volatile in-memory state before HTTP suite
 mod.resetVolatileStateForTests();
 
+function assertCommonSecurityHeaders(res, label) {
+  assert.equal(
+    res.headers.get("Strict-Transport-Security"),
+    "max-age=63072000; includeSubDomains; preload",
+    `${label}: missing Strict-Transport-Security`
+  );
+  assert.equal(
+    res.headers.get("Permissions-Policy"),
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    `${label}: unexpected Permissions-Policy`
+  );
+  assert.equal(res.headers.get("X-Content-Type-Options"), "nosniff", `${label}: missing nosniff`);
+  assert.equal(res.headers.get("X-Frame-Options"), "DENY", `${label}: missing X-Frame-Options`);
+  assert.equal(
+    res.headers.get("Referrer-Policy"),
+    "strict-origin-when-cross-origin",
+    `${label}: missing Referrer-Policy`
+  );
+}
+
+function assertApiSecurityHeaders(res, label) {
+  assertCommonSecurityHeaders(res, label);
+  assert.equal(
+    res.headers.get("Content-Security-Policy"),
+    "default-src 'none'; frame-ancestors 'none'",
+    `${label}: unexpected API CSP`
+  );
+  assert.equal(
+    res.headers.get("Cache-Control"),
+    "no-store",
+    `${label}: unexpected API Cache-Control`
+  );
+}
+
 // ---------- 3. HTTP Handler / Live Endpoint Tests ----------
-await test("http: GET / serves HTML with security headers and tight CSP", async () => {
+await test("http: GET / and HEAD endpoints serve hardened security headers, tight CSP, and empty-body parity", async () => {
   const res = await callApi("/");
   assert.equal(res.status, 200);
   assert.match(res.headers.get("Content-Type") || "", /text\/html/i);
-  assert.equal(res.headers.get("X-Content-Type-Options"), "nosniff");
-  assert.equal(res.headers.get("X-Frame-Options"), "DENY");
-  assert.match(res.headers.get("Content-Security-Policy") || "", /default-src 'self'/);
+  assertCommonSecurityHeaders(res, "GET /");
+  const htmlCsp = res.headers.get("Content-Security-Policy") || "";
+  assert.match(htmlCsp, /default-src 'self'/);
+  assert.match(htmlCsp, /object-src 'none'/);
+  assert.match(htmlCsp, /frame-ancestors 'none'/);
   const body = await res.text();
   assert.match(body, /Multi-Agent Supervisor/);
+
+  const headRoot = await callApi("/", { method: "HEAD" });
+  assert.equal(headRoot.status, 200);
+  assert.equal(await headRoot.text(), "", "HEAD / must return empty body");
+  assertCommonSecurityHeaders(headRoot, "HEAD /");
+  assert.match(headRoot.headers.get("Content-Security-Policy") || "", /object-src 'none'/);
+
+  for (const pathItem of ["/api/health", "/api/bootstrap"]) {
+    const headApi = await callApi(pathItem, { method: "HEAD" });
+    assert.equal(headApi.status, 200, `HEAD ${pathItem} should return 200`);
+    assert.equal(await headApi.text(), "", `HEAD ${pathItem} must return empty body`);
+    assertApiSecurityHeaders(headApi, `HEAD ${pathItem}`);
+  }
+
+  const headFavicon = await callApi("/favicon.ico", { method: "HEAD" });
+  assert.equal(headFavicon.status, 200);
+  assert.equal(await headFavicon.text(), "", "HEAD /favicon.ico must return empty body");
+  assertCommonSecurityHeaders(headFavicon, "HEAD /favicon.ico");
+  assert.equal(headFavicon.headers.get("Content-Security-Policy"), "default-src 'none'; frame-ancestors 'none'");
+
+  const head404 = await callApi("/does-not-exist", { method: "HEAD" });
+  assert.equal(head404.status, 404);
+  assert.equal(await head404.text(), "", "HEAD 404 must return empty body");
+  assertApiSecurityHeaders(head404, "HEAD 404");
 });
 
 await test("http: GET /api/health reports models, signing_key_mode, and honest replay_guard", async () => {
   const res = await callApi("/api/health");
   assert.equal(res.status, 200);
+  assertApiSecurityHeaders(res, "GET /api/health");
   const data = await res.json();
   assert.equal(data.ok, true);
   assert.equal(data.primary_model, "gemini-3.6-flash");
@@ -329,6 +402,7 @@ await test("http: GET /api/health reports models, signing_key_mode, and honest r
 await test("http: GET /api/bootstrap returns 5 EU stores, 5 built-in agents, and 4 presets", async () => {
   const res = await callApi("/api/bootstrap");
   assert.equal(res.status, 200);
+  assertApiSecurityHeaders(res, "GET /api/bootstrap");
   const data = await res.json();
   assert.equal(data.ok, true);
   assert.equal(data.stores.length, 5);
@@ -388,6 +462,7 @@ await test("http: POST /api/orchestrate preset #1 executes retry recovery, measu
     })
   });
   assert.equal(res.status, 200);
+  assertApiSecurityHeaders(res, "POST /api/orchestrate");
   const text = await res.text();
   const data = JSON.parse(text);
   assert.equal(data.ok, true);
@@ -416,6 +491,7 @@ await test("http: POST /api/approvals/:token/decision approves valid HMAC token,
     body: JSON.stringify({ decision: "approve", note: "Approved in automated smoke test" })
   });
   assert.equal(first.status, 200);
+  assertApiSecurityHeaders(first, "POST /api/approvals/:token/decision");
   const firstData = await first.json();
   assert.equal(firstData.ok, true);
   assert.equal(firstData.decision, "approved");
@@ -554,6 +630,7 @@ await test("http: custom agent routing, store-scope fidelity, read-only custom a
     })
   });
   assert.equal(regRes.status, 200);
+  assertApiSecurityHeaders(regRes, "POST /api/agents/validate");
   const regData = await regRes.json();
   assert.equal(regData.ok, true);
   assert.equal(regData.policy_clamped, true);

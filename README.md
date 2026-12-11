@@ -44,10 +44,12 @@ npm test
 Run the same HTTP checks against the deployed Worker:
 
 ```bash
+npm run test:live
+# or target a custom URL:
 node tests/smoke.mjs --live https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev
 ```
 
-The test suite covers prompt-injection refusal, custom agent permission clamping, HMAC-SHA256 approval verification, replay (`409`) and tamper (`403`) rejection, simulated HTTP 429 recovery telemetry, store-scope isolation, HTTP security headers (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`), 16 KB body cap (`413`), and per-IP rate limiting (`429`).
+The test suite covers prompt-injection refusal, custom agent permission clamping, HMAC-SHA256 approval verification, replay (`409`) and tamper (`403`) rejection, simulated HTTP 429 recovery telemetry, store-scope isolation, HTTP security headers (`Content-Security-Policy` with `object-src 'none'` on HTML and `default-src 'none'` on `/api/*`, `Strict-Transport-Security`, `Permissions-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cache-Control: no-store` on `/api/*`), `HEAD` empty-body parity, 16 KB body cap (`413`), and per-IP rate limiting (`429`).
 
 ### Local Worker Preview & Optional Secrets
 

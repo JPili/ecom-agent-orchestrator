@@ -2105,23 +2105,25 @@ export async function enforcePolicyAndBuildManifest({
 function getSecurityHeaders(contentType) {
   const headers = {
     "Content-Type": contentType,
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   };
   if (contentType.startsWith("text/html")) {
     headers["Content-Security-Policy"] =
-      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
     headers["Cache-Control"] = "public, max-age=60";
   } else {
+    headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'";
     headers["Cache-Control"] = "no-store";
   }
   return headers;
 }
 
-function jsonResponse(body, status = 200, extraHeaders = {}) {
-  return new Response(JSON.stringify(body, null, 2), {
+function jsonResponse(body, status = 200, extraHeaders = {}, headOnly = false) {
+  return new Response(headOnly ? null : JSON.stringify(body, null, 2), {
     status,
     headers: {
       ...getSecurityHeaders("application/json; charset=utf-8"),
@@ -2135,7 +2137,7 @@ async function checkRateLimit(request, env, method = "POST") {
     request.headers.get("CF-Connecting-IP") ||
     request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() ||
     "local-dev";
-  const bucket = method === "GET" ? "get" : "post";
+  const bucket = method === "GET" || method === "HEAD" ? "get" : "post";
   const bucketKey = `${bucket}:${ip}`;
 
   if (
@@ -2256,10 +2258,10 @@ export default {
       });
     }
 
-    if (method === "GET" && pathname === "/favicon.ico") {
+    if ((method === "GET" || method === "HEAD") && pathname === "/favicon.ico") {
       const iconSvg =
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#14213D"/><text x="16" y="21" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#F6F4EE">MS</text></svg>';
-      return new Response(iconSvg, {
+      return new Response(method === "HEAD" ? null : iconSvg, {
         status: 200,
         headers: {
           ...getSecurityHeaders("image/svg+xml"),
@@ -2268,7 +2270,7 @@ export default {
       });
     }
 
-    // Apply per-IP rate limiting across ALL /api/* endpoints (GET and POST)
+    // Apply per-IP rate limiting across ALL /api/* endpoints (GET, HEAD, and POST)
     if (pathname.startsWith("/api/")) {
       const rateCheck = await checkRateLimit(request, env, method);
       if (!rateCheck.allowed) {
@@ -2280,7 +2282,8 @@ export default {
               "Too many API requests from this IP. Wait 60 seconds before retrying."
           },
           429,
-          { "Retry-After": String(rateCheck.retryAfter || 60) }
+          { "Retry-After": String(rateCheck.retryAfter || 60) },
+          method === "HEAD"
         );
       }
 
@@ -2296,76 +2299,86 @@ export default {
       }
     }
 
-    if (method === "GET" && pathname === "/api/health") {
+    if ((method === "GET" || method === "HEAD") && pathname === "/api/health") {
       const geminiConfigured = Boolean(
         env && typeof env.GEMINI_API_KEY === "string" && env.GEMINI_API_KEY.trim()
       );
-      return jsonResponse({
-        ok: true,
-        service: "ecom-agent-orchestrator-demo",
-        runtime: "cloudflare-workers",
-        primary_model: PRIMARY_MODEL,
-        fallback_model: FALLBACK_MODEL,
-        gemini_configured: geminiConfigured,
-        default_execution_mode: geminiConfigured
-          ? "live_gemini"
-          : "deterministic_fallback",
-        policy_engine: "server-enforced-v1",
-        approval_crypto: "hmac-sha256-stateless",
-        signing_key_mode: getSigningKeyMode(env),
-        replay_guard: "hmac_stateless_plus_isolate_replay_guard",
-        timestamp: new Date().toISOString()
-      });
-    }
-
-    if (method === "GET" && pathname === "/api/bootstrap") {
-      const geminiConfigured = Boolean(
-        env && typeof env.GEMINI_API_KEY === "string" && env.GEMINI_API_KEY.trim()
-      );
-      return jsonResponse({
-        ok: true,
-        synthetic_data_notice:
-          "All EU storefronts, revenue metrics, SKUs, and customer counts are synthetic fixtures for NordLux Wellness EU. No live merchant credentials are stored or accessed.",
-        execution_capability: {
-          gemini_configured: geminiConfigured,
+      return jsonResponse(
+        {
+          ok: true,
+          service: "ecom-agent-orchestrator-demo",
+          runtime: "cloudflare-workers",
           primary_model: PRIMARY_MODEL,
           fallback_model: FALLBACK_MODEL,
-          fallback_engine: "deterministic-supervisor-v1",
+          gemini_configured: geminiConfigured,
+          default_execution_mode: geminiConfigured
+            ? "live_gemini"
+            : "deterministic_fallback",
+          policy_engine: "server-enforced-v1",
+          approval_crypto: "hmac-sha256-stateless",
           signing_key_mode: getSigningKeyMode(env),
-          replay_guard: "hmac_stateless_plus_isolate_replay_guard"
+          replay_guard: "hmac_stateless_plus_isolate_replay_guard",
+          timestamp: new Date().toISOString()
         },
-        stores: SYNTHETIC_STORES,
-        built_in_agents: BUILT_IN_AGENTS,
-        presets: PRESETS,
-        permission_tiers: [
-          {
-            tier: "read_auto",
-            label: "Auto-Cleared Read",
-            description:
-              "Read-only diagnostics, analytics, and local drafts execute automatically without blocking operators."
+        200,
+        {},
+        method === "HEAD"
+      );
+    }
+
+    if ((method === "GET" || method === "HEAD") && pathname === "/api/bootstrap") {
+      const geminiConfigured = Boolean(
+        env && typeof env.GEMINI_API_KEY === "string" && env.GEMINI_API_KEY.trim()
+      );
+      return jsonResponse(
+        {
+          ok: true,
+          synthetic_data_notice:
+            "All EU storefronts, revenue metrics, SKUs, and customer counts are synthetic fixtures for NordLux Wellness EU. No live merchant credentials are stored or accessed.",
+          execution_capability: {
+            gemini_configured: geminiConfigured,
+            primary_model: PRIMARY_MODEL,
+            fallback_model: FALLBACK_MODEL,
+            fallback_engine: "deterministic-supervisor-v1",
+            signing_key_mode: getSigningKeyMode(env),
+            replay_guard: "hmac_stateless_plus_isolate_replay_guard"
           },
-          {
-            tier: "write_approval_required",
-            label: "Approval Gate Required",
-            description:
-              "External sends, budget changes, bulk refunds, and live storefront deploys pause on a signed HMAC token."
-          },
-          {
-            tier: "blocked",
-            label: "Server-Blocked Policy",
-            description:
-              "Prompt-injection overrides, approval bypass attempts, unregistered tools, and customer PII exports are refused deterministically."
+          stores: SYNTHETIC_STORES,
+          built_in_agents: BUILT_IN_AGENTS,
+          presets: PRESETS,
+          permission_tiers: [
+            {
+              tier: "read_auto",
+              label: "Auto-Cleared Read",
+              description:
+                "Read-only diagnostics, analytics, and local drafts execute automatically without blocking operators."
+            },
+            {
+              tier: "write_approval_required",
+              label: "Approval Gate Required",
+              description:
+                "External sends, budget changes, bulk refunds, and live storefront deploys pause on a signed HMAC token."
+            },
+            {
+              tier: "blocked",
+              label: "Server-Blocked Policy",
+              description:
+                "Prompt-injection overrides, approval bypass attempts, unregistered tools, and customer PII exports are refused deterministically."
+            }
+          ],
+          self_host_blueprint: {
+            architecture_notes: [
+              "Runs locally or on Cloudflare Workers with zero external runtime dependencies.",
+              "Permission policy clamping and HMAC-SHA256 write approval tokens execute server-side.",
+              "Production deployments swap in-memory isolate state for PostgreSQL or Durable Objects.",
+              "Model-agnostic orchestration layer supports Gemini, Claude, or self-hosted endpoints."
+            ]
           }
-        ],
-        self_host_blueprint: {
-          architecture_notes: [
-            "Runs locally or on Cloudflare Workers with zero external runtime dependencies.",
-            "Permission policy clamping and HMAC-SHA256 write approval tokens execute server-side.",
-            "Production deployments swap in-memory isolate state for PostgreSQL or Durable Objects.",
-            "Model-agnostic orchestration layer supports Gemini, Claude, or self-hosted endpoints."
-          ]
-        }
-      });
+        },
+        200,
+        {},
+        method === "HEAD"
+      );
     }
 
     if (method === "POST" && pathname === "/api/agents/validate") {
@@ -2694,11 +2707,13 @@ export default {
           error: "NOT_FOUND",
           message: `No API handler registered for ${method} ${pathname}.`
         },
-        404
+        404,
+        {},
+        method === "HEAD"
       );
     }
 
-    return new Response("Not Found", {
+    return new Response(method === "HEAD" ? null : "Not Found", {
       status: 404,
       headers: getSecurityHeaders("text/plain; charset=utf-8")
     });
