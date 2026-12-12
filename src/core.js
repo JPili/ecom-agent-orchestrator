@@ -1,4 +1,10 @@
 import UI_HTML from "./ui.html";
+import OG_IMAGE_RAW from "./og-image.png";
+
+const OG_IMAGE_BYTES =
+  OG_IMAGE_RAW instanceof Uint8Array
+    ? OG_IMAGE_RAW
+    : new Uint8Array(OG_IMAGE_RAW);
 
 export const PRIMARY_MODEL = "gemini-3.6-flash";
 export const FALLBACK_MODEL = "gemini-3.5-flash-lite";
@@ -2266,6 +2272,17 @@ export default {
         headers: {
           ...getSecurityHeaders("image/svg+xml"),
           "Cache-Control": "public, max-age=86400"
+        }
+      });
+    }
+
+    if ((method === "GET" || method === "HEAD") && pathname === "/og-image.png") {
+      return new Response(method === "HEAD" ? null : OG_IMAGE_BYTES, {
+        status: 200,
+        headers: {
+          ...getSecurityHeaders("image/png"),
+          "Cache-Control": "public, max-age=86400",
+          "Content-Length": String(OG_IMAGE_BYTES.byteLength)
         }
       });
     }

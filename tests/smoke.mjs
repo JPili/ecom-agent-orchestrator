@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
 
-// Register lightweight text loader so Node ESM imports ./ui.html identically to Cloudflare Workers
+// Register lightweight asset loader so Node ESM imports ./ui.html and ./og-image.png identically to Cloudflare Workers
 const htmlLoaderSource = `
 import { readFile } from "node:fs/promises";
 export async function load(url, context, nextLoad) {
@@ -17,6 +17,15 @@ export async function load(url, context, nextLoad) {
       format: "module",
       shortCircuit: true,
       source: "export default " + JSON.stringify(content) + ";"
+    };
+  }
+  if (url.endsWith(".png")) {
+    const buf = await readFile(new URL(url));
+    const b64 = buf.toString("base64");
+    return {
+      format: "module",
+      shortCircuit: true,
+      source: "const bin = Buffer.from(" + JSON.stringify(b64) + ", 'base64'); export default bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength);"
     };
   }
   return nextLoad(url, context);
@@ -352,6 +361,67 @@ await test("http: GET / and HEAD endpoints serve hardened security headers, tigh
   assert.match(htmlCsp, /frame-ancestors 'none'/);
   const body = await res.text();
   assert.match(body, /Multi-Agent Supervisor/);
+  assert.match(
+    body,
+    /<meta\s+property="og:image"\s+content="https:\/\/ecom-agent-orchestrator-demo\.statutorytelemetry\.workers\.dev\/og-image\.png">/i
+  );
+  assert.match(body, /<meta\s+property="og:image:type"\s+content="image\/png">/i);
+  assert.match(body, /<meta\s+property="og:image:width"\s+content="1200">/i);
+  assert.match(body, /<meta\s+property="og:image:height"\s+content="627">/i);
+  assert.match(body, /<meta\s+property="og:image:alt"\s+content="[^"]+">/i);
+  assert.match(body, /<meta\s+name="twitter:card"\s+content="summary_large_image">/i);
+  assert.match(
+    body,
+    /<meta\s+name="twitter:image"\s+content="https:\/\/ecom-agent-orchestrator-demo\.statutorytelemetry\.workers\.dev\/og-image\.png">/i
+  );
+  assert.match(body, /<meta\s+name="twitter:image:alt"\s+content="[^"]+">/i);
+  assert.equal(/jpili\.github\.io/i.test(body), false, "GET / must contain 0 jpili.github.io hits");
+
+  const getOg = await callApi("/og-image.png", { method: "GET" });
+  assert.equal(getOg.status, 200);
+  assert.equal(getOg.headers.get("Content-Type"), "image/png");
+  assert.equal(getOg.headers.get("Cache-Control"), "public, max-age=86400");
+  assertCommonSecurityHeaders(getOg, "GET /og-image.png");
+  assert.equal(getOg.headers.get("Content-Security-Policy"), "default-src 'none'; frame-ancestors 'none'");
+  const ogBuf = new Uint8Array(await getOg.arrayBuffer());
+  assert.ok(ogBuf.byteLength > 1000, "GET /og-image.png returned unexpectedly tiny body");
+  assert.deepEqual(
+    Array.from(ogBuf.slice(0, 8)),
+    [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+    "GET /og-image.png must start with valid PNG magic bytes"
+  );
+  const ogView = new DataView(ogBuf.buffer, ogBuf.byteOffset, ogBuf.byteLength);
+  assert.equal(ogView.getUint32(16, false), 1200, "OG PNG width must be 1200");
+  assert.equal(ogView.getUint32(20, false), 627, "OG PNG height must be 627");
+  const getOgLen = getOg.headers.get("Content-Length");
+  if (!liveBaseUrl || getOgLen !== null) {
+    assert.equal(Number(getOgLen), ogBuf.byteLength, "GET /og-image.png Content-Length must match byte length");
+  }
+
+  // Verify cache-busting query string, LinkedInBot User-Agent, and repeated reads (no buffer detachment)
+  const botOg = await callApi("/og-image.png?v=2", {
+    method: "GET",
+    headers: { "User-Agent": "LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)" }
+  });
+  assert.equal(botOg.status, 200);
+  assert.equal(botOg.headers.get("Content-Type"), "image/png");
+  const botOgBuf = new Uint8Array(await botOg.arrayBuffer());
+  assert.equal(botOgBuf.byteLength, ogBuf.byteLength, "Repeated LinkedInBot GET /og-image.png?v=2 must return identical byte length");
+  assert.deepEqual(Array.from(botOgBuf.slice(0, 8)), [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+  const headOg = await callApi("/og-image.png", { method: "HEAD" });
+  assert.equal(headOg.status, 200);
+  assert.equal(headOg.headers.get("Content-Type"), "image/png");
+  assert.equal(headOg.headers.get("Cache-Control"), "public, max-age=86400");
+  assert.equal((await headOg.arrayBuffer()).byteLength, 0, "HEAD /og-image.png must return empty body");
+  assertCommonSecurityHeaders(headOg, "HEAD /og-image.png");
+  const headOgLen = headOg.headers.get("Content-Length");
+  if (!liveBaseUrl || headOgLen !== null) {
+    assert.equal(Number(headOgLen), ogBuf.byteLength, "HEAD /og-image.png Content-Length must match GET byte length");
+  }
+
+  const postOg = await callApi("/og-image.png", { method: "POST" });
+  assert.equal(postOg.status, 404, "POST /og-image.png must be rejected with 404");
 
   const headRoot = await callApi("/", { method: "HEAD" });
   assert.equal(headRoot.status, 200);
