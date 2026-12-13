@@ -1,5 +1,7 @@
 # Multi-Store E-Commerce AI Supervisor (Cloudflare Workers Prototype)
 
+[![CI](https://github.com/JPili/ecom-agent-orchestrator/actions/workflows/ci.yml/badge.svg)](https://github.com/JPili/ecom-agent-orchestrator/actions/workflows/ci.yml)
+
 **Live Prototype Sandbox:** [ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev](https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev)
 
 Working Cloudflare Workers prototype built on fictional multi-store e-commerce fixtures (`NordLux Wellness EU`, stores `NL`, `DE`, `BE`, `FR`, `UK`) to demonstrate server-enforced orchestration safety without connecting live merchant credentials.
@@ -75,10 +77,12 @@ npm run deploy
 
 ## Related Code
 
-- [github.com/JPili/idempotent-webhook-ledger](https://github.com/JPili/idempotent-webhook-ledger) - Clean-room Python reference for idempotent payment webhooks and integer-cent ledgers
+- [JPili/idempotent-webhook-ledger](https://github.com/JPili/idempotent-webhook-ledger) - Clean-room Python 3 reference for idempotent payment webhooks and integer-cent ledgers
+- [JPili/ai-lead-ops-agent](https://github.com/JPili/ai-lead-ops-agent) - Cloudflare Workers multi-channel lead qualification agent with pre-LLM TCPA and prompt-injection gates
+- [JPili/ecom-ai-triage-agent](https://github.com/JPili/ecom-ai-triage-agent) - Cloudflare Workers e-commerce support triage desk with anti-leakage grounding and structured webhooks
 
 ---
 
 ## License
 
-MIT License. Copyright (c) 2026 Joshua Pili.
+MIT License. Copyright (c) 2026 [Joshua Pili](https://github.com/JPili).
