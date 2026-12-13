@@ -1750,7 +1750,7 @@ async function runHybridOrchestrator({
       execution_mode: "deterministic_fallback",
       model_used: "deterministic-supervisor-v1",
       fallback_reason:
-        "Demo mode: running instantly on sample EU store data (zero login needed). In your own setup, this connects live to Claude or Gemini.",
+        "Demo mode: running instantly on sample EU store data (zero login needed). In your own setup, this connects live to Gemini or your configured LLM API.",
       planning_latency_ms: Math.max(0, Date.now() - planStart),
       plan
     };
@@ -2387,8 +2387,8 @@ export default {
             architecture_notes: [
               "Runs locally or on Cloudflare Workers with zero external runtime dependencies.",
               "Permission policy clamping and HMAC-SHA256 write approval tokens execute server-side.",
-              "Production deployments swap in-memory isolate state for PostgreSQL or Durable Objects.",
-              "Model-agnostic orchestration layer supports Gemini, Claude, or self-hosted endpoints."
+              "Production deployments swap in-memory isolate state for relational SQL storage or Cloudflare Durable Objects.",
+              "Model-agnostic orchestration layer supports Gemini or self-hosted model endpoints."
             ]
           }
         },

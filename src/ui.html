@@ -2028,21 +2028,21 @@
         </div>
 
         <div class="docs-section">
-          <h3>Sandbox Implementation vs. Production Pattern</h3>
+          <h3>Sandbox Implementation vs. Reference Production Pattern</h3>
           <div class="table-wrap">
-            <table class="docs-table" aria-label="Sandbox to Production Architecture Mapping">
+            <table class="docs-table" aria-label="Sandbox to Reference Production Architecture Mapping">
               <thead>
                 <tr>
                   <th>Component</th>
-                  <th>This Workers Prototype</th>
-                  <th>Production Deployment Pattern</th>
+                  <th>This Workers Sandbox</th>
+                  <th>Example Production Target (Out of Sandbox Scope)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Supervisor Runtime</strong></td>
                   <td>Single Cloudflare Worker with optional Gemini Flash key and deterministic fallback</td>
-                  <td>Containerized TypeScript or Python worker calling Claude, Gemini, or self-hosted models via structured tool schemas</td>
+                  <td>Dedicated backend worker (e.g., Python or Node.js) calling Gemini or a team's chosen LLM API via structured tool schemas</td>
                 </tr>
                 <tr>
                   <td><strong>Policy Enforcement</strong></td>
@@ -2052,12 +2052,12 @@
                 <tr>
                   <td><strong>Approval Tokens</strong></td>
                   <td>Stateless HMAC-SHA256 tokens with per-isolate replay guard</td>
-                  <td>Database-backed single-use tokens (<code>UNIQUE(token_id)</code>) triggered from Slack, email, or an internal admin console</td>
+                  <td>Database-backed single-use tokens (<code>UNIQUE(token_id)</code>) triggered from team chat, email, or an internal admin console</td>
                 </tr>
                 <tr>
                   <td><strong>Retries &amp; Audit Logs</strong></td>
                   <td>In-browser session history with simulated 429 retry telemetry and JSON export</td>
-                  <td>Append-only PostgreSQL audit table plus persistent dead-letter and retry queues for upstream store APIs</td>
+                  <td>Append-only relational SQL audit table plus persistent dead-letter and retry queues for upstream store APIs</td>
                 </tr>
                 <tr>
                   <td><strong>Custom Specialists</strong></td>
