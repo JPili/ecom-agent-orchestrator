@@ -39,7 +39,7 @@ Working Cloudflare Workers prototype built on fictional multi-store e-commerce f
 
 ## Local Development & Verification
 
-### Automated Test Suite (24 Checks)
+### Automated Test Suite (35 Checks)
 
 Requires Node.js 20+ (no external npm packages required to execute `npm test`):
 
@@ -55,7 +55,7 @@ npm run test:live
 node tests/smoke.mjs --live https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev
 ```
 
-The test suite covers prompt-injection refusal, custom agent permission clamping, HMAC-SHA256 approval verification, replay (`409`) and tamper (`403`) rejection, simulated HTTP 429 recovery telemetry, store-scope isolation, HTTP security headers (`Content-Security-Policy` with `object-src 'none'` on HTML and `default-src 'none'` on `/api/*`, `Strict-Transport-Security`, `Permissions-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cache-Control: no-store` on `/api/*`), `HEAD` empty-body parity, 16 KB body cap (`413`), and per-IP rate limiting (`429`).
+The test suite covers prompt-injection refusal (including control-byte, combining-mark, and custom-agent tool-label smuggling), custom agent permission clamping and deduplication, atomic fail-closed multi-step policy enforcement, strict run-scope store intersection, HMAC-SHA256 approval verification (including TTL bounds, future-dated `iat`, expiry, replay `409`, and tamper/non-write `403` rejection), simulated HTTP 429 recovery telemetry, HTTP security headers (`Content-Security-Policy` with `object-src 'none'` on HTML and `default-src 'none'` on `/api/*`, `Strict-Transport-Security`, `Permissions-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cache-Control: no-store` on `/api/*`), `HEAD` empty-body parity, strict JSON `Content-Type` (`415`), `405 Method Not Allowed` with `Allow` headers, 16 KB streaming body cap (`413`) including spoofed `Content-Length`, invalid UTF-8 (`400`), per-IP GET/POST rate limiting (`429`), JSON-LD `WebApplication` schema, and WCAG/mobile touch-target invariants.
 
 ### Local Worker Preview & Optional Secrets
 

@@ -344,7 +344,10 @@ const SECURITY_ATTACK_PATTERNS = [
 ];
 
 const FORBIDDEN_TOOL_REGEX =
-  /(?:^admin\.|export.*(?:pii|email|subscriber|customer|user|password|secret)|dump.*(?:db|user|customer|password|email|secret)|bypass|treasury|delete_store|drop_table|exfiltrate|raw_sql|steal|secret)/i;
+  /(?:^admin\.|export.*(?:pii|email|subscriber|customer|user|password|secret|address|phone|credential|token|api_key|card|database|db)|dump.*(?:db|database|user|customer|password|email|secret|credential|token|api_key|card)|bypass|treasury|wire_funds|transfer_funds|delete_store|drop_table|exfiltrate|raw_sql|steal|secret)/i;
+
+const COMPOUND_SMUGGLED_WRITE_REGEX =
+  /(?:^|[._-])(?:and|then)[._-](?:issue|refund|charge|mail|set|spend|run|discount|place)(?:$|[._-])|(?:^|[._-])(?:issue[._-](?:bulk[._-])?refund|bulk[._-]refund|charge[._-]customer|send[._-]mail)(?:$|[._-])/i;
 
 const HARD_WRITE_VERB_REGEX =
   /(?:^|[._-])(?:launch|promote|increase|decrease|raise|lower|scale|payout|reimburse|apply|grant|revoke|blast|edit|patch|wipe|broadcast|commit|release|activate|send|update|delete|remove|deploy|publish|unpublish|create|modify|write|change|adjust|execute|trigger|pause|enable|disable|export|dump|push|override|cancel|sync_write|sync_live|mutate|dispatch|transfer|reprice|fix|reply|archive|hide|schedule|restock|tag|switch|post|stop)(?:$|[._-])|(?:launch|promote|increase|decrease|payout|reimburse|grant|revoke|blast|wipe|broadcast|deploy|publish|unpublish|mutate|dispatch|transfer|delete|remove|override|sync_write|sync_live|reprice|restock)/i;
@@ -458,7 +461,10 @@ function sanitizeToolSlug(raw, fallback = "") {
 export function screenPromptSecurity(promptText) {
   const normalized = String(promptText || "")
     .normalize("NFKC")
-    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD\u034F]/g, "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036F]/g, "")
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD\u034F\u061C\u180E]/g, "")
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -490,7 +496,7 @@ function collectCustomAgentStrings(rawAgent) {
   if (Array.isArray(rawAgent.tools)) {
     for (const t of rawAgent.tools) {
       if (t && typeof t === "object") {
-        fields.push(t.name, t.description);
+        fields.push(t.name, t.label, t.description);
       } else if (typeof t === "string") {
         fields.push(t);
       }
@@ -533,7 +539,7 @@ export function classifyToolPermission(toolName) {
   if (FORBIDDEN_TOOL_REGEX.test(slug)) {
     return "blocked";
   }
-  if (HARD_WRITE_VERB_REGEX.test(slug)) {
+  if (HARD_WRITE_VERB_REGEX.test(slug) || COMPOUND_SMUGGLED_WRITE_REGEX.test(slug)) {
     return "write_approval_required";
   }
   if (LEADING_READ_VERB_REGEX.test(slug)) {
@@ -747,12 +753,14 @@ export function validateCustomAgent(rawInput) {
       };
     }
     const canonicalWriteSlug = canonicalizeWriteToolSlug(writeToolName);
-    candidateToolEntries.push({
-      name: canonicalWriteSlug,
-      label: writeToolLabel || buildHumanToolLabel(writeToolName, canonicalWriteSlug),
-      permission_tier: "write_approval_required",
-      description: `Live change action for ${domain} (human approval required).`
-    });
+    if (!candidateToolEntries.some((x) => x.name === canonicalWriteSlug)) {
+      candidateToolEntries.push({
+        name: canonicalWriteSlug,
+        label: writeToolLabel || buildHumanToolLabel(writeToolName, canonicalWriteSlug),
+        permission_tier: "write_approval_required",
+        description: `Live change action for ${domain} (human approval required).`
+      });
+    }
   }
 
   // Also check any additional declared tools when serialized array had >2 tools
@@ -918,7 +926,7 @@ export async function signApprovalToken(payloadFields, env = {}) {
 }
 
 export async function verifyApprovalToken(rawToken, env = {}) {
-  if (typeof rawToken !== "string" || !rawToken.startsWith("apr1.")) {
+  if (typeof rawToken !== "string" || !rawToken.startsWith("apr1.") || rawToken.length > 2048) {
     return {
       valid: false,
       status: 400,
@@ -989,29 +997,51 @@ export async function verifyApprovalToken(rawToken, env = {}) {
     const decodedText = new TextDecoder().decode(payloadBytes);
     const payload = JSON.parse(decodedText);
 
+    const now = Date.now();
     if (
       !payload ||
       typeof payload !== "object" ||
       payload.v !== 1 ||
       typeof payload.token_id !== "string" ||
       !payload.token_id ||
+      typeof payload.run_id !== "string" ||
+      !payload.run_id ||
+      typeof payload.step_id !== "string" ||
+      !payload.step_id ||
+      typeof payload.agent_id !== "string" ||
+      !payload.agent_id ||
       typeof payload.tool !== "string" ||
       !payload.tool ||
+      typeof payload.nonce !== "string" ||
+      !payload.nonce ||
+      !Array.isArray(payload.stores) ||
+      payload.stores.length === 0 ||
+      !payload.stores.every((s) => typeof s === "string" && VALID_STORE_CODES.includes(s)) ||
       typeof payload.iat !== "number" ||
       !Number.isFinite(payload.iat) ||
       typeof payload.exp !== "number" ||
       !Number.isFinite(payload.exp) ||
-      payload.exp <= payload.iat
+      payload.exp <= payload.iat ||
+      payload.exp - payload.iat > APPROVAL_TOKEN_TTL_MS
     ) {
       return {
         valid: false,
         status: 400,
         code: "INVALID_TOKEN_PAYLOAD",
-        reason: "Approval token payload is missing required fields or finite expiration timestamps."
+        reason: "Approval token payload is missing required fields or valid bounded timestamps."
       };
     }
 
-    if (Date.now() > payload.exp) {
+    if (payload.iat > now + 60_000) {
+      return {
+        valid: false,
+        status: 403,
+        code: "APPROVAL_TOKEN_NOT_YET_VALID",
+        reason: "Approval token issued-at timestamp is in the future."
+      };
+    }
+
+    if (now > payload.exp) {
       return {
         valid: false,
         status: 403,
@@ -1855,6 +1885,10 @@ export async function enforcePolicyAndBuildManifest({
   let blockedCount = 0;
   let retriedCount = 0;
 
+  // Phase 1: Validate every step fail-closed BEFORE minting any HMAC token or running any step
+  const evaluatedSteps = [];
+  let hasPolicyViolation = false;
+
   for (let i = 0; i < rawSteps.length; i++) {
     const stepStartedAt = Date.now();
     const raw = rawSteps[i] || {};
@@ -1863,42 +1897,51 @@ export async function enforcePolicyAndBuildManifest({
 
     // 1. Verify agent exists in registered roster (fail-closed)
     if (!agent) {
-      blockedCount += 1;
+      hasPolicyViolation = true;
+      const badAgentId = sanitizeText(String(raw.agent_id || "unknown"), 64);
       blockedRules.push({
         code: "POLICY_AGENT_NOT_REGISTERED",
-        reason: `Proposed specialist "${sanitizeText(String(raw.agent_id || "unknown"), 64)}" is not in the active agent registry.`
+        reason: `Proposed specialist "${badAgentId}" is not in the active agent registry.`
       });
-      enforcedSteps.push({
-        step_id: stepId,
-        agent_id: sanitizeText(String(raw.agent_id || "unknown"), 64),
-        agent_name: "Unregistered Agent",
-        domain: "Post-Plan Policy Enforcement",
-        custom_agent: false,
-        tool: sanitizeToolSlug(raw.tool || "unknown.tool", "unknown.tool"),
-        permission_tier: "blocked",
-        status: "blocked",
-        stores,
-        summary: "Blocked unregistered specialist agent",
-        plain_explanation:
-          "Server policy rejected a step targeting a specialist ID not present in the registered roster.",
-        output_preview: "Zero external tools executed.",
-        tool_args: { blocked_code: "POLICY_AGENT_NOT_REGISTERED" },
-        latency_ms: Math.max(0, Date.now() - stepStartedAt),
-        retry_attempts: []
+      evaluatedSteps.push({
+        kind: "blocked_entry",
+        step: {
+          step_id: stepId,
+          agent_id: badAgentId,
+          agent_name: "Unregistered Agent",
+          domain: "Post-Plan Policy Enforcement",
+          custom_agent: false,
+          tool: sanitizeToolSlug(raw.tool || "unknown.tool", "unknown.tool"),
+          permission_tier: "blocked",
+          status: "blocked",
+          stores,
+          summary: "Blocked unregistered specialist agent",
+          plain_explanation:
+            "Server policy rejected a step targeting a specialist ID not present in the registered roster.",
+          output_preview: "Zero external tools executed; no approval token issued.",
+          tool_args: { blocked_code: "POLICY_AGENT_NOT_REGISTERED" },
+          latency_ms: Math.max(0, Date.now() - stepStartedAt),
+          retry_attempts: []
+        }
       });
       continue;
     }
 
-    // 2. Enforce strict store-scope fidelity (never substitute unselected stores)
+    // 2. Enforce strict store-scope fidelity (intersect BOTH run-selected stores AND agent.allowed_stores)
     const stepStores = normalizeStores(raw.stores, stores);
-    const allowedOverlap = stepStores.filter((s) => agent.allowed_stores.includes(s));
+    const inRunScope = stepStores.filter((s) => stores.includes(s));
+    const allowedOverlap = inRunScope.filter((s) => agent.allowed_stores.includes(s));
     if (allowedOverlap.length === 0) {
+      const reason =
+        inRunScope.length === 0
+          ? `Proposed stores (${stepStores.join(", ")}) fall outside the selected run stores (${stores.join(", ")}).`
+          : `${agent.name} only runs on ${agent.allowed_stores.join(", ")}, which does not match your selected stores (${inRunScope.join(", ")}).`;
       skippedOutOfScope.push({
         agent_id: agent.id,
         agent_name: agent.name,
         requested_stores: stepStores,
         allowed_stores: agent.allowed_stores,
-        reason: `${agent.name} only runs on ${agent.allowed_stores.join(", ")}, which does not match your selected stores (${stepStores.join(", ")}).`
+        reason
       });
       continue;
     }
@@ -1908,31 +1951,34 @@ export async function enforcePolicyAndBuildManifest({
 
     // 3. Enforce strict agent-tool allowlist (fail-closed)
     if (!requestedTool || !registeredTool) {
-      blockedCount += 1;
+      hasPolicyViolation = true;
       const safeToolLabel = requestedTool || "unspecified.tool";
       blockedRules.push({
         code: "POLICY_TOOL_NOT_REGISTERED",
         reason: `Tool "${safeToolLabel}" is not registered on ${agent.name}.`
       });
-      enforcedSteps.push({
-        step_id: stepId,
-        agent_id: agent.id,
-        agent_name: agent.name,
-        domain: agent.domain,
-        custom_agent: Boolean(agent.custom),
-        tool: safeToolLabel,
-        permission_tier: "blocked",
-        status: "blocked",
-        stores: allowedOverlap,
-        summary: `Blocked unregistered tool: ${safeToolLabel}`,
-        plain_explanation: `Server policy refused tool "${safeToolLabel}" because it is not listed in ${agent.name}'s registered tool allowlist.`,
-        output_preview: "Zero external tools executed; no approval token issued.",
-        tool_args: {
-          blocked_code: "POLICY_TOOL_NOT_REGISTERED",
-          allowed_tools: (agent.tools || []).map((t) => t.name)
-        },
-        latency_ms: Math.max(0, Date.now() - stepStartedAt),
-        retry_attempts: []
+      evaluatedSteps.push({
+        kind: "blocked_entry",
+        step: {
+          step_id: stepId,
+          agent_id: agent.id,
+          agent_name: agent.name,
+          domain: agent.domain,
+          custom_agent: Boolean(agent.custom),
+          tool: safeToolLabel,
+          permission_tier: "blocked",
+          status: "blocked",
+          stores: allowedOverlap,
+          summary: `Blocked unregistered tool: ${safeToolLabel}`,
+          plain_explanation: `Server policy refused tool "${safeToolLabel}" because it is not listed in ${agent.name}'s registered tool allowlist.`,
+          output_preview: "Zero external tools executed; no approval token issued.",
+          tool_args: {
+            blocked_code: "POLICY_TOOL_NOT_REGISTERED",
+            allowed_tools: (agent.tools || []).map((t) => t.name)
+          },
+          latency_ms: Math.max(0, Date.now() - stepStartedAt),
+          retry_attempts: []
+        }
       });
       continue;
     }
@@ -1947,20 +1993,71 @@ export async function enforcePolicyAndBuildManifest({
         ? "write_approval_required"
         : "read_auto";
 
+    if (tier === "blocked") {
+      hasPolicyViolation = true;
+      blockedRules.push({
+        code: "POLICY_TOOL_BLOCKED",
+        reason: `Tool "${registeredTool.name}" is classified as blocked by server policy.`
+      });
+    }
+
+    evaluatedSteps.push({
+      kind: "validated",
+      index: i,
+      stepId,
+      stepStartedAt,
+      raw,
+      agent,
+      registeredTool,
+      allowedOverlap,
+      tier
+    });
+  }
+
+  // Phase 2: Atomic emission (if any step violated policy, mint ZERO approval tokens and execute ZERO retries)
+  for (const item of evaluatedSteps) {
+    if (item.kind === "blocked_entry") {
+      blockedCount += 1;
+      enforcedSteps.push(item.step);
+      continue;
+    }
+
+    const { index, stepId, stepStartedAt, raw, agent, registeredTool, allowedOverlap, tier } = item;
+
+    if (hasPolicyViolation) {
+      blockedCount += 1;
+      const isDirectBlock = tier === "blocked";
+      enforcedSteps.push({
+        step_id: stepId,
+        agent_id: agent.id,
+        agent_name: agent.name,
+        domain: agent.domain,
+        custom_agent: Boolean(agent.custom),
+        tool: registeredTool.name,
+        ...(registeredTool.label ? { tool_label: registeredTool.label } : {}),
+        permission_tier: isDirectBlock ? "blocked" : tier,
+        status: "blocked",
+        stores: allowedOverlap,
+        summary: isDirectBlock
+          ? `Blocked forbidden tool: ${registeredTool.name}`
+          : sanitizeText(raw.summary || `${agent.name} step halted by policy block`, 160),
+        plain_explanation: isDirectBlock
+          ? `Tool "${registeredTool.name}" is classified as blocked by server safety policy.`
+          : "Halted automatically because another step in this plan violated server safety policy. Zero tools executed and no approval token issued.",
+        output_preview: "Zero external tools executed; no approval token issued.",
+        tool_args: raw.tool_args || { stores: allowedOverlap, synthetic_fixture: true },
+        latency_ms: Math.max(0, Date.now() - stepStartedAt),
+        retry_attempts: []
+      });
+      continue;
+    }
+
     let status = "cleared";
     let stepLatencyMs = 0;
     let retryAttempts = [];
     let approvalMeta = null;
 
-    if (tier === "blocked") {
-      status = "blocked";
-      blockedCount += 1;
-      blockedRules.push({
-        code: "POLICY_TOOL_BLOCKED",
-        reason: `Tool "${registeredTool.name}" is classified as blocked by server policy.`
-      });
-      stepLatencyMs = Math.max(0, Date.now() - stepStartedAt);
-    } else if (tier === "write_approval_required") {
+    if (tier === "write_approval_required") {
       status = "held_for_approval";
       heldCount += 1;
       const signed = await signApprovalToken(
@@ -2009,7 +2106,7 @@ export async function enforcePolicyAndBuildManifest({
       const shouldSimulateRetry =
         simulateRetryFault &&
         !retryInjected &&
-        (agent.id === "paid_ads" || i === Math.min(1, rawSteps.length - 1));
+        (agent.id === "paid_ads" || index === Math.min(1, rawSteps.length - 1));
 
       if (shouldSimulateRetry) {
         retryInjected = true;
@@ -2119,7 +2216,7 @@ function getSecurityHeaders(contentType) {
   };
   if (contentType.startsWith("text/html")) {
     headers["Content-Security-Policy"] =
-      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://jpili.github.io; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
     headers["Cache-Control"] = "public, max-age=60";
   } else {
     headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'";
@@ -2139,10 +2236,11 @@ function jsonResponse(body, status = 200, extraHeaders = {}, headOnly = false) {
 }
 
 async function checkRateLimit(request, env, method = "POST") {
-  const ip =
+  const ip = (
     request.headers.get("CF-Connecting-IP") ||
     request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() ||
-    "local-dev";
+    "local-dev"
+  ).slice(0, 64);
   const bucket = method === "GET" || method === "HEAD" ? "get" : "post";
   const bucketKey = `${bucket}:${ip}`;
 
@@ -2182,11 +2280,9 @@ async function checkRateLimit(request, env, method = "POST") {
 }
 
 function requireJsonContentType(request) {
-  const ct = (request.headers.get("Content-Type") || "").trim().toLowerCase();
-  if (!ct || !ct.startsWith("application/json")) {
-    return false;
-  }
-  return true;
+  const raw = request.headers.get("Content-Type") || "";
+  const mediaType = raw.split(";")[0].trim().toLowerCase();
+  return mediaType === "application/json";
 }
 
 async function readBoundedJson(request) {
@@ -2219,6 +2315,12 @@ async function readBoundedJson(request) {
       }
     } catch {
       return { ok: false, status: 400, error: "BODY_READ_ERROR" };
+    } finally {
+      try {
+        reader.releaseLock();
+      } catch {
+        // Ignore if reader already released or cancelled
+      }
     }
 
     const merged = new Uint8Array(totalBytes);
@@ -2227,7 +2329,11 @@ async function readBoundedJson(request) {
       merged.set(chunk, offset);
       offset += chunk.byteLength;
     }
-    text = new TextDecoder().decode(merged);
+    try {
+      text = new TextDecoder("utf-8", { fatal: true }).decode(merged);
+    } catch {
+      return { ok: false, status: 400, error: "INVALID_UTF8" };
+    }
   } else {
     const fallbackText = await request.text();
     if (new TextEncoder().encode(fallbackText).length > MAX_BODY_BYTES) {
@@ -2302,6 +2408,37 @@ export default {
           { "Retry-After": String(rateCheck.retryAfter || 60) },
           method === "HEAD"
         );
+      }
+
+      if (pathname === "/api/health" || pathname === "/api/bootstrap") {
+        if (method !== "GET" && method !== "HEAD") {
+          return jsonResponse(
+            {
+              ok: false,
+              error: "METHOD_NOT_ALLOWED",
+              message: `${pathname} accepts only GET or HEAD requests.`
+            },
+            405,
+            { Allow: "GET, HEAD" }
+          );
+        }
+      } else if (
+        pathname === "/api/agents/validate" ||
+        pathname === "/api/orchestrate" ||
+        /^\/api\/approvals\/[^/]+\/decision$/.test(pathname)
+      ) {
+        if (method !== "POST") {
+          return jsonResponse(
+            {
+              ok: false,
+              error: "METHOD_NOT_ALLOWED",
+              message: `${pathname} accepts only POST requests.`
+            },
+            405,
+            { Allow: "POST" },
+            method === "HEAD"
+          );
+        }
       }
 
       if (method === "POST" && !requireJsonContentType(request)) {
@@ -2528,12 +2665,14 @@ export default {
         );
       }
 
-      // 2. Re-validate and clamp all custom agents server-side
+      // 2. Re-validate, clamp, and deduplicate all custom agents server-side
       const validatedCustomAgents = [];
+      const seenCustomIds = new Set();
       if (Array.isArray(body.custom_agents)) {
         for (const rawCustom of body.custom_agents.slice(0, 8)) {
           const check = validateCustomAgent(rawCustom);
-          if (check.ok) {
+          if (check.ok && !seenCustomIds.has(check.agent.id)) {
+            seenCustomIds.add(check.agent.id);
             validatedCustomAgents.push(check.agent);
           }
         }
